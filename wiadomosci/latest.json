@@ -1,14 +1,14 @@
 {
- "id": "2026-11-28-rano",
- "title": "Ukraiński atak w Libii zawraca rosyjski konwój, a Kushner dzieli sojuszników",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-11-28-wieczor",
+ "title": "Nawrocki wetuje zmiany podatkowe, trybunał odrzuca wniosek Argentyny w sprawie Falklandów",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-11-28",
  "date_pl": "sobota, 28 listopada 2026",
- "dur": "6:53",
- "secs": 413,
- "lead": "Wojna Rosji z Ukrainą wychodzi poza Europę. Według Reutersa po zatopieniu rosyjskiej korwety w Bengazi zawrócił konwój ze sprzętem wojskowym, a amerykański negocjator Jared Kushner nazwał tę wojnę zastępczą, wywołując oburzenie w Kijowie i w Parlamencie Europejskim. W kraju zarzut w sprawie Pegasusa usłyszał były komendant główny Policji.",
- "url": "https://futureshow.pl/wiadomosci/2026-11-28-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-11-28-rano.mp3",
- "generated": "2026-11-28T06:30:00+01:00"
+ "dur": "7:21",
+ "secs": 441,
+ "lead": "Prezydent Karol Nawrocki zawetował nowelizację ustaw podatkowych, a rząd zapowiada próbę odrzucenia weta. Międzynarodowy Trybunał Prawa Morza odrzucił wniosek Argentyny o wstrzymanie odwiertów naftowych przy Falklandach, a niemieckie sądy skarżą się na falę pism pisanych z pomocą sztucznej inteligencji. W niedzielę Hiszpania głosuje w wyborach, po których skrajna prawica może po raz pierwszy od śmierci Francisco Franco wejść do rządu.",
+ "url": "https://futureshow.pl/wiadomosci/2026-11-28-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-11-28-wieczor.mp3",
+ "generated": "2026-11-28T18:30:00+01:00"
 }
