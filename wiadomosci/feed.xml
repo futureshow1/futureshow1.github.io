@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sun, 29 Nov 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Zełenski powtarza gotowość zamrożenia frontu, a rząd chce odrzucić weto podatkowe mimo jutrzejszego terminu</title>
+    <link>https://futureshow.pl/wiadomosci/2026-11-29-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-11-29-wieczor/</guid>
+    <pubDate>Sun, 29 Nov 2026 18:30:00 +0100</pubDate>
+    <description>Prezydent Ukrainy Wołodymyr Zełenski powiedział Al-Dżazirze, że Kijów jest gotowy na zawieszenie broni wzdłuż obecnej linii frontu, a rząd w Warszawie zapowiada próbę odrzucenia prezydenckiego weta wobec reformy podatkowej. Według eksperta firmy inFakt nawet wtedy zmiany nie wejdą w życie od stycznia, bo termin na ich ogłoszenie mija w poniedziałek. Europejska Agencja Kosmiczna zdecyduje w grudniu o własnym programie lotów załogowych, który ma zmniejszyć zależność Europy od USA.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-11-29-wieczor.mp3" length="3929139" type="audio/mpeg"/>
+    <itunes:duration>440</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Ukraina ogranicza relacje o zniszczeniach energetyki, a Iran miał używać Starlinka przeciw USA</title>
     <link>https://futureshow.pl/wiadomosci/2026-11-29-rano/</link>
