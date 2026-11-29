@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 28 Nov 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Ukraina ogranicza relacje o zniszczeniach energetyki, a Iran miał używać Starlinka przeciw USA</title>
+    <link>https://futureshow.pl/wiadomosci/2026-11-29-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-11-29-rano/</guid>
+    <pubDate>Sun, 29 Nov 2026 06:30:00 +0100</pubDate>
+    <description>Ukraina chce zakazać mediom informowania o skutkach rosyjskich ataków na infrastrukturę krytyczną, a „Washington Post”, powołując się na anonimowe źródła, pisze, że Iran wykorzystywał Starlinka przeciw siłom USA. W kraju niemal połowa badanych popiera weto prezydenta wobec ustawy o blokowaniu treści w internecie, a niewiele mniej jest przeciw.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-11-29-rano.mp3" length="3580467" type="audio/mpeg"/>
+    <itunes:duration>396</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Nawrocki wetuje zmiany podatkowe, trybunał odrzuca wniosek Argentyny w sprawie Falklandów</title>
     <link>https://futureshow.pl/wiadomosci/2026-11-28-wieczor/</link>
