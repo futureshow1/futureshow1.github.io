@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sun, 29 Nov 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Prawica wygrywa w Hiszpanii, a nocny atak Rosji postawił w gotowość polską obronę powietrzną</title>
+    <link>https://futureshow.pl/wiadomosci/2026-11-30-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-11-30-rano/</guid>
+    <pubDate>Mon, 30 Nov 2026 06:30:00 +0100</pubDate>
+    <description>W niedzielnych przedterminowych wyborach w Hiszpanii najwięcej mandatów zdobyła konserwatywna Partia Ludowa, otwierając skrajnie prawicowemu Voxowi drogę do rządu. W nocy Rosja zaatakowała Ukrainę z powietrza, a Dowództwo Operacyjne uruchomiło siły polskiej obrony powietrznej. W kraju prezydent Karol Nawrocki zawetował zmiany w podatkach, a w Mławie pracę ma stracić 759 osób.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-11-30-rano.mp3" length="3874515" type="audio/mpeg"/>
+    <itunes:duration>429</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Zełenski powtarza gotowość zamrożenia frontu, a rząd chce odrzucić weto podatkowe mimo jutrzejszego terminu</title>
     <link>https://futureshow.pl/wiadomosci/2026-11-29-wieczor/</link>
