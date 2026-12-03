@@ -9,7 +9,57 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 30 Nov 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Kreml straszy Polskę, a generał Kukuła pisze, że obrona powietrzna NATO nie wystarcza</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-03-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-03-wieczor/</guid>
+    <pubDate>Thu, 03 Dec 2026 18:30:00 +0100</pubDate>
+    <description>W czwartek Kreml zapowiedział „symetryczne działania”, jeśli Polska zacznie strącać rosyjskie rakiety nad Ukrainą. Tego samego dnia „Welt” ujawnił pismo gen. Wiesława Kukuły, szefa Sztabu Generalnego, który pisze sojusznikom, że możliwości NATO w obronie powietrznej są „daleko niewystarczające”. W technologii wielkie firmy wezwały do przejścia na kryptografię postkwantową, a brytyjska agencja cyberbezpieczeństwa studziła nastroje.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-03-wieczor.mp3" length="3976635" type="audio/mpeg"/>
+    <itunes:duration>439</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+  <item>
+    <title>Rosyjski atak na Kijów z polskim śladem, a NATO nie ma zgody w sprawie strącania rakiet</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-03-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-03-rano/</guid>
+    <pubDate>Thu, 03 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Rosyjski atak dronowy na Kijów zabił w stolicy 10 osób i uszkodził oddział banku należącego do PKO BP, co czyni go polską sprawą. W Brukseli NATO nie uzgodniło wspólnej odpowiedzi na rosyjską agresję, a Warszawa czeka na decyzję Donalda Trumpa o stałej bazie USA. W tle widać rozmowy o przyszłej arytmetyce w polskiej koalicji.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-03-rano.mp3" length="3397971" type="audio/mpeg"/>
+    <itunes:duration>379</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+  <item>
+    <title>Rosyjski dron uszkodził ambasadę Niemiec w Kijowie, a NATO nie ma zgody w sprawie zestrzeliwania rakiet</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-02-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-02-wieczor/</guid>
+    <pubDate>Wed, 02 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Dzień zdominowały dwa oblicza wojny w Ukrainie: rosyjski atak dronowy na Kijów, w którym zginęło co najmniej 8 osób i został uszkodzony budynek ambasady Niemiec, oraz spór w NATO o zestrzeliwanie rosyjskich rakiet nad Ukrainą. W tle wraca konstytucyjny pat wokół Trybunału Konstytucyjnego, a w Unii Europejskiej wchodzi w życie zakaz aplikacji rozbierających zdjęcia, który na razie słabo działa.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-02-wieczor.mp3" length="3261411" type="audio/mpeg"/>
+    <itunes:duration>362</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+  <item>
+    <title>Rosja uderzyła w biały dzień na Ukrainę, a w Izraelu realny staje się rząd bez Netanjahu</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-01-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-01-wieczor/</guid>
+    <pubDate>Tue, 01 Dec 2026 18:30:00 +0100</pubDate>
+    <description>W ciągu dnia Rosja przeprowadziła skoordynowany atak rakietowo-dronowy na Ukrainę; w Kijowie zginęło pięć osób, a rakiety uszkodziły most pod Czerkasami. W Izraelu Gadi Eisenkot ogłosił porozumienia koalicyjne i po raz pierwszy od lat realny stał się rząd bez Benjamina Netanjahu. W Warszawie dzień upłynął pod znakiem przechwycenia rosyjskiego samolotu nad Bałtykiem, tajnego posiedzenia Sejmu w sprawie Pegasusa i zgody sądu w Londynie na ekstradycję byłego szefa Rządowej Agencji Rezerw Strategicznych.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-01-wieczor.mp3" length="3504651" type="audio/mpeg"/>
+    <itunes:duration>390</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+  <item>
+    <title>Prezydent blokuje liberalizację aborcji, a rząd szuka obejścia w Trybunale Konstytucyjnym</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-01-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-01-rano/</guid>
+    <pubDate>Tue, 01 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Prezydent Karol Nawrocki zawetował ustawy liberalizujące prawo aborcyjne, a rząd rozważa skierowanie sprawy do Trybunału Konstytucyjnego. W Hiszpanii skrajna prawica może po raz pierwszy od czasów Franco wejść do rządu, a Estonia zamknęła granicę z Rosją. W technologii i nauce dominuje sztuczna inteligencja: teoretyczny atak na kryptografię postkwantową i maszynowy dowód hipotezy Riemanna.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-01-rano.mp3" length="3361011" type="audio/mpeg"/>
+    <itunes:duration>375</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Prawica wygrywa w Hiszpanii, a nocny atak Rosji postawił w gotowość polską obronę powietrzną</title>
     <link>https://futureshow.pl/wiadomosci/2026-11-30-rano/</link>
