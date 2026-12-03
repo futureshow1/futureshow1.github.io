@@ -60,6 +60,7 @@ nav.solid{background:var(--panel);backdrop-filter:blur(14px);
 .navlinks{display:flex;gap:18px;font-size:13.5px;color:var(--dim)}
 .navlinks a{white-space:nowrap}
 @media(max-width:1440px){nav{gap:14px}.navlinks{gap:12px;font-size:13px}nav .search input{width:110px}}
+@media(min-width:1240px) and (max-width:1299px){.navlinks{gap:11px}}
 /* poniżej 1240 px wyszukiwarka zwija się do ikony i rozwija po kliknięciu */
 @media(max-width:1239px){
   nav .search{cursor:pointer}
@@ -228,6 +229,11 @@ footer a{color:var(--dim)} footer a:hover{color:var(--ink)}
 .m-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:center 30%;opacity:0;transition:opacity .9s ease}
 .m-banner img.cur{opacity:1}
+/* baner z linkiem otwiera projekt tak jak przycisk */
+.m-banner.m-go{cursor:pointer}
+.m-banner.m-go img{transition:opacity .9s ease,filter .25s}
+.m-banner.m-go:hover img.cur{filter:brightness(1.12)}
+.m-banner.m-go:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 .m-shade{position:absolute;inset:0;background:
   linear-gradient(to top,rgba(6,8,14,.95) 6%,rgba(6,8,14,.2) 50%,rgba(6,8,14,.35) 100%)}
 .m-banner .p-title{font-size:40px;bottom:22px;left:30px;right:30px;
@@ -325,6 +331,41 @@ footer a{color:var(--dim)} footer a:hover{color:var(--ink)}
 @media(max-width:560px){.an-box{padding:26px 20px 22px}.an-box h3{font-size:26px}
   .an-thumb{width:66px;height:46px;flex-basis:66px}}
 @media(prefers-reduced-motion:reduce){.an-item{transition:none}}
+.ctc{white-space:nowrap}
+.ctc.sup{background:var(--yellow);color:#1a1300;border-color:var(--yellow);font-weight:700;text-decoration:none;padding:8px 10px;letter-spacing:0}
+.ctc.sup{display:inline-flex;align-items:center;gap:5px}.ctc.sup::before,.nav-contact-m[href="../wesprzyj/?lang=en"]::before{content:"\2665  ";color:#e0182d;font-size:19px;line-height:0;font-family:Arial,sans-serif}
+/* janek: personal contact signup */
+.jn-home{margin:40px 4vw 0;padding:34px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(111,214,255,.07),rgba(242,201,76,.04));display:grid;grid-template-columns:120px 1fr;gap:30px;align-items:center}
+.jn-photo{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#14304a,#05070c 72%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 60px/1 var(--disp);color:var(--ink)}
+.jn-photo img{width:100%;height:100%;object-fit:cover}
+.jn-kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.jn-title{font:400 clamp(30px,4vw,46px)/1 var(--disp);text-transform:uppercase;margin-top:8px}
+.jn-lede{color:var(--dim);font-size:17px;margin-top:10px;max-width:62ch}
+.jn-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;max-width:620px}
+.jn-form input[type=email]{flex:1;min-width:220px;background:#0a0e17;border:1px solid rgba(233,237,245,.18);color:var(--ink);border-radius:12px;padding:14px 16px;font:500 15px var(--sans)}
+.jn-form input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.jn-form button{background:var(--cyan);color:#05131c;border:none;border-radius:12px;padding:14px 20px;font:700 15px var(--sans);cursor:pointer}
+.jn-ok{display:none;color:var(--green);font-weight:700;margin-top:16px}
+.jn-note{display:block;color:var(--faint);font-size:12.5px;margin-top:12px}
+.jn-sup{display:inline-block;margin-top:14px;color:var(--yellow);font-size:14px;font-weight:600;text-decoration:none}.jn-sup:hover{text-decoration:underline}
+@media(max-width:700px){.jn-home{grid-template-columns:1fr;gap:16px;padding:24px 20px}.jn-photo{width:84px;height:84px;font-size:42px}}
+/* wiadomosci:band */
+.brief-band{margin:14px 4vw 0;padding:16px 22px;display:none;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(242,201,76,.12),rgba(242,201,76,.02));border:1px solid rgba(242,201,76,.38);border-radius:14px}
+.brief-band.on{display:flex}
+.brief-band__txt{flex:1;min-width:260px}
+.brief-band__kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.brief-band__kick time{color:var(--faint);letter-spacing:.08em;margin-left:10px}
+.brief-band__title{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin-top:6px;color:var(--ink)}
+.brief-band__title:hover{color:var(--yellow)}
+.brief-band__lede{display:block;margin-top:5px;color:var(--dim);font-size:13.5px;line-height:1.5;max-width:70ch}
+.brief-band__btns{display:flex;gap:10px;flex:none;align-items:center}
+.brief-band .btn{padding:11px 18px;font-size:14px}
+.brief-band__play{background:var(--yellow);color:#1a1300;border:none;cursor:pointer}
+.brief-band__play:hover{filter:brightness(1.08)}
+.brief-band__read{border:1px solid var(--line);color:var(--ink)}
+.brief-band__skip{border:1px solid var(--line);color:var(--dim);background:transparent;cursor:pointer;font-family:var(--mono);font-size:12px;padding:11px 12px}.brief-band__skip:hover{color:var(--ink)}
+.brief-band audio{display:none}
+@media(max-width:700px){.brief-band{padding:14px 16px;gap:12px}.brief-band__btns{width:100%}.brief-band .btn{flex:1;justify-content:center}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="FutureShow — knowledge &amp; play">
@@ -338,6 +379,7 @@ footer a{color:var(--dim)} footer a:hover{color:var(--ink)}
 <nav id="nav">
   <div class="brand"><a class="logo" href="./">FUTURE<span>SHOW</span></a><small class="logo-desc" data-i="logodesc"></small></div>
   <div class="navlinks">
+    <!-- wiadomosci:nav --><a href="../wiadomosci/" style="color:var(--yellow);font-weight:700">Wiadomości</a>
     <a href="#r-new" data-i="nav_new"></a>
     <a href="#r-know" data-i="nav_know"></a>
     <a href="#r-film" data-i="nav_stream"></a>
@@ -349,21 +391,163 @@ footer a{color:var(--dim)} footer a:hover{color:var(--ink)}
     <a href="../szukaj/?lang=en" data-i="nav_search"></a>
     <a href="../studio/" data-i="nav_home"></a>
     <a class="nav-contact-m" href="../studio/#contact" data-i="nav_contact"></a>
+    <a class="nav-contact-m" href="../wesprzyj/?lang=en" data-i="nav_sup" style="color:var(--yellow)"></a>
   </div>
   <div class="spacer"></div>
   <button class="sburger" id="sburger" aria-label="Menu">☰</button>
   <div class="search">◉ <input id="q" autocomplete="off"></div>
   <button class="langbtn" id="langbtn">EN</button>
-  <a class="ctc" href="../studio/#contact" data-i="nav_order"></a>
+  <a class="ctc sup" href="../wesprzyj/?lang=en" data-i="nav_sup"></a>
 </nav>
 
 <header class="hero" id="hero"></header>
-<section class="offer" id="offer">
-  <div class="offer-txt"><b data-i="of_title"></b><span data-i="of_lede"></span></div>
-  <a class="btn offer-btn" href="../studio/" data-i="of_cta"></a>
+<!-- wiadomosci:band -->
+<section class="brief-band" id="briefBand" aria-live="polite">
+  <div class="brief-band__txt">
+    <div class="brief-band__kick">Wiadomości · <span id="bbLabel"></span><time id="bbDate"></time></div>
+    <a class="brief-band__title" id="bbTitle" href="../wiadomosci/"></a>
+    <span class="brief-band__lede" id="bbLede"></span>
+  </div>
+  <div class="brief-band__btns">
+    <button class="btn brief-band__skip" id="bbBack" type="button" hidden aria-label="Cofnij 15 sekund">↺ 15</button>
+    <button class="btn brief-band__play" id="bbPlay" type="button">▶ Posłuchaj</button>
+    <button class="btn brief-band__skip" id="bbFwd" type="button" hidden aria-label="Przewiń 30 sekund">30 ↻</button>
+    <a class="btn brief-band__read" id="bbRead" href="../wiadomosci/">Czytaj</a>
+    <audio id="bbAudio" preload="none"></audio>
+  </div>
 </section>
+<script>
+(()=>{const band=document.getElementById('briefBand');if(!band)return;
+fetch('wiadomosci/latest.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  document.getElementById('bbLabel').textContent=d.label.toLowerCase();
+  const t=document.getElementById('bbDate');t.textContent=d.date_pl;t.setAttribute('datetime',d.date);
+  const a=document.getElementById('bbTitle');a.textContent=d.title;a.href=d.url;
+  document.getElementById('bbLede').textContent=d.lead;
+  document.getElementById('bbRead').href=d.url;
+  const au=document.getElementById('bbAudio'),b=document.getElementById('bbPlay');
+  if(d.audio){au.src=d.audio;b.textContent='▶ Posłuchaj · '+d.dur+' min';
+    const save=()=>{try{localStorage.setItem('fsNewsAudio',JSON.stringify({id:d.id,t:au.currentTime,playing:!au.paused,at:Date.now()}))}catch(e){}};
+    const bk=document.getElementById('bbBack'),fw=document.getElementById('bbFwd');
+    b.addEventListener('click',()=>{if(au.paused){au.play();b.textContent='❚❚ Pauza · '+d.dur+' min';bk.hidden=fw.hidden=false}else{au.pause();b.textContent='▶ Posłuchaj · '+d.dur+' min'}save()});
+    const seek=t=>{const go=()=>{try{au.currentTime=Math.max(0,Math.min(au.duration||1e9,t))}catch(e){}save()};if(au.readyState>=1)go();else{au.addEventListener('loadedmetadata',go,{once:true});au.load();}};
+    bk.addEventListener('click',()=>seek(au.currentTime-15));
+    fw.addEventListener('click',()=>seek(au.currentTime+30));
+    au.addEventListener('timeupdate',save);au.addEventListener('pause',save);au.addEventListener('play',save);
+    au.addEventListener('ended',()=>{b.textContent='▶ Posłuchaj jeszcze raz';try{localStorage.removeItem('fsNewsAudio')}catch(e){}});
+    try{const st=JSON.parse(localStorage.getItem('fsNewsAudio')||'null');if(st&&st.id===d.id&&st.t>3&&Date.now()-st.at<3600e3){seek(st.t);b.textContent='▶ Kontynuuj od '+Math.floor(st.t/60)+':'+String(Math.floor(st.t%60)).padStart(2,'0')}}catch(e){}
+  }else b.style.display='none';
+  band.classList.add('on');
+}).catch(()=>{});})();
+</script>
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
+<!-- /wiadomosci:band -->
 
 <main id="rails"></main>
+
+<section class="jn-home" id="janek">
+  <!-- Photo slot: assets/janek.jpg replaces the monogram when present -->
+  <div class="jn-photo" id="jnPhoto">J</div>
+  <div>
+    <div class="jn-kick" data-i="jn_kick"></div>
+    <h2 class="jn-title" data-i="jn_title"></h2>
+    <p class="jn-lede" data-i="jn_lede"></p>
+    <form class="jn-form" id="jnForm">
+      <input type="hidden" name="access_key" value="41c76e7b-9154-4f68-a910-e76ae4d498f4">
+      <input type="hidden" name="subject" value="[LISTA] Janek — chcę być w kontakcie">
+      <input type="hidden" name="from_name" value="futureshow.pl — strona główna">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="email" name="email" required placeholder="e-mail" aria-label="E-mail">
+      <button type="submit" data-i="jn_btn"></button>
+    </form>
+    <p class="jn-ok" id="jnOk" role="status" data-i="jn_ok"></p>
+    <small class="jn-note" data-i="jn_note"></small>
+    <a class="jn-sup" href="../wesprzyj/?lang=en" data-i="jn_sup"></a>
+  </div>
+</section>
+<script>
+(()=>{const f=document.getElementById('jnForm');if(!f)return;
+const im=new Image();im.onload=()=>{const p=document.getElementById('jnPhoto');p.textContent='';im.alt='Janek';p.appendChild(im)};im.src='../assets/janek.jpg';
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),t=b.textContent;b.disabled=true;b.textContent='…';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});const j=await r.json();if(!j.success)throw 0;
+    f.style.display='none';document.getElementById('jnOk').style.display='block'}
+  catch(_){b.disabled=false;b.textContent=t}});})();
+</script>
 
 <section class="studio" id="studio">
   <div class="s-kick" data-i="s_kick"></div>
@@ -425,7 +609,8 @@ const GALLERY={
  switkowski:["switkowski-1","switkowski-2"], janweb:["janweb-1"],
  swidzinski:["swidzinski-1"],
  przyluski:["przyluski-1","przyluski-2","przyluski-4","przyluski-3"],
- klimat:["klimat-2","klimat-1","klimat-3"], psychedelic:["psychedelic-1"], pokedex:["pokedex-1","pokedex-2","pokedex-3"],
+ klimat:["klimat-2","klimat-1","klimat-3"], psychedelic:["psychedelic-1"], pokedex:["pokedex-1","pokedex-2","pokedex-3"], angielski:["angielski-1","angielski-2","angielski-3","angielski-4","angielski-5"],
+ industrial:["industrial-2","industrial-1","industrial-4","industrial-3","industrial-5"],
  polskijazz:["polskijazz-9","polskijazz-10","polskijazz-11","polskijazz-12","polskijazz-1","polskijazz-3"],
  futureform:["futureform-1"], futurepilot:["futurepilot-1","futurepilot-2","futurepilot-3","futurepilot-4"], futuretalk:["futuretalk-2","futuretalk-5","futuretalk-3","futuretalk-6","futuretalk-4","futuretalk-1"], chamczyk:["chamczyk-1"], zem:["zem-1"], emfazy:["emfazy-1"]
 };
@@ -446,6 +631,7 @@ const CREDIT={
  mnemo:{pl:"ryciny: Ars magna Llulla · Ars memoriae Fludda, 1617 (domena publiczna)",en:"plates: Llull's Ars magna · Fludd's Ars memoriae, 1617 (public domain)"},
  mondrian:{pl:"obrazy: Piet Mondrian (domena publiczna)",en:"paintings: Piet Mondrian (public domain)"},
  sheldrake:{pl:"tablice: Ernst Haeckel, „Kunstformen der Natur”, 1904 (domena publiczna) · zrzut portalu",en:"plates: Ernst Haeckel, “Kunstformen der Natur”, 1904 (public domain) · portal screenshot"},
+ industrial:{pl:"mozaiki okładek z katalogu portalu · fot. Matthias Flodström (CC BY 3.0), Carsten Stiller (CC BY 2.0), Wojciech Pędzich (CC BY 4.0) — Wikimedia Commons",en:"cover mosaics from the portal catalogue · photos Matthias Flodström (CC BY 3.0), Carsten Stiller (CC BY 2.0), Wojciech Pędzich (CC BY 4.0), Wikimedia Commons"},
  polskijazz:{pl:"okładki: „Astigmatic” Komedy (Polskie Nagrania, proj. Rosław Szaybo), „Fusion III” Urbaniaka (Columbia), „Miłość” (Gowi), „Transit” Skalpela (Ninja Tune) · kolaże okładek z katalogu portalu",en:"covers: Komeda’s “Astigmatic” (Polskie Nagrania, design Rosław Szaybo), Urbaniak’s “Fusion III” (Columbia), “Miłość” (Gowi), Skalpel’s “Transit” (Ninja Tune) · cover collages from the portal catalogue"},
  klimat:{pl:"mapy: NASA GISS/Scientific Visualization Studio, NASA Earth Observatory (domena publiczna)",en:"maps: NASA GISS/Scientific Visualization Studio, NASA Earth Observatory (public domain)"},
  sectio:{pl:"zdjęcia: aloes spiralny, romanesco — domena publiczna · zrzuty portalu",en:"photos: spiral aloe, romanesco — public domain · portal screenshots"},
@@ -454,11 +640,21 @@ const CREDIT={
  sejm:{pl:"grafika projektu (FutureShow) · fot. gmachu: Januszk57 (CC BY-SA 4.0), Adrian Grycuk (CC BY-SA 3.0 PL) · sala plenarna (domena publiczna)",en:"project graphic (FutureShow) · building photos: Januszk57 (CC BY-SA 4.0), Adrian Grycuk (CC BY-SA 3.0 PL) · plenary hall (public domain)"},
  switkowski:{pl:"rycina: seans Eusapii Palladino (domena publiczna)",en:"plate: Eusapia Palladino seance (public domain)"},
  pokedex:{pl:"grafiki Pokémonów © Nintendo / Creatures / GAME FREAK / The Pokémon Company",en:"Pokémon artwork © Nintendo / Creatures / GAME FREAK / The Pokémon Company"},
+ angielski:{pl:"grafiki Pokémonów © Nintendo / Creatures / GAME FREAK / The Pokémon Company · projekt fanowski, niekomercyjny",en:"Pokémon artwork © Nintendo / Creatures / GAME FREAK / The Pokémon Company · non-commercial fan project"},
  oilgas:{pl:"fot. Adigun Ampa (Unsplash) · rurociąg transalaskański: domena publiczna · Solitaire: CC BY 4.0",en:"photo: Adigun Ampa (Unsplash) · Trans-Alaska pipeline: public domain · Solitaire: CC BY 4.0"},
  przyluski:{pl:"fotografie: archiwum rodzinne",en:"photographs: family archive"}
 };
 
 const P = {
+ wiadomosci:{
+  t:"Wiadomości", kick:{pl:"W 5 minut · rano i wieczorem",en:"News in 5 minutes · twice a day"},
+  badge:{pl:"CODZIENNIE",en:"DAILY"},
+  year:"2026", tag:{pl:"serwis informacyjny",en:"news"}, font:"disp",
+  pal:{bg:"#0b1220",ink:"#e9edf5",acc:"#f2c94c"}, motif:"feed",
+  stats:["2 wydania dziennie","5 minut","tekst + audio"],
+  d:{pl:"Świat, Polska, technologia, nauka, społeczeństwo: krótki przegląd najważniejszych wydarzeń z interpretacją, dwa razy dziennie. Do przeczytania w pięć minut albo do posłuchania w drodze; każda informacja ma link do źródła. Także jako podcast (RSS).",
+     en:"World, Poland, technology, science, society: a short, interpreted digest of the day's most important events, twice a day. Five minutes to read or listen on the go; every item links to its source. Also available as a podcast (RSS)."},
+  link:"wiadomosci/", link_en:"wiadomosci/", direct:true},
  matryca:{
   t:"Matryca", kick:{pl:"Śledztwo · Big Tech",en:"Investigation · Big Tech"},
   year:"2026", tag:{pl:"śledztwo",en:"investigation"}, font:"serif",
@@ -469,12 +665,12 @@ const P = {
   link:"https://matryca.tech/", link_en:"https://futureshow.pl/kino-nieme/en/"},
  sejm:{
   t:"Sejm Symulator", kick:{pl:"Dane · polityka",en:"Data · politics"},
-  badge:{pl:"PREMIERA · 19 PAŹDZIERNIKA",en:"PREMIERE · 19 OCTOBER"},
+  badge:{pl:"NOWOŚĆ",en:"NEW"},
   year:"2026", tag:{pl:"baza danych",en:"database"}, font:"sans",
   pal:{bg:"#0d1120",ink:"#e9edf5",acc:"#f2c94c"}, motif:"hemi",
-  stats:["3 125 par słowo↔głos","48 rozjazdów","4 941 głosowań"],
-  d:{pl:"Co mówią — a jak głosują? 18 527 wystąpień z mównicy zestawionych z imiennymi głosowaniami: 3 125 par słowo↔głos, w tym 48 potrójnie zweryfikowanych rozjazdów. Do tego lojalność klubowa, procesy legislacyjne, komisje i kariery. Wyłącznie oficjalne źródła.",
-     en:"What they say vs how they vote: 18,527 podium speeches matched with roll-call votes — 3,125 word↔vote pairs, including 48 triple-verified contradictions. Plus party loyalty, legislation, committees and careers. Official sources only."},
+  stats:["3 345 par słowo↔głos","44 rozjazdy","4 941 głosowań"],
+  d:{pl:"Co mówią — a jak głosują? 18 527 wystąpień z mównicy zestawionych z imiennymi głosowaniami: 3 345 par słowo↔głos, w tym 44 potrójnie zweryfikowane rozjazdy. Do tego lojalność klubowa, procesy legislacyjne, komisje i kariery. Wyłącznie oficjalne źródła.",
+     en:"What they say vs how they vote: 18,527 podium speeches matched with roll-call votes — 3,345 word↔vote pairs, including 44 triple-verified contradictions. Plus party loyalty, legislation, committees and careers. Official sources only."},
   link:"https://futureshow.pl/sejm/"},
  cardiosim:{
   t:"CardioSim", kick:{pl:"Symulacja · medycyna",en:"Simulation · medicine"},
@@ -704,13 +900,29 @@ kind:"site", t:"Jan Przyłuski", kick:{pl:"Strona · autor",en:"Site · author"}
   link:BASE+"psychedelic/"},
  pokedex:{
   t:"Poképedia", kick:{pl:"Popkultura · baza",en:"Pop culture · database"},
-  badge:{pl:"NOWE: ZGADYWANKA",en:"NEW: GUESSING GAME"},
+  badge:{pl:"NOWE: ILE WARTE SĄ KARTY",en:"NEW: WHAT CARDS ARE WORTH"},
   year:"2026", tag:{pl:"baza wiedzy",en:"knowledge base"}, font:"disp",
   pal:{bg:"#1a0f2e",ink:"#f5ecff",acc:"#ffcc33"}, motif:"ball",
-  stats:["1025 Pokémonów","1332 karty TCG","trening: 20 pytań"],
-  d:{pl:"Dwujęzyczna baza wiedzy o Pokémonach: komplet 1025 stworzeń z dziewięciu generacji, 1332 karty TCG według rzadkości, historia gier i anime oraz gry poza ekranem. Nowy tryb Trening to klucz do oznaczania jak w botanice — cztery dobre pytania wystarczą, żeby z 1025 stworzeń zostało jedno.",
-     en:"A bilingual Pokémon knowledge base: the complete 1,025 creatures across nine generations, 1,332 TCG cards by rarity, the history of the games and the anime, and the games played offline. The new Training mode is a botanist's identification key — four good questions are enough to get from 1,025 creatures down to one."},
+  stats:["1025 Pokémonów","1530 kart TCG","wyceny i trening"],
+  d:{pl:"Dwujęzyczna baza wiedzy o Pokémonach: komplet 1025 stworzeń z dziewięciu generacji, 1530 kart TCG według rzadkości, historia gier i anime oraz gry poza ekranem. Nowość: rozszyfrowane symbole rzadkości ze złotymi i srebrnymi gwiazdkami, realne ceny i porównywarka dwóch kart. Plus tryb Trening — klucz do oznaczania jak w botanice, w którym cztery dobre pytania wystarczą, żeby z 1025 stworzeń zostało jedno.",
+     en:"A bilingual Pokémon knowledge base: the complete 1,025 creatures across nine generations, 1,530 TCG cards by rarity, the history of the games and the anime, and the games played offline. New: the rarity symbols decoded — gold and silver stars explained — with real prices and a two-card comparator. Plus Training mode, a botanist's identification key where four good questions get you from 1,025 creatures down to one."},
   link:BASE+"pokedex/"},
+ angielski:{
+  t:"Angielski z Pokémonami", kick:{pl:"Gry · nauka angielskiego",en:"Games · learning English"}, badge:{pl:"NOWOŚĆ",en:"NEW"},
+  year:"2026", tag:{pl:"gra dla dzieci 6–9 lat",en:"game for kids aged 6–9"}, font:"disp",
+  pal:{bg:"#122a5c",ink:"#fff8e6",acc:"#ffd94a"}, motif:"ball",
+  stats:["24 światy","100 wysp","15 500 nagranych zdań"],
+  d:{pl:"Darmowa gra do nauki angielskiego dla dzieci 6–9 lat. Najpierw słuchanie, potem mówienie i czytanie: 24 światy i 100 wysp, od kolorów i liczb po pytanie o drogę, plany na jutro, własne historyjki i rozmowy. Powtórki w odstępach, Arena na słowach do utrwalenia, sprawdziany ze świadectwem i raport dla rodzica. Bez kont, reklam i zbierania danych.",
+     en:"A free game that teaches English to children aged 6–9. Listening first, then speaking and reading: 24 worlds and 100 islands, from colours and numbers to asking the way, plans for tomorrow, children's own stories and conversations. Spaced repetition, an Arena for words that need practice, tests with a certificate and a report for parents. No accounts, no ads, no data collection."},
+  link:BASE+"angielski/"},
+ industrial:{
+  t:"Industrial", kick:{pl:"Streaming · muzyka",en:"Streaming · music"}, badge:{pl:"NOWOŚĆ",en:"NEW"},
+  year:"2026", tag:{pl:"katalog płyt",en:"record catalogue"}, font:"disp",
+  pal:{bg:"#0d0d0c",ink:"#e6e2d6",acc:"#e8b71a"}, motif:"hazard",
+  stats:["260 płyt","85 z polskiej sceny","51 filmów i rozmów"],
+  d:{pl:"Baza muzyki industrialnej opowiedziana płytami: od Throbbing Gristle, SPK i Einstürzende Neubauten przez EBM, dark ambient i neofolk po nową falę. Osobna część o polskiej scenie, od Obuha i Księżyca po Zoharum i Zamilską, a do tego filmoteka dokumentów i rozmów oraz biblioteka.",
+     en:"The history of industrial music told through records: from Throbbing Gristle, SPK and Einstürzende Neubauten through EBM, dark ambient and neofolk to the new wave. A separate part on the Polish scene, from Obuh and Księżyc to Zoharum and Zamilska, plus a cinematheque of documentaries and interviews and a library."},
+  link:BASE+"industrial/", link_en:BASE+"industrial/?lang=en"},
  polskijazz:{
   t:"Polski Jazz", kick:{pl:"Streaming · muzyka",en:"Streaming · music"},
   year:"2026", tag:{pl:"katalog płyt",en:"record catalogue"}, font:"serif",
@@ -814,37 +1026,37 @@ const VID = {
  v_chile:{t:"Chile śladami Domeyki",src:"vimeo",id:"260735114",y:"2018",dur:"41:13",cat:"doc",tool:"montaż Przyłuski",
   d:{pl:"Pełnometrażowa podróż śladami Ignacego Domeyki — polskiego geologa, który stał się bohaterem Chile.",
      en:"A feature-length journey in the footsteps of Ignacy Domeyko — the Polish geologist who became a national hero of Chile."}},
- v_zaplatani:{t:"Jesteśmy zaplątani — Świdziński",src:"vimeo",id:"255372220",y:"2018",dur:"5:12",cat:"doc",tool:"reż. Przyłuski",
-  d:{pl:"Jan Świdziński o splątaniu sztuki i życia — krótka rozmowa z twórcą sztuki kontekstualnej.",
-     en:"Jan Świdziński on the entanglement of art and life — a short conversation with the founder of contextual art."}},
- v_kontekst:{t:"Świdziński — In the Context of Art",src:"vimeo",id:"118756804",y:"2015",dur:"3:39",cat:"doc",tool:"dokument",
-  d:{pl:"Fragment filmu „The Differences”: Świdziński wykłada własną teorię — sztukę jako sztukę kontekstualną.",
-     en:"A fragment of “The Differences”: Świdziński laying out his own theory — art as contextual art."}},
+ v_zaplatani:{t:"Jesteśmy zaplątani — Świdziński",src:"vimeo",id:"255372220",y:"2018",dur:"5:12",cat:"doc",rodzaj:"rozmowa",tool:"reż. Przyłuski",
+  d:{pl:"Jan Świdziński w telegraficznym skrócie o istocie sztuki kontekstualnej — splątaniu sztuki i życia.",
+     en:"Jan Świdziński, in a telegraphic nutshell, on the essence of contextual art — the entanglement of art and life."}},
+ v_kontekst:{t:"Świdziński — In the Context of Art",src:"vimeo",id:"118756804",y:"2015",dur:"3:39",cat:"doc",rodzaj:"fragment",tool:"fragment filmu",
+  d:{pl:"Fragment „Różnic”: Jan Świdziński wykłada własną teorię — sztukę jako sztukę kontekstualną.",
+     en:"An excerpt from “The Differences”: Jan Świdziński lays out his own theory — art as contextual art."}},
  v_stone:{t:"Personal Stone (Rytka)",src:"vimeo",id:"255374551",y:"2018",dur:"28:50",cat:"doc",tool:"reż. Przyłuski / Weychert",
   d:{pl:"Dokument o Zygmuncie Rytce i jego kamieniach — rzece, powtórzeniu i sztuce, która mieści się w dłoni.",
      en:"A documentary on Zygmunt Rytka and his stones — the river, repetition and art that fits in a hand."}},
- v_einstein:{t:"Einstein i inni",src:"vimeo",id:"255454407",y:"2018",dur:"19:39",cat:"doc",tool:"dokument",
+ v_einstein:{t:"Einstein i inni",src:"vimeo",id:"255454407",y:"2018",dur:"19:39",cat:"doc",rodzaj:"zapis",tool:"dokument",
   d:{pl:"Zapis spektaklu-eseju o wyobraźni naukowej — Einstein, jego krytycy i granice zdrowego rozsądku.",
      en:"A record of an essay-performance on scientific imagination — Einstein, his critics and the limits of common sense."}},
- v_kwiek:{t:"Przemysław Kwiek — Appearance",src:"vimeo",id:"118756805",y:"2015",dur:"15:24",cat:"doc",tool:"performans",
+ v_kwiek:{t:"Przemysław Kwiek — Appearance",src:"vimeo",id:"118756805",y:"2015",dur:"15:24",cat:"doc",rodzaj:"performans",tool:"performans",
   d:{pl:"Zapis „Appearance” Przemysława Kwieka — współtwórcy duetu KwieKulik, klasyka polskiej sztuki działań.",
      en:"A record of Przemysław Kwiek's “Appearance” — co-founder of KwieKulik and a classic of Polish action art."}},
- v_baldyga:{t:"Janusz Bałdyga — performans",src:"vimeo",id:"118756806",y:"2015",dur:"6:06",cat:"doc",tool:"performans",
+ v_baldyga:{t:"Janusz Bałdyga — performans",src:"vimeo",id:"118756806",y:"2015",dur:"6:06",cat:"doc",rodzaj:"performans",tool:"performans",
   d:{pl:"Janusz Bałdyga na festiwalu „W kontekście sztuki” — równowaga, napięcie i konstrukcje na granicy upadku.",
      en:"Janusz Bałdyga at the “In the Context of Art” festival — balance, tension and structures on the edge of collapse."}},
- v_takenouchi:{t:"Takenouchi — Ridden by Nature",src:"vimeo",id:"172338076",y:"2016",dur:"4:32",cat:"doc",tool:"rozmowa",
-  d:{pl:"Japoński tancerz butoh Atsushi Takenouchi o naturze, która tańczy przez ciało.",
-     en:"Japanese butoh dancer Atsushi Takenouchi on nature dancing through the body."}},
- v_pollywood:{t:"Pollywood — zwiastun",src:"vimeo",id:"255249433",y:"2018",dur:"3:33",cat:"doc",tool:"montaż Przyłuski",
+ v_takenouchi:{t:"Takenouchi o „Ridden by Nature”",src:"vimeo",id:"172338076",y:"2016",dur:"4:32",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Japoński tancerz butoh Atsushi Takenouchi opowiada o swojej pracy „Ridden by Nature” — o naturze, która tańczy przez ciało.",
+     en:"Japanese butoh dancer Atsushi Takenouchi talks about his piece “Ridden by Nature” — on nature dancing through the body."}},
+ v_pollywood:{t:"Pollywood — zwiastun",src:"vimeo",id:"255249433",y:"2018",dur:"3:33",cat:"doc",rodzaj:"zwiastun",tool:"montaż Przyłuski",
   d:{pl:"Zwiastun dokumentu „Pollywood” w reżyserii Pawła Ferdka — o polskich emigrantach, którzy założyli wielkie wytwórnie Hollywood.",
      en:"Trailer for Paweł Ferdek's documentary “Pollywood” — on the Polish emigrants who founded Hollywood's great studios."}},
- v_grandmaster:{t:"Arcymistrz (The Grandmaster)",src:"vimeo",id:"52469635",y:"2012",dur:"4:46",cat:"doc",tool:"dokument",
-  d:{pl:"Krótki portret dokumentalny — mistrz i jego dyscyplina, z bliska.",
-     en:"A short documentary portrait — a master and his discipline, up close."}},
- v_biegacz:{t:"Biegacz / The Runner",src:"vimeo",id:"38119824",y:"2012",dur:"4:13",cat:"doc",tool:"etiuda",
-  d:{pl:"Krótka etiuda o biegu — rytmie, oddechu i mieście, które przesuwa się obok.",
-     en:"A short étude on running — rhythm, breath and the city sliding past."}},
- v_differences:{t:"Różnice",src:"yt",id:"SXVSJfbVupg",y:"2007",dur:"51:38",cat:"doc",tool:"reż. Przyłuski",
+ v_grandmaster:{t:"Arcymistrz (The Grandmaster)",src:"vimeo",id:"52469635",y:"2012",dur:"4:46",cat:"doc",rodzaj:"fabula",tool:"postdyrekcja JLP",
+  d:{pl:"Niedokończony film fabularny Daniela Baumana wedle motywów „Auto da fé” Eliasa Canettiego, przemontowany przez Jana Przyłuskiego. Fisherle mieszka pod łóżkiem prostytutki i żyje szachami; pewnego dnia klientem okazuje się sam Capablanca. Od tej przeróbki zaczęła się „postdyrekcja” — metoda, w której montaż przejmuje rolę reżyserii. Zdjęcia: Carlos Cruz, muzyka: John Cage, Meritum.",
+     en:"An unfinished fiction film by Daniel Bauman after motifs from Elias Canetti’s “Auto-da-Fé”, re-edited by Jan Przyłuski. Fisherle lives under a prostitute’s bed and lives for chess; one day the client turns out to be Capablanca himself. This re-edit began “postdirection” — a method in which editing takes over the role of directing. Cinematography: Carlos Cruz, music: John Cage, Meritum."}},
+ v_biegacz:{t:"Biegacz / The Runner",src:"vimeo",id:"38119824",y:"2012",dur:"4:13",cat:"doc",rodzaj:"etiuda",tool:"etiuda",
+  d:{pl:"Etiuda o biegu — rytmie, oddechu i mieście, które przesuwa się obok. Zdjęcia: Karol Czyż, muzyka: Mikołaj Trzaska.",
+     en:"A short film about running — rhythm, breath and a city sliding past. Cinematography: Karol Czyż, music: Mikołaj Trzaska."}},
+ v_differences:{t:"Różnice",src:"yt",id:"SXVSJfbVupg",y:"2006",dur:"51:38",cat:"doc",tool:"reż. Przyłuski",
   d:{pl:"Pełnometrażowy dokument z festiwalu „W kontekście sztuki / Różnice” — pierwszej imprezy w całości poświęconej sztuce kontekstualnej Jana Świdzińskiego.",
      en:"A feature documentary from the “In the Context of Art / Differences” festival — the first event devoted entirely to Jan Świdziński's contextual art."}},
  v_interakcje:{t:"Interakcje",src:"yt",id:"dufoGtqm_6U",y:"2010",dur:"—",cat:"doc",tool:"dokument",
@@ -853,25 +1065,25 @@ const VID = {
  v_patria:{t:"Patrz Patria",src:"vimeo",id:"499941258",y:"2021",dur:"14:36",cat:"doc",tool:"reż. Przyłuski",
   d:{pl:"Film dla Narodowego Instytutu Architektury i Urbanistyki o perle polskiego modernizmu — pensjonacie „Patria” w Krynicy-Zdroju i jego autorze, Bohdanie Pniewskim. Z udziałem Grzegorza Piątka, krytyka i historyka architektury.",
      en:"A film for the National Institute of Architecture and Urban Planning about a gem of Polish modernism — the Patria guesthouse in Krynica-Zdrój and its architect, Bohdan Pniewski. Featuring Grzegorz Piątek, architecture critic and historian."}},
- v_golgota:{t:"Champion of Golgotha",src:"vimeo",id:"528347421",y:"2021",dur:"14:46",cat:"doc",tool:"Warpechowski",
-  d:{pl:"Zapis performansu Zbigniewa Warpechowskiego — jednej z centralnych postaci polskiej sztuki akcji.",
-     en:"A record of Zbigniew Warpechowski's performance — one of the central figures of Polish action art."}},
- v_barona:{t:"Adina Bar-On o Warpechowskim",src:"vimeo",id:"528341644",y:"2021",dur:"3:10",cat:"doc",tool:"rozmowa",
-  d:{pl:"Izraelska performerka o tym, co w pracy Warpechowskiego dało się zobaczyć tylko z zewnątrz.",
-     en:"The Israeli performance artist on what could only be seen in Warpechowski's work from the outside."}},
- v_nieslony:{t:"Boris Nieslony o Warpechowskim",src:"vimeo",id:"528345566",y:"2021",dur:"4:30",cat:"doc",tool:"rozmowa",
-  d:{pl:"Niemiecki artysta i archiwista performansu o wspólnym polu, które budowali przez dekady.",
-     en:"The German artist and performance archivist on the shared field they built over decades."}},
- v_maclennan:{t:"Alastair MacLennan o Warpechowskim",src:"vimeo",id:"528343897",y:"2021",dur:"3:56",cat:"doc",tool:"rozmowa",
-  d:{pl:"Szkocki performer o czasie, wytrzymałości i o tym, czego nie da się powtórzyć.",
-     en:"The Scottish performance artist on time, endurance and what cannot be repeated."}},
- v_blackmarket:{t:"Black Market International",src:"vimeo",id:"528343104",y:"2021",dur:"1:48",cat:"doc",tool:"rozmowa",
-  d:{pl:"Alastair MacLennan o międzynarodowej grupie, która przez lata pracowała bez scenariusza i bez lidera.",
-     en:"Alastair MacLennan on the international group that worked for years without a script and without a leader."}},
- v_emfazyrozmowa:{t:"Lech Emfazy Stefański",src:"yt",id:"RTHgm4Ecs9A",y:"2013",dur:"70:37",cat:"doc",tool:"rozmowa",
+ v_golgota:{t:"Champion of Golgotha",src:"vimeo",id:"528347421",y:"2021",dur:"14:46",cat:"doc",rodzaj:"performans",tool:"performans",
+  d:{pl:"Zapis performansu Zbigniewa Warpechowskiego — jednej z centralnych postaci polskiej sztuki akcji. Materiał pochodzi z filmu Małgorzaty Potockiej.",
+     en:"A record of a performance by Zbigniew Warpechowski — one of the central figures of Polish action art. Footage from a film by Małgorzata Potocka."}},
+ v_barona:{t:"Adina Bar-On o Warpechowskim",src:"vimeo",id:"528341644",y:"2021",dur:"3:10",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Izraelska performerka o tym, co w pracy Warpechowskiego dało się zobaczyć tylko z zewnątrz. Z cyklu rozmów do „Drogi performera” (Zachęta).",
+     en:"The Israeli performance artist on what could only be seen in Warpechowski’s work from the outside. From the interviews for “The Way of Performer” (Zachęta National Gallery)."}},
+ v_nieslony:{t:"Boris Nieslony o Warpechowskim",src:"vimeo",id:"528345566",y:"2021",dur:"4:30",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Niemiecki artysta i archiwista performansu o wspólnym polu, które budowali przez dekady. Z cyklu rozmów do „Drogi performera” (Zachęta).",
+     en:"The German artist and performance archivist on the shared field they built over decades. From the interviews for “The Way of Performer” (Zachęta National Gallery)."}},
+ v_maclennan:{t:"Alastair MacLennan o Warpechowskim",src:"vimeo",id:"528343897",y:"2021",dur:"3:56",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Szkocki performer o czasie, wytrzymałości i o tym, czego nie da się powtórzyć. Z cyklu rozmów do „Drogi performera” (Zachęta).",
+     en:"The Scottish performance artist on time, endurance and what cannot be repeated. From the interviews for “The Way of Performer” (Zachęta National Gallery)."}},
+ v_blackmarket:{t:"Alastair MacLennan o Black Market International",src:"vimeo",id:"528343104",y:"2021",dur:"1:48",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Alastair MacLennan o międzynarodowej grupie, która przez lata pracowała bez scenariusza i bez lidera. Z cyklu rozmów do „Drogi performera” (Zachęta).",
+     en:"Alastair MacLennan on the international group that worked for years with no script and no leader. From the interviews for “The Way of Performer” (Zachęta National Gallery)."}},
+ v_emfazyrozmowa:{t:"Lech Emfazy Stefański",src:"yt",id:"RTHgm4Ecs9A",y:"2013",dur:"70:37",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
   d:{pl:"Godzina i dziesięć minut opowieści o sobie: teatr, psychotronika, radiestezja i PRL widziany od podszewki.",
      en:"Seventy minutes of a man telling his own story: theatre, psychotronics, dowsing and communist Poland from the inside."}},
- v_gutt:{t:"Wiktor Gutt — Dzikość dziecka",src:"yt",id:"E_j-owF4aDc",y:"2012",dur:"10:01",cat:"doc",tool:"dokument",
+ v_gutt:{t:"Wiktor Gutt — Dzikość dziecka",src:"yt",id:"E_j-owF4aDc",y:"2012",dur:"10:01",cat:"doc",tool:"reż. Gutt, montaż Przyłuski",
   d:{pl:"Portret artysty, dla którego rysunek dziecka był poważniejszy niż większość sztuki dorosłych.",
      en:"A portrait of the artist for whom a child's drawing was more serious than most adult art."}},
  v_instytut:{t:"Instytut Przemiany Czasu",src:"yt",id:"X8SsATZi4l0",y:"2012",dur:"13:20",cat:"doc",tool:"dokument",
@@ -880,16 +1092,32 @@ const VID = {
  v_biennale:{t:"Biennale Sektor Sztuki",src:"yt",id:"Zfh292xkwMQ",y:"2011",dur:"14:27",cat:"doc",tool:"dokument",
   d:{pl:"Zapis biennale, na którym sztuka wyszła z galerii w miasto i musiała się przed nim wytłumaczyć.",
      en:"A record of the biennial where art left the gallery for the city and had to justify itself there."}},
- v_rabbit:{t:"Follow The White Rabbit 2",src:"yt",id:"99WeIf6PDuQ",y:"2013",dur:"3:40",cat:"doc",tool:"performans",
+ v_yoshimoto:{t:"Bakteria zwana butoh — Daisuke Yoshimoto",src:"vimeo",id:"15041661",y:"2010",dur:"9:53",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Rozmowa z japońskim mistrzem butoh Daisuke Yoshimoto — o tańcu, który zaczyna się tam, gdzie kończy się forma. Z cyklu „Bakteria zwana butoh”; tłumaczy Miho Iwata.",
+     en:"A conversation with the Japanese butoh master Daisuke Yoshimoto — on a dance that begins where form ends. From the “Bacteria Called Butoh” series; interpreting by Miho Iwata."}},
+ v_butohtake:{t:"Butoh — rozmowa z Atsushim Takenouchim",src:"vimeo",id:"33556508",y:"2011",dur:"45:51",cat:"doc",rodzaj:"rozmowa",tool:"rozmowa",
+  d:{pl:"Pełny, niecięty zapis rozmowy z Atsushim Takenouchim: ciało prowadzone przez naturę, pamięć miejsca i praktyka, której nie da się zapisać w choreografii. Pyta Bartek Samitowski.",
+     en:"The full, uncut conversation with Atsushi Takenouchi: a body led by nature, the memory of place, and a practice no choreography can hold. Questions by Bartek Samitowski."}},
+ v_rabbit:{t:"Follow The White Rabbit 2",src:"yt",id:"99WeIf6PDuQ",y:"2013",dur:"3:40",cat:"doc",rodzaj:"performans",tool:"performans",
   d:{pl:"Zapis performansu — druga część cyklu.",
      en:"A performance record — the second part of the cycle."}}
 };
 (function(){
  const PAL={ai:{bg:"#0d0b14",ink:"#efe9f5",acc:"#c58cff"},doc:{bg:"#0f0e0c",ink:"#f2ede4",acc:"#e0a44b"}};
+ /* nie wszystko w archiwum jest dokumentem — rozmowa, performans i etiuda mają własne nagłówki */
+ const RODZAJ={
+  dokument:{pl:"Film · dokument",en:"Film · documentary"},
+  rozmowa:{pl:"Film · rozmowa",en:"Film · interview"},
+  performans:{pl:"Film · performans",en:"Film · performance"},
+  fabula:{pl:"Film · fabuła",en:"Film · fiction"},
+  etiuda:{pl:"Film · etiuda",en:"Film · short"},
+  fragment:{pl:"Film · fragment",en:"Film · excerpt"},
+  zwiastun:{pl:"Film · zwiastun",en:"Film · trailer"},
+  zapis:{pl:"Film · zapis spektaklu",en:"Film · stage recording"}};
  Object.keys(VID).forEach(k=>{
   const v=VID[k];
   P[k]={kind:"video", t:v.t, year:v.cat==="doc"?"":v.y, font:"sans", motif:null,
-    kick:v.cat==="ai"?{pl:"Short · AI",en:"Short · AI"}:{pl:"Film · dokument",en:"Film · documentary"},
+    kick:v.cat==="ai"?{pl:"Short · AI",en:"Short · AI"}:(RODZAJ[v.rodzaj]||RODZAJ.dokument),
     tag:v.lock?{pl:"zgłoszenie festiwalowe",en:"festival submission"}
               :{pl:v.src==="vimeo"?"Vimeo":"YouTube",en:v.src==="vimeo"?"Vimeo":"YouTube"},
     pal:PAL[v.cat], stats:(v.cat==="doc"?[v.dur,v.tool]:[v.dur,v.tool,v.y]).filter(x=>x&&x!=="—"),
@@ -901,13 +1129,14 @@ const VID = {
 /* ═══ wersja angielska: tytuły, liczniki i podpisy filmów ═══
    Pola polskie zostają w P/VID bez zmian; tu tylko to, czego brakowało po angielsku.
    tt(p) i ss(p) wybierają wersję wg LANG — używać ich zamiast p.t i p.stats. */
-const T_EN = {
+const T_EN = {v_yoshimoto:"Bacteria Called Butoh — Daisuke Yoshimoto", v_butohtake:"Butoh — a conversation with Atsushi Takenouchi",
+ 
  sejm:"Sejm Simulator", awangarda:"Avant-garde Cinema", historia:"Animation History", kinonieme:"Silent Cinema", sluchowiska:"Audio Stories for Kids",
  dobranocki:"Legendary Bedtime Cartoons", habermas:"The Discourse of Modernity",
  futurepilot:"FuturePilot: learn to fly a drone", futureform:"FutureForm: your workout app", futuretalk:"FutureTalk: learn to speak well",
  schizogra:"Schizoanalysis: The Game", schizoraport:"Schizoanalysis: The Report",
  ghykakomp:"The Golden Number", switkowski:"Occultism and Magic (1939)",
- klimat:"Climate — an educational portal", polskijazz:"Polish Jazz", afery:"40 Polish Scandals",
+ klimat:"Climate — an educational portal", polskijazz:"Polish Jazz", industrial:"Industrial", angielski:"English with Pokémon", afery:"40 Polish Scandals",
  aferymock:"40 Scandals: Covers", matrycamock:"Matryca: Covers", sheldrake:"Resonance",
  emfazy:"EMFAZY — archive",
  v_gniew:"Wrath (The Iliad)", v_emfazy:"Emfazy and Psychotronics", v_dzik:"The Legend of the Black Boar",
@@ -932,7 +1161,7 @@ const STATS_EN = {
  sectio:["dodecahedron","7 chambers","badge system"], swidzinski:["contextual art","12-point manifesto","1923–2014"],
  ghykakomp:["Matila Ghyka","compendium","with appendices"], switkowski:["Świtkowski","1939","compendium"],
  klimat:["9 chapters","map of 239 countries","NASA · NOAA · GCB"], psychedelic:["7 substances","dose levels","2 versions"],
- pokedex:["1025 Pokémon","1332 TCG cards","PL · EN"], polskijazz:["210 records","Polish Jazz vol. 1–89","40 films"],
+ pokedex:["1025 Pokémon","1332 TCG cards","PL · EN"], polskijazz:["210 records","Polish Jazz vol. 1–89","40 films"], industrial:["260 records","85 from Poland","51 films and talks"], angielski:["24 worlds","100 islands","15,500 recorded lines"],
  przyluski:["poet and playwright","1905–1980","London emigration"],
  aferymock:["second series","dashboard","work in progress"], matrycamock:["v3","proposals","behind the scenes"],
  janweb:["director","mediator","art historian"], futureform:["workout app","army fitness norms 1:1","free"],
@@ -955,46 +1184,45 @@ const ss=p=>(LANG==="en"&&p.stats_en)?p.stats_en:(p.stats||[]);
 
 
 const ROWS = [
- {id:"r-start", t:{pl:"Zacznij tutaj — trzy pewniaki",en:"Start here — three sure bets"},
-  items:["dobranocki","historia","klimat"]},
  {id:"r-new", t:{pl:"Nowości i aktualizacje",en:"New & updated"},
-  items:["sluchowiska","kinonieme","futurepilot","klimat","futuretalk","futureform","matryca","polskijazz","pokedex","cardiosim"]},
+  items:["wiadomosci","angielski","futuretalk","industrial","sejm","sluchowiska","kinonieme","futurepilot","klimat","futureform","matryca","polskijazz","pokedex","cardiosim"]},
  {id:"r-know", t:{pl:"Portale wiedzy — czytaj, klikaj, sprawdzaj się",en:"Knowledge portals — read, explore, test yourself"},
   items:["klimat","hinton","pokedex","sheldrake","mondrian","swidzinski","switkowski","ghykakomp","przyluski"]},
- {id:"r-film", t:{pl:"Streaming — kino, animacja, dobranocki, jazz",en:"Streaming — cinema, animation, cartoons, jazz"},
-  items:["kinonieme","sluchowiska","awangarda","historia","dobranocki","polskijazz"]},
+ {id:"r-film", t:{pl:"Streaming — kino, animacja, dobranocki, jazz, industrial",en:"Streaming — cinema, animation, cartoons, jazz, industrial"},
+  items:["kinonieme","sluchowiska","awangarda","historia","dobranocki","polskijazz","industrial"]},
  {id:"r-data", t:{pl:"Śledztwa i dane",en:"Investigations & data"},
   items:["matryca","afery","panama","cambridge","sejm","oilgas"]},
  {id:"r-sim", t:{pl:"Symulatory",en:"Simulators"},
   items:["cardiosim","psychedelic","nbody","sejm"]},
  {id:"r-games", t:{pl:"Gry — graj i ucz się",en:"Games — play and learn"},
-  items:["sectio","habermas","mnemo","schizogra"]},
+  items:["angielski","sectio","habermas","mnemo","schizogra"]},
  {id:"r-apps", t:{pl:"Aplikacje — za darmo, gotowe",en:"Apps — free, ready"},
   items:["futurepilot","futureform","futuretalk"]},
  {id:"r-vid-ai", t:{pl:"Filmy — shorty AI",en:"Films — AI shorts"},
   items:["v_gniew","v_heret","v_onion","v_occult","v_ccm","v_dolls","v_creative","v_emfazy","v_dzik","v_onemany","v_witness"]},
  {id:"r-vid-doc", t:{pl:"Filmy — dokument i archiwum",en:"Films — documentary & archive"},
-  items:["v_patria","v_chile","v_stone","v_interakcje","v_biegacz","v_instytut","v_rabbit","v_lupa","v_differences","v_zaplatani","v_kontekst","v_einstein","v_kwiek","v_baldyga","v_takenouchi","v_pollywood","v_grandmaster","v_golgota","v_barona","v_nieslony","v_maclennan","v_blackmarket","v_emfazyrozmowa","v_gutt","v_biennale"]},
+  items:["v_patria","v_chile","v_stone","v_interakcje","v_biegacz","v_instytut","v_yoshimoto","v_butohtake","v_rabbit","v_lupa","v_differences","v_zaplatani","v_kontekst","v_einstein","v_kwiek","v_baldyga","v_takenouchi","v_pollywood","v_grandmaster","v_golgota","v_barona","v_nieslony","v_maclennan","v_blackmarket","v_emfazyrozmowa","v_gutt","v_biennale"]},
  {id:"r-hidden", t:{pl:"Projekty niepubliczne",en:"Non-public projects"},
   items:["schizoraport","aferymock","matrycamock","janweb","chamczyk","zem","emfazy"]}
 ];
 
 /* kolejność ustalona ręcznie przez Jana (5.10): najpierw nowości, potem przemieszane rodzaje */
-/* kolejność ustalona ręcznie (14.10): Kino Awangardy otwiera, Sejm po premierze zostaje na 2. pozycji */
-const FEATURED = ["awangarda", "sejm", "sluchowiska", "hinton", "kinonieme", "pokedex", "futurepilot", "historia", "klimat",
-                  "dobranocki", "sectio", "oilgas", "cardiosim", "polskijazz", "matryca", "mnemo",
-                  "futuretalk", "sheldrake", "mondrian", "przyluski"];
+/* kolejność ustalona ręcznie (19.10): dzień premiery Sejm Symulatora — otwiera slideshow */
+/* 28.11: FutureTalk v2 na 2. miejscu (prośba Jana) */
+const FEATURED = ["angielski", "futuretalk", "sejm", "industrial", "awangarda", "sluchowiska", "hinton", "kinonieme", "pokedex", "futurepilot",
+                  "historia", "klimat", "dobranocki", "sectio", "oilgas", "cardiosim", "polskijazz", "matryca", "mnemo", "sheldrake", "mondrian", "przyluski"];
 
 const UI = {
  pl:{  logodesc:"portal wiedzy i zabawy",
   of_title:"Zamieniamy trudne tematy w rzeczy do klikania.",
   of_lede:"Robimy to na zamówienie: portale wiedzy, śledztwa, wizualizacje danych, symulatory i gry edukacyjne — dla muzeów, mediów, instytucji kultury i organizacji. Bez reklam i bez kont. Poniżej projekty, które zbudowaliśmy.",
   of_cta:"Zamówienia →",
-  nav_home:"O nas",nav_apps:"Aplikacje",nav_new:"Nowości",nav_data:"Śledztwa",nav_know:"Wiedza",nav_stream:"Streaming",nav_sim:"Symulatory",nav_games:"Gry",nav_films:"Filmy",nav_hidden:"Niepubliczne",
+  nav_home:"O mnie",nav_apps:"Aplikacje",nav_new:"Nowości",nav_data:"Śledztwa",nav_know:"Wiedza",nav_stream:"Streaming",nav_sim:"Symulatory",nav_games:"Gry",nav_films:"Filmy",nav_hidden:"Niepubliczne",
   nav_search:"Szukaj",nav_studio:"Zamówienia",nav_contact:"Kontakt",nav_order:"Zamówienia",search:"szukaj projektu…",
   open:"▶ Otwórz",more:"ⓘ Szczegóły",openFull:{portal:"▶ Otwórz portal",site:"▶ Otwórz stronę",app:"▶ Otwórz aplikację"},
   demo:"✉ Demo na życzenie",close:"Zamknij",
   share:"🔗 Kopiuj link",shared:"✓ Skopiowano",
+  nav_sup:"Wesprzyj",jn_kick:"Bez pośredników",jn_title:"Cześć, tu Janek.",jn_lede:"Nie firma, nie podmiot, nie baza danych. Chcesz być w kontakcie — wpisz się.",jn_btn:"Wpisz mnie",jn_ok:"Dzięki! Odezwę się, kiedy powstanie coś nowego. — Janek",jn_note:"Adres trafi tylko do mojej skrzynki, nie do systemu mailingowego. Piszę rzadko. Wypisanie: odpisz „stop”.",jn_sup:"A jeśli chcesz, żeby portale zostały darmowe — wesprzyj →",
   s_kick:"Zamówienia",s_title:"Złożone idee, interaktywnie.",
   s_lede:"FutureShow buduje interaktywne śledztwa, portale wiedzy, symulacje i gry edukacyjne — dla muzeów, mediów, edukacji i NGO. Wszystko statyczne, bez reklam i kont, dwujęzyczne, budowane AI-natywnie.",
   s_cta1:"✉ Napisz do nas",s_cta2:"Zacznij projekt →",
@@ -1004,11 +1232,12 @@ const UI = {
   of_title:"We turn hard subjects into things you can click.",
   of_lede:"We build them to order: knowledge portals, investigations, data visualisations, simulators and educational games — for museums, media, cultural institutions and NGOs. No ads, no accounts. Below: the projects we have built.",
   of_cta:"Commissions →",
-  nav_home:"About us",nav_apps:"Apps",nav_new:"New",nav_data:"Investigations",nav_know:"Knowledge",nav_stream:"Streaming",nav_sim:"Simulators",nav_games:"Games",nav_films:"Films",nav_hidden:"Non-public",
+  nav_home:"About me",nav_apps:"Apps",nav_new:"New",nav_data:"Investigations",nav_know:"Knowledge",nav_stream:"Streaming",nav_sim:"Simulators",nav_games:"Games",nav_films:"Films",nav_hidden:"Non-public",
   nav_search:"Search",nav_studio:"Commissions",nav_contact:"Contact",nav_order:"Commissions",search:"search projects…",
   open:"▶ Open",more:"ⓘ Details",openFull:{portal:"▶ Open portal",site:"▶ Open site",app:"▶ Open app"},
   demo:"✉ Request a demo",close:"Close",
   share:"🔗 Copy link",shared:"✓ Copied",
+  nav_sup:"Support",jn_kick:"No middlemen",jn_title:"Hi, it’s Janek.",jn_lede:"Not a company, not an entity, not a database. Want to stay in touch? Leave your email.",jn_btn:"Count me in",jn_ok:"Thanks! I’ll write when something new is out. — Janek",jn_note:"Your address goes only to my inbox, not to a mailing system. I write rarely. To unsubscribe, reply “stop”.",jn_sup:"Want these portals to stay free? Support them →",
   s_kick:"Commissions",s_title:"Complex ideas, made interactive.",
   s_lede:"FutureShow builds interactive investigations, knowledge portals, simulations and educational games — for museums, media, education and NGOs. All static, no ads, no accounts, bilingual, built AI-natively.",
   s_cta1:"✉ Get in touch",s_cta2:"Start a project →",
@@ -1034,6 +1263,14 @@ function motif(k,pal){
   d+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${a}"/>
    <circle cx="44" cy="74" r="2" fill="${i}" opacity=".45"/><circle cx="160" cy="96" r="2.4" fill="${i}" opacity=".3"/>
    <circle cx="72" cy="46" r="1.6" fill="${i}" opacity=".28"/><circle cx="138" cy="58" r="1.8" fill="${a}" opacity=".4"/>`;
+  return sv(d)}
+ if(k==="hazard"){let d=`<rect x="0" y="86" width="200" height="26" fill="${a}"/>`;
+  for(let x=-24;x<=210;x+=18)d+=`<polygon points="${x},112 ${x+9},112 ${x+22},86 ${x+13},86" fill="${pal.bg}"/>`;
+  const v=[0,-18,9,-34,22,-7,41,-26,13,-48,30,-12,52,-31,6,-22,37,-9,24,-44,15,-28,46,-5,-16,33,-39,11,-24,19,-6,0];
+  let pts="";v.forEach((y,j)=>{pts+=`${(14+j*5.75).toFixed(1)},${(166+y*.8).toFixed(1)} `});
+  d+=`<polyline points="${pts}" fill="none" stroke="${a}" stroke-width="2.6" stroke-linejoin="miter"/>
+   <polyline points="${pts}" fill="none" stroke="${i}" stroke-width=".8" opacity=".35" transform="translate(3 4)"/>
+   <rect x="14" y="214" width="172" height="3" fill="#d2491c"/><rect x="14" y="222" width="64" height="3" fill="${i}" opacity=".5"/>`;
   return sv(d)}
  if(k==="stripes"){let d="";const c=["#2b4a7d","#3f6ea8","#6fa3c9","#a9c8dd","#e6d7c3","#e8a06a","#d9663f","#b83521","#8c1c10"];
   for(let j=0;j<18;j++)d+=`<rect x="${8+j*10.5}" y="34" width="9.4" height="152" fill="${c[Math.min(8,Math.floor(j*9/18))]}"/>`;
@@ -1216,7 +1453,7 @@ const fontFor = f => f==="disp"?"var(--disp)":f==="serif"?"var(--serif)":"var(--
 const wFor = f => f==="disp"?"400":f==="serif"?"600":"800";
 const gal = k => (GALLERY[k]||[]).map(f=>ASSET+f+".jpg");
 /* pionowe plakaty dla kart (hero i modal uzywaja galerii 16:9) */
-const POSTER = {sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
+const POSTER = {angielski:1,wiadomosci:1,sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,industrial:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
 /* zdjecia pionowe / kadry filmowe, ktore dobrze znosza przyciecie do 2:3 — reszta pokazuje sie jako pasek 16:9 */
 const FULL = {mnemo:1,mondrian:1,schizogra:1,przyluski:1,hinton:1,switkowski:1,sejm:1,nbody:1,awangarda:1,dobranocki:1};
 Object.keys(VID).forEach(k=>{ FULL[k]=1; });   // filmy: miniatura na całą kartę
@@ -1276,7 +1513,9 @@ const KEYS = {
  klimat:"ocieplenie co2 emisje nasa temperatura lodowce klimat climate warming emissions",
  psychedelic:"lsd psylocybina dmt mdma ketamina mózg neuronauka brain neuroscience",
  pokedex:"pokemon pokémon karty tcg gry anime cards games",
+ angielski:"angielski english nauka języka gra dla dzieci pokemon pokémon słówka lekcje learn english kids game",
  polskijazz:"jazz płyty muzyka komeda stańko winyl trąbka records music vinyl",
+ industrial:"industrial noise ebm dark ambient neofolk płyty muzyka throbbing gristle laibach neubauten coil current 93 obuh zamilska records music",
  futureform:"kalistenika trening mon sprawność wojsko ćwiczenia fitness training army",
  futuretalk:"retoryka charyzma wystąpienia mowa perswazja rozmowa rhetoric speaking persuasion",
  futurepilot:"dron drony pilot lot latanie operator trening uav fpv drone flying trainer",
@@ -1510,6 +1749,12 @@ function openModal(k){
  try{history.replaceState(null,"","#m="+k)}catch(e){}
  document.getElementById("mclose").onclick=closeModal;
  document.getElementById("mclose2").onclick=closeModal;
+ if(p.link){
+  const b=m.querySelector(".m-banner"),go=()=>window.open(lk(p),"_blank","noopener");
+  b.classList.add("m-go");b.setAttribute("role","link");b.tabIndex=0;b.title=openLabel(p).replace(/^▶\s*/,"");
+  b.onclick=e=>{if(!e.target.closest(".m-close,[data-mgoto],a,button"))go();};
+  b.onkeydown=e=>{if(e.key==="Enter")go();};
+ }
  shareBtn(k);
  clearInterval(modalTimer);
  if(g.length>1 && !matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -1540,7 +1785,7 @@ document.addEventListener("click",e=>{
   const m=document.getElementById("modal");const j=+dotm.dataset.mgoto;
   [...m.querySelectorAll(".m-banner img")].forEach((im,x)=>im.classList.toggle("cur",x===j));
   [...m.querySelectorAll(".m-dot")].forEach((d,x)=>d.classList.toggle("on",x===j));return}
- const card=e.target.closest(".card");if(card){openModal(card.dataset.k);return}
+ const card=e.target.closest(".card");if(card){const pk=P[card.dataset.k];/* wiadomosci:direct */if(pk&&pk.direct){location.href=lk(pk);return}openModal(card.dataset.k);return}
  const info=e.target.closest("[data-open]");if(info){openModal(info.dataset.open);return}
  const dot=e.target.closest("[data-goto]");if(dot){heroGo(+dot.dataset.goto);heroAuto();return}
  const hn=e.target.closest("[data-hnav]");if(hn){heroGo(heroIx + +hn.dataset.hnav);heroAuto();return}

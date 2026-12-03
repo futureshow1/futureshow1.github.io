@@ -23,7 +23,7 @@ a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 nav{display:flex;align-items:center;gap:18px;padding:22px 24px;max-width:1200px;margin:0 auto}
 .logo{font:800 22px var(--sans);text-decoration:none;letter-spacing:.01em}.logo span{color:var(--cyan)}
-nav .sp{flex:1}nav a.back{font:500 13px var(--mono);color:var(--dim);text-decoration:none}nav a.back:hover{color:var(--ink)}
+nav .sp{flex:1}.lng{display:flex;gap:2px;font:600 12px var(--mono)}.lng a{padding:5px 8px;border:1px solid var(--line);color:var(--dim);text-decoration:none}.lng a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}nav a.back{font:500 13px var(--mono);color:var(--dim);text-decoration:none}nav a.back:hover{color:var(--ink)}
 .kick{font:700 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
 .hello{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;padding:64px 0 40px}
 .photo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#14304a,#05070c 72%);border:1px solid var(--line);
@@ -77,85 +77,85 @@ footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--faint);fon
 <script data-goatcounter="https://futureshow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<nav><a class="logo" href="../">FUTURE<span>SHOW</span></a><div class="sp"></div><a class="back" href="../">← wróć do portali</a></nav>
+<nav><a class="logo" href="../">FUTURE<span>SHOW</span></a><div class="sp"></div><span class="lng"><a href="?lang=pl" data-l="pl">PL</a><a href="?lang=en" data-l="en">EN</a></span><a class="back" href="../" data-t="back">← wróć do portali</a></nav>
 
 <main class="wrap">
   <div class="hello">
     <!-- Photo slot: put Jan's portrait at /assets/janek.jpg and it replaces the monogram -->
     <div class="photo" id="photo">J</div>
     <div>
-      <div class="kick">Wesprzyj</div>
-      <h1>Cześć, tu Janek.</h1>
-      <p class="lede">Nie firma, nie podmiot, nie baza danych. Jeden człowiek, który buduje te portale — <b>za darmo, bez reklam, bez kont i bez śledzenia</b>. Jeśli chcesz, żeby tak zostało, możesz w tym pomóc.</p>
+      <div class="kick" data-t="kick">Wesprzyj</div>
+      <h1 data-t="h1">Cześć, tu Janek.</h1>
+      <p class="lede" data-t="lede">Nie firma, nie podmiot, nie baza danych. Jeden człowiek, który buduje te portale — <b>za darmo, bez reklam, bez kont i bez śledzenia</b>. Jeśli chcesz, żeby tak zostało, możesz w tym pomóc.</p>
     </div>
   </div>
 
   <div class="facts">
-    <div class="fact"><b>564</b><span>filmy kina awangardy</span></div>
-    <div class="fact"><b>828</b><span>filmów kina niemego</span></div>
-    <div class="fact"><b>239</b><span>krajów na mapie klimatu</span></div>
-    <div class="fact"><b>2×</b><span>dziennie Wiadomości</span></div>
+    <div class="fact"><b>564</b><span data-t="f1">filmy kina awangardy</span></div>
+    <div class="fact"><b>828</b><span data-t="f2">filmów kina niemego</span></div>
+    <div class="fact"><b>239</b><span data-t="f3">krajów na mapie klimatu</span></div>
+    <div class="fact"><b>2×</b><span data-t="f4">dziennie Wiadomości</span></div>
   </div>
 
   <section>
-    <h2>Jak możesz pomóc</h2>
+    <h2 data-t="how">Jak możesz pomóc</h2>
     <div class="ways">
       <div class="way main" id="wayPatronite">
-        <div class="kick">Co miesiąc · Patronite</div>
-        <h3>Zostań patronem</h3>
-        <p>Stałe wsparcie, nawet małe, pozwala planować: utrzymać serwery i zrobić kolejny portal.</p>
+        <div class="kick" data-t="pk">Co miesiąc · Patronite</div>
+        <h3 data-t="ph">Zostań patronem</h3>
+        <p data-t="pp">Stałe wsparcie, nawet małe, pozwala planować: utrzymać serwery i zrobić kolejny portal.</p>
         <ul class="tiers">
-          <li><b>10 zł</b>imię na liście podziękowań</li>
-          <li><b>25 zł</b>głos, jaki portal powstanie następny</li>
-          <li><b>50 zł</b>szkice z pracowni przed premierą</li>
-          <li><b>100 zł</b>imię w stopce wybranego portalu</li>
+          <li data-t="t1"><b>10 zł</b>imię na liście podziękowań</li>
+          <li data-t="t2"><b>25 zł</b>głos, jaki portal powstanie następny</li>
+          <li data-t="t3"><b>50 zł</b>szkice z pracowni przed premierą</li>
+          <li data-t="t4"><b>100 zł</b>imię w stopce wybranego portalu</li>
         </ul>
-        <a class="btn btn-y" id="btnPatronite" href="#" target="_blank" rel="noopener">Wspieram co miesiąc →</a>
+        <a class="btn btn-y" id="btnPatronite" href="#" target="_blank" rel="noopener" data-t="pbtn">Wspieram co miesiąc →</a>
       </div>
       <div class="way" id="wayOnce">
-        <div class="kick">Jednorazowo</div>
-        <h3>Postaw kawę</h3>
-        <p id="onceText">Jedna wpłata, bez konta i zobowiązań. BLIK, przelew lub karta.</p>
-        <a class="btn btn-o" id="btnKawa" href="#" target="_blank" rel="noopener">Stawiam kawę →</a>
-        <a class="pp" id="btnPaypal" href="#" target="_blank" rel="noopener" hidden>albo PayPal — także z zagranicy →</a>
+        <div class="kick" data-t="ok">Jednorazowo</div>
+        <h3 data-t="oh">Postaw kawę</h3>
+        <p id="onceText" data-t="otext">Jedna wpłata, bez konta i zobowiązań. BLIK, przelew lub karta.</p>
+        <a class="btn btn-o" id="btnKawa" href="#" target="_blank" rel="noopener" data-t="obtn">Stawiam kawę →</a>
+        <a class="pp" id="btnPaypal" href="#" target="_blank" rel="noopener" hidden data-t="ppl">albo PayPal — także z zagranicy →</a>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Na co idą pieniądze</h2>
-    <p class="money"><b>Serwery, domeny i narzędzia</b> — żeby portale działały bez przerw i bez reklam. <b>Czas</b> — każdy nowy portal to kilkadziesiąt godzin pracy. Raz na kwartał napiszę tu, ile wpłynęło i na co poszło.</p>
+    <h2 data-t="money">Na co idą pieniądze</h2>
+    <p class="money" data-t="moneyp"><b>Serwery, domeny i narzędzia</b> — żeby portale działały bez przerw i bez reklam. <b>Czas</b> — każdy nowy portal to kilkadziesiąt godzin pracy. Raz na kwartał napiszę tu, ile wpłynęło i na co poszło.</p>
   </section>
 
   <section>
-    <h2>Bez pieniędzy też pomagasz</h2>
+    <h2 data-t="free">Bez pieniędzy też pomagasz</h2>
     <div class="free">
-      <div><b>Udostępnij</b><span>Wyślij jeden portal komuś, komu się spodoba. To najskuteczniejsza pomoc.</span></div>
-      <div><b>Napisz, co poprawić</b><span>Błąd, brakujący film, pomysł na portal — <a href="../studio/#contact">kontakt</a>.</span></div>
-      <div><b>Bądź w kontakcie</b><span>Zostaw maila poniżej — odezwę się, kiedy powstanie coś nowego.</span></div>
+      <div data-t="fr1"><b>Udostępnij</b><span>Wyślij jeden portal komuś, komu się spodoba. To najskuteczniejsza pomoc.</span></div>
+      <div data-t="fr2"><b>Napisz, co poprawić</b><span>Błąd, brakujący film, pomysł na portal — <a href="../studio/#contact">kontakt</a>.</span></div>
+      <div data-t="fr3"><b>Bądź w kontakcie</b><span>Zostaw maila poniżej — odezwę się, kiedy powstanie coś nowego.</span></div>
     </div>
   </section>
 
   <section>
     <div class="jn">
-      <div class="kick">Bądź w kontakcie</div>
-      <h2 style="margin:10px 0 0">Chcesz być w kontakcie? Wpisz się.</h2>
+      <div class="kick" data-t="jk">Bądź w kontakcie</div>
+      <h2 style="margin:10px 0 0" data-t="jh">Chcesz być w kontakcie? Wpisz się.</h2>
       <form class="jn-form">
         <input type="hidden" name="access_key" value="41c76e7b-9154-4f68-a910-e76ae4d498f4">
         <input type="hidden" name="subject" value="[LISTA] Janek — chcę być w kontakcie">
         <input type="hidden" name="from_name" value="futureshow.pl/wesprzyj">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <input type="email" name="email" required placeholder="twój@email.pl" aria-label="Adres e-mail">
-        <button class="btn" type="submit" style="margin-top:0">Wpisz mnie</button>
+        <button class="btn" type="submit" style="margin-top:0" data-t="jb">Wpisz mnie</button>
       </form>
-      <p class="ok" role="status">Dzięki! Odezwę się, kiedy będzie coś nowego. — Janek</p>
-      <small>Twój adres trafi tylko do mojej skrzynki pocztowej, nie do żadnego systemu mailingowego. Napiszę rzadko. Żeby się wypisać, odpisz „stop”.</small>
+      <p class="ok" role="status" data-t="jok">Dzięki! Odezwę się, kiedy będzie coś nowego. — Janek</p>
+      <small data-t="jnote">Twój adres trafi tylko do mojej skrzynki pocztowej, nie do żadnego systemu mailingowego. Napiszę rzadko. Żeby się wypisać, odpisz „stop”.</small>
     </div>
   </section>
 
   <!-- Patron list: shown only when PATRONS has at least 10 names (empty list looks worse than none) -->
   <section id="thanksSec" hidden>
-    <h2>Dziękuję</h2>
+    <h2 data-t="thx">Dziękuję</h2>
     <p class="thanks" id="thanks"></p>
   </section>
 </main>
@@ -163,6 +163,40 @@ footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--faint);fon
 <footer>FUTURESHOW · Jan Przyłuski · futureshow@proton.me</footer>
 
 <script>
+/* Language: ?lang=en|pl, else the site-wide choice in localStorage "lang", else Polish. */
+const EN={
+ _title:"Support FutureShow",
+ back:"← back to the portals",kick:"Support",h1:"Hi, it’s Janek.",
+ lede:"Not a company, not an entity, not a database. One person who builds these portals — <b>free, no ads, no accounts and no tracking</b>. If you want it to stay that way, you can help.",
+ f1:"avant-garde films",f2:"silent films",f3:"countries on the climate map",f4:"news editions a day (in Polish)",
+ how:"How you can help",pk:"Monthly · Patronite",ph:"Become a patron",
+ pp:"Steady support, even a small one, lets me plan: keep the servers running and build the next portal.",
+ t1:"<b>10 zł</b>your name on the thank-you list",t2:"<b>25 zł</b>a vote on which portal comes next",t3:"<b>50 zł</b>studio sketches before release",t4:"<b>100 zł</b>your name in the footer of a portal of your choice",
+ pbtn:"Support monthly →",ok:"One-off",oh:"Buy me a coffee",
+ otext:"A single payment, no account and no commitment. BLIK, bank transfer or card.",obtn:"Buy a coffee →",ppl:"or PayPal — from anywhere in the world →",
+ otext_pp:"A single payment of any amount, no strings attached. Via PayPal — from anywhere in the world.",obtn_pp:"Pay with PayPal →",
+ money:"Where the money goes",
+ moneyp:"<b>Servers, domains and tools</b> — so the portals run without breaks and without ads. <b>Time</b> — every new portal takes dozens of hours of work. Once a quarter I’ll post here how much came in and what it was spent on.",
+ free:"You can help without money too",
+ fr1:"<b>Share</b><span>Send one portal to someone who’ll enjoy it. It’s the most effective help.</span>",
+ fr2:"<b>Tell me what to fix</b><span>A mistake, a missing film, an idea for a portal — <a href=\"../studio/#contact\">contact</a>.</span>",
+ fr3:"<b>Stay in touch</b><span>Leave your email below — I’ll write when something new comes out.</span>",
+ jk:"Stay in touch",jh:"Want to stay in touch? Sign up.",jb:"Count me in",jok:"Thanks! I’ll write when there’s something new. — Janek",
+ jnote:"Your address goes only to my mailbox, not to any mailing system. I’ll write rarely. To unsubscribe, reply “stop”.",
+ thx:"Thank you",soon:"coming soon",sending:"Sending…",retry:"Try again"
+};
+const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');let l=q;
+  if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+  if(q){try{localStorage.setItem('lang',q)}catch(e){}}
+  return l==='en'?'en':'pl'})();
+document.querySelectorAll('.lng a').forEach(a=>a.classList.toggle('on',a.dataset.l===LANG));
+if(LANG==='en'){
+  document.documentElement.lang='en';document.title=EN._title;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=EN[e.dataset.t];if(v!=null)e.innerHTML=v});
+  const em=document.querySelector('.jn input[type=email]');if(em)em.placeholder='your@email.com';
+  const s=document.querySelector('input[name=subject]');if(s)s.value='[LISTA] Janek — stay in touch (EN)';
+}
+const tr=(k,pl)=>LANG==='en'?EN[k]:pl;
 /* Fill in when the profiles exist. Empty link = button shows "wkrótce" and is disabled. */
 const LINKS={patronite:'',kawa:'',paypal:'https://paypal.me/janekprzyluski'}; /* paypal: adres paypal.me/…, nie e-mail */
 const PATRONS=[];
@@ -170,22 +204,22 @@ const PATRONS=[];
 if(!LINKS.patronite){document.getElementById('wayPatronite').hidden=true;document.querySelector('.ways').classList.add('one');document.getElementById('wayOnce').classList.add('main')}
 /* No BuyCoffee/zrzutka yet but PayPal set: PayPal becomes the main one-time button. */
 if(!LINKS.kawa&&LINKS.paypal){LINKS.kawa=LINKS.paypal;LINKS.paypal='';
-  document.getElementById('onceText').textContent='Jedna wpłata w dowolnej kwocie, bez zobowiązań. Przez PayPal — także z zagranicy.';
-  document.getElementById('btnKawa').textContent='Wpłacam przez PayPal →';
+  document.getElementById('onceText').textContent=tr('otext_pp','Jedna wpłata w dowolnej kwocie, bez zobowiązań. Przez PayPal — także z zagranicy.');
+  document.getElementById('btnKawa').textContent=tr('obtn_pp','Wpłacam przez PayPal →');
   if(!LINKS.patronite)document.getElementById('btnKawa').className='btn btn-y'}
 for(const [id,key] of [['btnPatronite','patronite'],['btnKawa','kawa']]){
   const a=document.getElementById(id);
   if(LINKS[key])a.href=LINKS[key];
-  else{a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.insertAdjacentHTML('afterend','<span class="soon">wkrótce</span>')}
+  else{a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.insertAdjacentHTML('afterend','<span class="soon">'+tr('soon','wkrótce')+'</span>')}
 }
 if(LINKS.paypal){const pp=document.getElementById('btnPaypal');pp.href=LINKS.paypal;pp.hidden=false}
 if(PATRONS.length>=10){document.getElementById('thanks').textContent=PATRONS.join(' · ');document.getElementById('thanksSec').hidden=false}
 const img=new Image();img.onload=()=>{const p=document.getElementById('photo');p.textContent='';img.alt='Janek';p.appendChild(img)};img.src='../assets/janek.jpg';
 document.querySelectorAll('.jn-form').forEach(f=>f.addEventListener('submit',async e=>{
-  e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Wysyłam…';
+  e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent=tr('sending','Wysyłam…');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});const j=await r.json();if(!j.success)throw 0;
     f.style.display='none';f.parentNode.querySelector('.ok').style.display='block'}
-  catch(_){b.disabled=false;b.textContent='Spróbuj jeszcze raz'}
+  catch(_){b.disabled=false;b.textContent=tr('retry','Spróbuj jeszcze raz')}
 }));
 </script>
 </body>
