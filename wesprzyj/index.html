@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wesprzyj FutureShow</title>
+<meta name="description" content="Darmowe portale wiedzy, śledztwa i symulatory bez reklam, kont i śledzenia. Wesprzyj, żeby zostały otwarte.">
+<link rel="canonical" href="https://futureshow.pl/wesprzyj/">
+<meta property="og:title" content="Wesprzyj FutureShow">
+<meta property="og:description" content="Darmowe portale wiedzy bez reklam, kont i śledzenia — utrzymywane przez ludzi, nie przez algorytmy.">
+<meta property="og:image" content="https://futureshow.pl/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c;--bg2:#0a0e17;--ink:#e9edf5;--dim:#aab4c6;--faint:#7a8499;
+  --cyan:#6fd6ff;--green:#3ddc97;--yellow:#f2c94c;--red:#ff6b6b;--line:rgba(233,237,245,.1);
+  --sans:'Inter','Helvetica Neue',sans-serif;--mono:'JetBrains Mono','Courier New',monospace;--disp:'Archivo Black','Arial Black',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:18px;padding:22px 24px;max-width:1200px;margin:0 auto}
+.logo{font:800 22px var(--sans);text-decoration:none;letter-spacing:.01em}.logo span{color:var(--cyan)}
+nav .sp{flex:1}nav a.back{font:500 13px var(--mono);color:var(--dim);text-decoration:none}nav a.back:hover{color:var(--ink)}
+.kick{font:700 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.hello{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;padding:64px 0 40px}
+.photo{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#14304a,#05070c 72%);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 74px/1 var(--disp)}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font:400 clamp(40px,6vw,68px)/1 var(--disp);text-transform:uppercase;margin-top:12px}
+.lede{font-size:19px;color:var(--dim);margin-top:16px;max-width:60ch}
+.lede b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 56px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(233,237,245,.02)}
+.fact b{display:block;font:800 30px var(--sans);letter-spacing:-.02em}
+.fact span{color:var(--faint);font-size:13px}
+h2{font:400 30px/1.05 var(--disp);text-transform:uppercase;margin:0 0 18px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ways.one{grid-template-columns:1fr;max-width:560px}
+.way[hidden],.pp[hidden]{display:none}
+.way{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(180deg,rgba(233,237,245,.04),rgba(233,237,245,.01));display:flex;flex-direction:column;gap:12px}
+.way.main{border-color:rgba(242,201,76,.45);background:linear-gradient(180deg,rgba(242,201,76,.12),rgba(242,201,76,.02))}
+.way h3{font-size:22px;font-weight:800}
+.way p{color:var(--dim);font-size:15px}
+.tiers{list-style:none;display:grid;gap:6px;margin:4px 0 6px}
+.tiers li{display:flex;gap:12px;font-size:14px;color:var(--dim)}.tiers li b{color:var(--ink);min-width:56px;font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px var(--sans);padding:15px 22px;border-radius:12px;text-decoration:none;border:1px solid transparent;cursor:pointer;margin-top:auto}
+.btn-y{background:var(--yellow);color:#1a1300}.btn-y:hover{filter:brightness(1.07)}
+.pp{display:block;margin-top:12px;font-size:14px;color:var(--dim);text-align:center}.pp:hover{color:var(--ink)}
+.btn-o{border-color:var(--line);color:var(--ink);background:transparent}.btn-o:hover{border-color:rgba(233,237,245,.3)}
+.btn[aria-disabled="true"]{opacity:.5;cursor:default;pointer-events:none}
+.soon{font:500 12px var(--mono);color:var(--faint)}
+section{padding:0 0 56px}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.free div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.free b{display:block;margin-bottom:4px}
+.free span{color:var(--dim);font-size:14px}
+.money{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;color:var(--dim);max-width:70ch}
+.money b{color:var(--ink)}
+/* contact form, same as on the home page */
+.jn{border:1px solid var(--line);border-radius:18px;padding:28px;background:rgba(111,214,255,.04)}
+.jn form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.jn input[type=email]{flex:1;min-width:240px;background:#0a0e17;border:1px solid rgba(233,237,245,.18);color:var(--ink);border-radius:12px;padding:15px 16px;font:500 16px var(--sans)}
+.jn input[type=email]:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.jn button{background:var(--cyan);color:#05131c;border:none}
+.jn small{display:block;color:var(--faint);font-size:12.5px;margin-top:12px}
+.jn .ok{color:var(--green);font-weight:700;margin-top:14px;display:none}
+.thanks{color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--faint);font:500 12px var(--mono);text-align:center}
+@media(max-width:760px){
+  .hello{grid-template-columns:1fr;gap:20px;padding-top:36px}.photo{width:110px;height:110px;font-size:54px}
+  .facts{grid-template-columns:1fr 1fr}.ways,.free{grid-template-columns:1fr}
+}
+</style>
+<script data-goatcounter="https://futureshow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="../">FUTURE<span>SHOW</span></a><div class="sp"></div><a class="back" href="../">← wróć do portali</a></nav>
+
+<main class="wrap">
+  <div class="hello">
+    <!-- Photo slot: put Jan's portrait at /assets/janek.jpg and it replaces the monogram -->
+    <div class="photo" id="photo">J</div>
+    <div>
+      <div class="kick">Wesprzyj</div>
+      <h1>Cześć, tu Janek.</h1>
+      <p class="lede">Nie firma, nie podmiot, nie baza danych. Jeden człowiek, który buduje te portale — <b>za darmo, bez reklam, bez kont i bez śledzenia</b>. Jeśli chcesz, żeby tak zostało, możesz w tym pomóc.</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>564</b><span>filmy kina awangardy</span></div>
+    <div class="fact"><b>828</b><span>filmów kina niemego</span></div>
+    <div class="fact"><b>239</b><span>krajów na mapie klimatu</span></div>
+    <div class="fact"><b>2×</b><span>dziennie Wiadomości</span></div>
+  </div>
+
+  <section>
+    <h2>Jak możesz pomóc</h2>
+    <div class="ways">
+      <div class="way main" id="wayPatronite">
+        <div class="kick">Co miesiąc · Patronite</div>
+        <h3>Zostań patronem</h3>
+        <p>Stałe wsparcie, nawet małe, pozwala planować: utrzymać serwery i zrobić kolejny portal.</p>
+        <ul class="tiers">
+          <li><b>10 zł</b>imię na liście podziękowań</li>
+          <li><b>25 zł</b>głos, jaki portal powstanie następny</li>
+          <li><b>50 zł</b>szkice z pracowni przed premierą</li>
+          <li><b>100 zł</b>imię w stopce wybranego portalu</li>
+        </ul>
+        <a class="btn btn-y" id="btnPatronite" href="#" target="_blank" rel="noopener">Wspieram co miesiąc →</a>
+      </div>
+      <div class="way" id="wayOnce">
+        <div class="kick">Jednorazowo</div>
+        <h3>Postaw kawę</h3>
+        <p id="onceText">Jedna wpłata, bez konta i zobowiązań. BLIK, przelew lub karta.</p>
+        <a class="btn btn-o" id="btnKawa" href="#" target="_blank" rel="noopener">Stawiam kawę →</a>
+        <a class="pp" id="btnPaypal" href="#" target="_blank" rel="noopener" hidden>albo PayPal — także z zagranicy →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Na co idą pieniądze</h2>
+    <p class="money"><b>Serwery, domeny i narzędzia</b> — żeby portale działały bez przerw i bez reklam. <b>Czas</b> — każdy nowy portal to kilkadziesiąt godzin pracy. Raz na kwartał napiszę tu, ile wpłynęło i na co poszło.</p>
+  </section>
+
+  <section>
+    <h2>Bez pieniędzy też pomagasz</h2>
+    <div class="free">
+      <div><b>Udostępnij</b><span>Wyślij jeden portal komuś, komu się spodoba. To najskuteczniejsza pomoc.</span></div>
+      <div><b>Napisz, co poprawić</b><span>Błąd, brakujący film, pomysł na portal — <a href="../studio/#contact">kontakt</a>.</span></div>
+      <div><b>Bądź w kontakcie</b><span>Zostaw maila poniżej — odezwę się, kiedy powstanie coś nowego.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="jn">
+      <div class="kick">Bądź w kontakcie</div>
+      <h2 style="margin:10px 0 0">Chcesz być w kontakcie? Wpisz się.</h2>
+      <form class="jn-form">
+        <input type="hidden" name="access_key" value="41c76e7b-9154-4f68-a910-e76ae4d498f4">
+        <input type="hidden" name="subject" value="[LISTA] Janek — chcę być w kontakcie">
+        <input type="hidden" name="from_name" value="futureshow.pl/wesprzyj">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="email" name="email" required placeholder="twój@email.pl" aria-label="Adres e-mail">
+        <button class="btn" type="submit" style="margin-top:0">Wpisz mnie</button>
+      </form>
+      <p class="ok" role="status">Dzięki! Odezwę się, kiedy będzie coś nowego. — Janek</p>
+      <small>Twój adres trafi tylko do mojej skrzynki pocztowej, nie do żadnego systemu mailingowego. Napiszę rzadko. Żeby się wypisać, odpisz „stop”.</small>
+    </div>
+  </section>
+
+  <!-- Patron list: shown only when PATRONS has at least 10 names (empty list looks worse than none) -->
+  <section id="thanksSec" hidden>
+    <h2>Dziękuję</h2>
+    <p class="thanks" id="thanks"></p>
+  </section>
+</main>
+
+<footer>FUTURESHOW · Jan Przyłuski · futureshow@proton.me</footer>
+
+<script>
+/* Fill in when the profiles exist. Empty link = button shows "wkrótce" and is disabled. */
+const LINKS={patronite:'',kawa:'',paypal:'https://paypal.me/janekprzyluski'}; /* paypal: adres paypal.me/…, nie e-mail */
+const PATRONS=[];
+/* No Patronite yet: hide its card instead of showing a dead button. */
+if(!LINKS.patronite){document.getElementById('wayPatronite').hidden=true;document.querySelector('.ways').classList.add('one');document.getElementById('wayOnce').classList.add('main')}
+/* No BuyCoffee/zrzutka yet but PayPal set: PayPal becomes the main one-time button. */
+if(!LINKS.kawa&&LINKS.paypal){LINKS.kawa=LINKS.paypal;LINKS.paypal='';
+  document.getElementById('onceText').textContent='Jedna wpłata w dowolnej kwocie, bez zobowiązań. Przez PayPal — także z zagranicy.';
+  document.getElementById('btnKawa').textContent='Wpłacam przez PayPal →';
+  if(!LINKS.patronite)document.getElementById('btnKawa').className='btn btn-y'}
+for(const [id,key] of [['btnPatronite','patronite'],['btnKawa','kawa']]){
+  const a=document.getElementById(id);
+  if(LINKS[key])a.href=LINKS[key];
+  else{a.setAttribute('aria-disabled','true');a.removeAttribute('target');a.insertAdjacentHTML('afterend','<span class="soon">wkrótce</span>')}
+}
+if(LINKS.paypal){const pp=document.getElementById('btnPaypal');pp.href=LINKS.paypal;pp.hidden=false}
+if(PATRONS.length>=10){document.getElementById('thanks').textContent=PATRONS.join(' · ');document.getElementById('thanksSec').hidden=false}
+const img=new Image();img.onload=()=>{const p=document.getElementById('photo');p.textContent='';img.alt='Janek';p.appendChild(img)};img.src='../assets/janek.jpg';
+document.querySelectorAll('.jn-form').forEach(f=>f.addEventListener('submit',async e=>{
+  e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Wysyłam…';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});const j=await r.json();if(!j.success)throw 0;
+    f.style.display='none';f.parentNode.querySelector('.ok').style.display='block'}
+  catch(_){b.disabled=false;b.textContent='Spróbuj jeszcze raz'}
+}));
+</script>
+</body>
+</html>
