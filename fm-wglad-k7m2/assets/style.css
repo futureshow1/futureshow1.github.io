@@ -1,0 +1,333 @@
+/* Kopia strony Fundacji im. Kazimierza i Zofii Moczarskich: barwy i kroje za oryginałem (cyjan, granat, Poppins, wąski krój tytułów) */
+:root{
+  --cyan:#00b9f1; --cyan-text:#0086b3; --cyan-link:#00789f; --navy:#1c2a45; --ink:#1c2a45; --ink-2:#4a566b;
+  --rule:#d9e3ea; --soft:#f1f8fc; --white:#fff;
+  --title:"Roboto Condensed","Arial Narrow",sans-serif; --ui:"Poppins",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--cyan) var(--white)}
+body{margin:0;font-family:var(--ui);font-weight:300;font-size:17px;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+::selection{background:var(--cyan);color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+img{max-width:100%;height:auto}
+a{color:var(--cyan-link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--navy)}
+.wrap{width:min(980px,100% - 40px);margin-inline:auto}
+
+.kopia{background:var(--navy);color:#dbe6f0;font-size:13px;font-weight:400;text-align:center;padding:7px 16px}
+.kopia a{color:#fff;font-weight:500}
+
+/* nagłówek ze zdjęciem w cyjanie */
+.top{position:relative;isolation:isolate;min-height:46vh;display:flex;flex-direction:column;justify-content:space-between;color:var(--navy);overflow:hidden}
+.heroimg{position:absolute;inset:0;z-index:-2;background:center 28%/cover no-repeat;filter:grayscale(1) contrast(1.02) brightness(1.38)}
+.top::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cyan);mix-blend-mode:multiply}
+.p-home .top{min-height:82vh}
+.p-wpis .top{min-height:24vh}
+.bar{display:flex;align-items:center;gap:28px;padding:14px clamp(18px,4vw,56px);flex-wrap:wrap;background:var(--cyan)}
+.logo img{display:block;height:58px;width:auto}
+.top nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-left:auto}
+.top nav a{font-family:var(--ui);font-weight:500;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--navy)}
+.top h1{font-family:var(--title);font-weight:700;text-transform:uppercase;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1;letter-spacing:.01em;color:#fff;margin:0;padding:0 clamp(18px,4vw,56px) clamp(22px,4vw,44px);text-wrap:balance}
+.burger{display:none;margin-left:auto;width:54px;height:54px;border-radius:50%;border:3px solid var(--navy);background:transparent;cursor:pointer;padding:0;place-items:center;gap:5px;align-content:center}
+.burger span{display:block;width:24px;height:3px;background:var(--navy);border-radius:2px}
+
+main{padding:clamp(34px,6vw,70px) 0 clamp(40px,7vw,90px)}
+h2{font-family:var(--title);font-weight:500;font-size:clamp(1.6rem,3vw,2.05rem);line-height:1.18;color:var(--cyan-text);margin:1.9em 0 .55em;text-wrap:balance}
+h3{font-family:var(--ui);font-weight:600;font-size:1.08rem;color:var(--navy);margin:1.7em 0 .5em}
+h4{font-family:var(--ui);font-weight:600;font-size:.98rem;color:var(--navy);margin:1.3em 0 .35em}
+p{margin:0 0 1em}
+.tresc>*:first-child,.wpis>h1+*{margin-top:0}
+.tresc{max-width:820px}
+.tresc p,.wpis p,.tresc li,.wpis li{max-width:72ch}
+strong{font-weight:500}
+figure{margin:1.7em 0}
+figure img{display:block;max-height:78vh;width:auto}
+.logo-inline{display:inline-block;max-height:64px;width:auto;margin:6px 18px 6px 0;vertical-align:middle}
+blockquote{margin:1.6em 0;padding:0 0 0 clamp(18px,3vw,34px);font-size:1.16rem;line-height:1.55;font-weight:400;color:var(--navy);position:relative}
+blockquote::before{content:"„";position:absolute;left:-.12em;top:-.42em;font-family:var(--title);font-size:3.4em;line-height:1;color:var(--cyan)}
+blockquote cite{display:block;font-style:normal;font-size:.86rem;font-weight:300;color:var(--ink-2);margin-top:.55em}
+ul,ol{padding-left:1.25em;margin:0 0 1.1em}
+li{margin:.3em 0}
+li::marker{color:var(--cyan-text)}
+.lead{font-size:1.24rem;line-height:1.55;font-weight:400}
+.credits{font-size:.9rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:1em;margin-top:2em}
+.todo{font-size:.9rem;font-weight:400;background:#fff6dd;color:#5b4200;padding:10px 14px;max-width:72ch}
+.video{position:relative;aspect-ratio:16/9;margin:1.5em 0;background:var(--navy);max-width:820px}
+.video{display:block;overflow:hidden;text-decoration:none;color:#fff}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .4s,transform .8s var(--ease)}
+.video:hover img{opacity:1;transform:scale(1.02)}
+.video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .4s var(--ease)}
+.video:hover .play{transform:scale(1.08)}
+.video .play svg{width:38px;height:38px;margin-left:4px}
+.video .gdzie{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font-size:.92rem;font-weight:400;line-height:1.35;background:linear-gradient(to top,rgba(28,42,69,.92),rgba(28,42,69,0))}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* lista wpisów */
+.lata{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 26px}
+.lata button{font:inherit;font-size:14px;font-weight:400;color:var(--cyan-link);background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;cursor:pointer}
+.lata button.on{color:var(--navy);border-bottom-color:var(--cyan);font-weight:500}
+.lista{display:grid;gap:22px}
+.card{display:grid;grid-template-columns:minmax(0,347px) 1fr;border:2px solid var(--cyan);background:var(--white);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.card:hover{box-shadow:0 14px 30px rgba(28,42,69,.14);transform:translateY(-2px)}
+.card[hidden]{display:none}
+.thumb{display:block;background:var(--soft);aspect-ratio:347/261;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.date{font-family:var(--title);font-size:13.5px;letter-spacing:.03em;color:var(--ink-2);margin:0 0 8px}
+.card h2{font-size:clamp(1.3rem,2.3vw,1.75rem);margin:0 0 10px}
+.card h2 a{color:var(--cyan-text);text-decoration:none}
+.card h2 a:hover{color:var(--navy)}
+.desc{font-size:.95rem;line-height:1.55;color:var(--ink-2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nowe-tag{display:inline-block;margin-left:8px;background:var(--navy);color:#fff;font-family:var(--ui);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;vertical-align:1px}
+
+/* wpis */
+.wpis{max-width:820px}
+.wpis h1{font-family:var(--title);font-weight:500;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.12;color:var(--cyan-text);margin:0 0 .8em;text-wrap:balance}
+.wroc{margin-top:2.4em;font-weight:400}
+.sasiednie{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+.sasiednie a{text-decoration:none;font-size:.95rem;font-weight:400;line-height:1.4}
+.sasiednie a:last-child{text-align:right}
+.sasiednie small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+
+/* strona główna */
+.najnowsze>h2{margin-top:0}
+.wiecej{margin:26px 0 0}
+.btn{display:inline-block;font-family:var(--ui);font-weight:500;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:2px solid var(--cyan);padding:11px 22px;transition:background .3s,color .3s}
+.btn:hover{background:var(--cyan);color:var(--navy)}
+.btn.jasny{border-color:#fff;color:#fff}
+.btn.jasny:hover{background:#fff;color:var(--navy)}
+.pas{margin:clamp(44px,7vw,84px) 0;padding:clamp(34px,5vw,58px) 0}
+.pas.rok{background:var(--navy);color:#e3ebf3}
+.pas.rok h2{color:#fff;margin-top:0;font-size:clamp(1.9rem,4vw,2.8rem)}
+.pas.rok p{max-width:56ch}
+.sekcja{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,54px);align-items:center;margin-block:clamp(40px,7vw,84px)}
+.sekcja.odwr .foto{order:2}
+.sekcja h2{margin-top:0}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* nowe elementy */
+.nowe{background:var(--soft);padding:clamp(20px,3.5vw,38px);margin:0 0 3em}
+.nowe>h2{margin-top:0}
+.szkoly{columns:2;column-gap:38px}
+.szkoly>div{break-inside:avoid;margin-bottom:.5em}
+.szkoly h4{margin:.6em 0 .2em;color:var(--cyan-text)}
+.szkoly ul{margin:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1em 0 1.6em}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.olowki td:first-child,.kalendarz td:first-child{font-family:var(--title);font-weight:500;font-size:1.1rem;color:var(--cyan-text);white-space:nowrap;padding-right:22px}
+.mapa-link{display:block;background:var(--navy);color:#fff;text-decoration:none;padding:clamp(22px,4vw,40px);margin:1.6em 0 2.2em;transition:background .4s}
+.mapa-link:hover{background:#0f3a57;color:#fff}
+.mapa-link span{display:block;font-family:var(--title);font-weight:700;text-transform:uppercase;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1}
+.mapa-link small{display:block;font-size:.98rem;color:#cfdce8;margin-top:10px;max-width:52ch}
+
+/* stopka */
+.foot{background:var(--soft);padding:clamp(30px,5vw,54px) 0 26px;margin-top:20px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:26px 46px;align-items:flex-start}
+.fgrp h3{font-family:var(--ui);font-weight:600;font-size:12.5px;letter-spacing:.07em;color:var(--navy);margin:0 0 12px}
+.flogos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.flogos img{max-height:54px;max-width:150px;width:auto;height:auto}
+.adres{text-align:center;font-size:.86rem;color:var(--ink-2);margin:30px 0 0;padding:0 16px}
+.dogory{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:2px solid var(--cyan);background:var(--white);color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 16px rgba(28,42,69,.16)}
+.dogory svg{width:20px;height:20px}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  .burger{display:grid}
+  .top nav{display:none;flex-basis:100%;flex-direction:column;gap:0;background:rgba(255,255,255,.94);padding:8px 16px;margin:0}
+  .top nav.open{display:flex}
+  .top nav a{padding:11px 0;border-bottom:1px solid var(--rule)}
+  .logo img{height:46px}
+  .p-home .top{min-height:62vh}
+  .card{grid-template-columns:1fr}
+  .sekcja{grid-template-columns:1fr}
+  .sekcja.odwr .foto{order:0}
+  .szkoly{columns:1}
+  .sasiednie{grid-template-columns:1fr}
+  .sasiednie a:last-child{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+
+/* recenzje uczniów */
+.tresc.szeroka{max-width:980px}
+.recenzje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:1.6em}
+.rec{border:2px solid var(--cyan);padding:22px 24px;display:flex;flex-direction:column}
+.rec h2{font-size:1.42rem;margin:0 0 6px}
+.rec h2 a{color:var(--cyan-text);text-decoration:none}
+.rec h2 a:hover{color:var(--navy)}
+.ksiazka{font-size:.92rem;color:var(--ink-2);margin:0 0 12px}
+.autor{font-size:.95rem;margin:0 0 12px}
+.recenzja h1{margin-bottom:.25em}
+.recenzja .ksiazka{font-size:1rem;margin-bottom:1.3em}
+.recenzja .autor{font-size:1.02rem;padding:14px 0;border-block:1px solid var(--rule);margin-bottom:1.8em}
+.recenzja .tekst p{font-size:1.06rem;line-height:1.75;max-width:68ch}
+.nowe-info{background:var(--soft);padding:12px 16px;font-size:.93rem;font-weight:400}
+@media (max-width:820px){.recenzje{grid-template-columns:1fr}}
+
+/* siatka okładek książek */
+.ksiazki{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 20px;margin:1.4em 0 2em;align-items:start}
+.ksiazka{margin:0}
+.ksiazka img{display:block;width:100%;height:auto;max-height:none;box-shadow:0 1px 2px rgba(28,42,69,.18),0 8px 20px -10px rgba(28,42,69,.45)}
+.ksiazka figcaption{margin-top:12px;font-size:.86rem;line-height:1.4;display:grid;gap:3px}
+.ksiazka b{font-weight:600}
+.ksiazka .w{color:#5a6a82;font-size:.8rem}
+.ksiazka .znak{justify-self:start;margin-top:5px;background:#00b9f1;color:#1c2a45;font-weight:600;font-size:.76rem;padding:3px 9px}
+@media (max-width:760px){.ksiazki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:460px){.ksiazki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* galeria zdjęć z podglądem w miejscu */
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:1.4em 0 .6em}
+.galeria a{display:block;aspect-ratio:3/2;overflow:hidden;background:#e8eef3}
+.galeria img{width:100%;height:100%;max-height:none;object-fit:cover;display:block;transition:transform .25s ease}
+.galeria a:hover img,.galeria a:focus-visible img{transform:scale(1.04)}
+.fot{font-size:.82rem;color:#5a6a82;margin:.4em 0 1.8em}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(12,20,36,.94);display:grid;place-items:center;padding:4vh 64px}
+.lb img{max-width:100%;max-height:88vh;width:auto;height:auto;display:block}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:300 46px/1 Poppins,sans-serif;cursor:pointer;padding:12px 18px}
+.lb .lb-x{top:8px;right:10px}.lb .lb-p{left:6px;top:50%;transform:translateY(-50%)}.lb .lb-n{right:6px;top:50%;transform:translateY(-50%)}
+.lb span{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#c9d6e2;font-size:.85rem}
+/* strona edycji */
+.edycja .spis{display:flex;flex-wrap:wrap;gap:8px 10px;margin:1.2em 0 2em}
+.edycja .spis a{border:1px solid #b9c8d6;padding:6px 13px;font-size:.88rem;text-decoration:none;color:#1c2a45}
+.edycja .spis a:hover{background:#00b9f1;border-color:#00b9f1}
+figure.szeroki{margin:1.6em 0}figure.szeroki img{width:100%;height:auto;max-height:none}
+figure.szeroki figcaption{font-size:.82rem;color:#5a6a82;margin-top:6px}
+.nominacje{display:grid;gap:30px;margin:1.6em 0 1em}
+.nom{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:start}
+.nom img{width:100%;height:auto;box-shadow:0 1px 2px rgba(28,42,69,.18),0 8px 20px -10px rgba(28,42,69,.45)}
+.nom h3{margin:0 0 .3em}.nom .kto{margin:0 0 .6em;font-weight:600}.nom .kto span{font-weight:400;color:#5a6a82;font-size:.9rem}
+.nom .znak{display:inline-block;background:#00b9f1;color:#1c2a45;font-weight:600;font-size:.78rem;padding:3px 10px;margin:0 0 .7em}
+.nom p{margin:0 0 .5em;max-width:62ch}
+.jury{columns:2;column-gap:38px;padding-left:1.1em}.jury span{color:#5a6a82}
+.biogramy li{margin-bottom:.5em;max-width:72ch}
+.obok{display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start;margin:1.6em 0}
+.obok figure{margin:0}.obok figure img{width:100%;height:auto;max-height:none}.obok figcaption{font-size:.82rem;color:#5a6a82;margin-top:6px}
+.obok h3{margin-top:0}
+.szkoly-adresy,.kalendarium{border-collapse:collapse;width:100%;font-size:.92rem}
+.szkoly-adresy td,.kalendarium td,.kalendarium th{border-bottom:1px solid #d9e3ea;padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+.szkoly-adresy td:last-child{color:#5a6a82;white-space:nowrap}
+.kalendarium th{white-space:nowrap;font-weight:600;width:11em}
+.lista105 summary{cursor:pointer;font-weight:600;color:#0086b3;padding:8px 0}
+.lista105 ol{columns:2;column-gap:40px;font-size:.88rem;line-height:1.45}.lista105 li{break-inside:avoid;margin-bottom:.45em}
+@media (max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.nom{grid-template-columns:96px 1fr;gap:16px}.obok{grid-template-columns:1fr}.obok figure{max-width:220px}.jury,.lista105 ol{columns:1}.szkoly-adresy td:last-child{white-space:normal}.lb{padding:4vh 44px}}
+
+/* zdjęcie tła sekcji z oryginału: zwykłe szerokie zdjęcie, w kolorze */
+figure.tlo img{width:100%;height:clamp(200px,34vw,420px);max-height:none;object-fit:cover;object-position:center 30%}
+.galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* strona Nagrody */
+.nagroda{max-width:980px}
+.nagroda section{scroll-margin-top:20px}
+.nagroda>section>h2{font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--navy);margin:0 0 .9em;padding-top:.5em;border-top:3px solid var(--cyan)}
+.nagroda>section{margin-top:clamp(56px,8vw,96px)}
+.nagroda>section:first-child{margin-top:0}
+.o-nagrodzie{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(26px,5vw,60px);align-items:start}
+.o-nagrodzie p{max-width:none}
+.o-nagrodzie .lead{font-size:1.2rem}
+.fakty{margin:6px 0 0;display:grid;gap:0;border-top:3px solid var(--cyan)}
+.fakty div{padding:14px 0;border-bottom:1px solid var(--rule)}
+.fakty dt{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.fakty dd{margin:2px 0 0;font-family:var(--title);font-weight:500;font-size:1.5rem;line-height:1.15;color:var(--navy)}
+.skroty{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:clamp(30px,5vw,48px) 0 0;padding:16px 0;border-block:1px solid var(--rule);font-size:.9rem}
+.skroty span{margin-left:10px;color:var(--ink-2)}
+.skroty a{text-decoration:none;color:var(--navy);font-weight:400;padding:5px 11px;border:1px solid #b9c8d6}
+.skroty a.gl{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.skroty a:hover{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.nagroda>section.e2026{display:grid;grid-template-columns:1.05fr 1fr;background:var(--navy);color:#e3ebf3;margin-top:clamp(34px,5vw,54px)}
+.e2026-foto{display:block;min-height:300px}
+.e2026-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.e2026>div{padding:clamp(24px,4vw,44px);align-self:center}
+.e2026 h2{color:#fff;margin:0 0 .5em;font-size:clamp(1.6rem,3vw,2.15rem)}
+.e2026 p{max-width:none;margin-bottom:.7em}
+.e2026 .nad{font-size:12.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+.e2026 .nowe-tag{background:var(--cyan);color:var(--navy)}
+.e2026 .btn{color:#fff;margin-top:.6em}
+.e2026 .btn:hover{color:var(--navy)}
+table.laureaci{margin:0;font-size:1rem}
+.laureaci th{font-family:var(--title);font-weight:500;font-size:1.5rem;letter-spacing:0;color:var(--cyan-text);padding:13px 26px 13px 0;white-space:nowrap;line-height:1.2}
+.laureaci td{padding:14px 20px 14px 0;line-height:1.4}
+.laureaci b{display:block;font-weight:500}
+.laureaci em{display:block;color:var(--ink-2)}
+.laureaci td:nth-child(3){font-size:.86rem;color:var(--ink-2);width:24%}
+.laureaci td:last-child{font-size:.86rem;white-space:nowrap;padding-right:0;text-align:right}
+.sklad{list-style:none;padding:0;margin:2em 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,56px)}
+.sklad li{margin:0;padding:18px 0;border-top:1px solid var(--rule);max-width:none}
+.sklad h3{margin:0;font-size:1.12rem}
+.sklad .rola{margin:2px 0 0;font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan-text)}
+.sklad p{margin:.45em 0 0;font-size:.92rem;line-height:1.55;color:var(--ink-2);max-width:none}
+.jury-dop{margin:1.6em 0 0;padding:18px 22px;background:var(--soft);font-size:.95rem}
+.jury-dop p{max-width:none;margin:0 0 .4em}.jury-dop p:last-child{margin:0}
+.nagroda h3.pod{font-family:var(--title);font-weight:500;font-size:1.5rem;color:var(--cyan-text);margin:2em 0 .6em}
+.edrok{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(18px,4vw,48px);padding:clamp(30px,5vw,48px) 0;border-top:1px solid var(--rule);scroll-margin-top:14px}
+.edrok:first-of-type{border-top:0;padding-top:0}
+.rok-nr{position:sticky;top:18px;align-self:start}
+.rok-nr b{display:block;font-family:var(--title);font-weight:700;font-size:clamp(2.6rem,5vw,3.6rem);line-height:.95;color:var(--cyan)}
+.rok-nr span{display:block;margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.rok-tresc::after{content:"";display:block;clear:both}
+.rok-tresc h3{font-family:var(--title);font-weight:500;font-size:clamp(1.5rem,2.8vw,1.95rem);line-height:1.15;color:var(--navy);margin:0 0 .25em}
+.rok-ksiazka{margin:0 0 1.3em;max-width:none!important}
+.rok-ksiazka em{display:block;font-size:1.08rem;font-weight:400;color:var(--cyan-text)}
+.rok-ksiazka span{display:block;font-size:.86rem;color:var(--ink-2);margin-top:2px}
+.rok-lead{font-weight:500}
+.rok-portret{float:right;width:min(38%,250px);margin:.3em 0 1em clamp(18px,3vw,30px)}
+.rok-portret img{width:100%;height:auto;max-height:none}
+.dalej{margin:0 0 1em}
+.dalej summary{cursor:pointer;display:inline-block;font-weight:500;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);border:2px solid var(--cyan);padding:8px 18px;list-style:none}
+.dalej summary::-webkit-details-marker{display:none}
+.dalej summary:hover{background:var(--cyan)}
+.dalej[open] summary{margin-bottom:1.1em;border-color:var(--rule);color:var(--ink-2)}
+.dalej[open] summary::after{content:" (zwiń)";text-transform:none;letter-spacing:0;font-weight:300}
+.linki{list-style:none;padding:0;margin:1.2em 0;border-top:1px solid var(--rule)}
+.linki li{margin:0;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.95rem;font-weight:400;max-width:none}
+.linki a{text-decoration:none}.linki a::after{content:" →"}
+.linki a:hover{text-decoration:underline}
+.edrok .galeria{clear:both}
+@media (max-width:760px){
+  .o-nagrodzie{grid-template-columns:1fr}
+  .fakty{grid-template-columns:1fr 1fr;column-gap:20px}
+  .nagroda>section.e2026{grid-template-columns:1fr}.e2026-foto{min-height:0;aspect-ratio:3/2}
+  .laureaci tr{display:grid;grid-template-columns:64px 1fr;border-bottom:1px solid var(--rule);padding:10px 0}
+  .laureaci th,.laureaci td{border:0;padding:0}.laureaci th{grid-row:span 3;font-size:1.25rem}
+  .laureaci td:nth-child(3){width:auto}.laureaci td:last-child{text-align:left}
+  .sklad{grid-template-columns:1fr}
+  .edrok{grid-template-columns:1fr;gap:12px}.rok-nr{position:static;display:flex;align-items:baseline;gap:14px}
+  .galeria.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* śródtytuły i odnośniki na stronach przeniesionych z oryginału */
+h3.rocznik{font-family:var(--title);font-weight:700;font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:var(--cyan);margin:1.6em 0 .4em;padding-top:.7em;border-top:1px solid var(--rule)}
+h3.pod{font-family:var(--title);font-weight:500;font-size:1.5rem;line-height:1.2;color:var(--cyan-text);margin:2em 0 .6em}
+p.lnk{margin:0;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.95rem;font-weight:400}
+p.lnk a{text-decoration:none}p.lnk a::after{content:" →"}p.lnk a:hover{text-decoration:underline}
+p.lnk+:not(.lnk){margin-top:1.4em}
+/* Kluby i English w układzie strony Nagrody */
+.nagroda>section.nowe{padding:clamp(22px,4vw,44px);margin-bottom:0}
+.nagroda>section.nowe>h2{border-top:0;padding-top:0}
+.nagroda .kolumna{max-width:760px}
+.nagroda .kolumna p{max-width:none}
+.rok-portret figcaption,.loga{font-size:.8rem;color:var(--ink-2);margin-top:6px}
+.nagroda .kalendarium th{width:10.5em;font-family:var(--title);font-weight:500;font-size:1.05rem;color:var(--cyan-text)}
+.nagroda .kalendarium td{line-height:1.5}
+.szkoly-karty{list-style:none;padding:0;margin:1.4em 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.szkoly-karty li{margin:0;padding:14px 0;border-top:1px solid var(--rule);font-size:.88rem;line-height:1.45;max-width:none}
+.szkoly-karty b{display:block;font-weight:500;font-size:.95rem;margin-bottom:3px}
+.szkoly-karty span{display:block;color:var(--ink-2)}
+.rec-2016{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.rec-2016 li{margin:0;padding:9px 0;border-bottom:1px solid var(--rule);max-width:none;display:flex;justify-content:space-between;gap:20px;font-size:.95rem}
+.rec-2016 span{color:var(--ink-2);white-space:nowrap}
+.nagroda .obok h3{font-family:var(--title);font-weight:500;font-size:1.5rem;color:var(--cyan-text);margin:1em 0 .5em}
+.nagroda .obok h3:first-child{margin-top:0}
+.cytaty{display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(28px,5vw,56px);margin:1em 0 2.4em}
+.cytaty blockquote{margin:1.2em 0;font-size:1rem;font-weight:300}
+.cytaty blockquote p{max-width:none;margin:0}
+.cytaty cite{font-weight:500;color:var(--cyan-text)}
+table.dzieje{margin:0 0 1em;font-size:.97rem}
+.dzieje th{font-family:var(--title);font-weight:500;font-size:1.3rem;letter-spacing:0;text-transform:none;color:var(--cyan-text);white-space:nowrap;padding:11px 28px 11px 0;width:1%;line-height:1.3}
+.dzieje td{padding:12px 0;line-height:1.5}
+.podpis{font-weight:500;font-size:.92rem;color:var(--ink-2);margin-top:1.2em}
+.kontakt{border-top:3px solid var(--cyan);padding-top:14px;font-size:.95rem}
+.kontakt h3{margin:0 0 .5em}
+.nagroda .o-nagrodzie .o-tekst .linki{margin-bottom:0}
+@media (max-width:760px){.szkoly-karty{grid-template-columns:1fr}.cytaty{grid-template-columns:1fr}.rec-2016 li{display:block}.rec-2016 span{display:block;white-space:normal}.dzieje th{font-size:1.1rem;padding-right:14px}.nagroda .kalendarium th{width:auto}}
+.kontakt p{overflow-wrap:anywhere}

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warszawa Moczarskiego — makieta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    /* paleta z druków Fundacji: biel, brąz nagłówków, niebieski; granat mapy wyprowadzony z niebieskiego */
+    --white:#ffffff; --ink:#16191d; --ink-2:#4d545c; --rule:#dfe3e7;
+    --taupe:#84664b; --taupe-soft:#efe8e1;
+    --blue:#1b9bd8; --blue-deep:#0f6d9c; --navy:#0b2a3d; --navy-2:#123a52;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --ui:"Barlow",system-ui,sans-serif;
+    --read:"Literata",Georgia,serif;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scrollbar-color:var(--taupe) var(--white);scrollbar-width:thin}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--blue);color:var(--white)}
+  :focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px}
+  a{color:var(--blue-deep);text-underline-offset:3px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+  .story{min-width:0}
+  .mapwrap{position:sticky;top:0;height:100vh;background:var(--navy);overflow:hidden}
+  #map{position:absolute;inset:0;background:var(--navy)}
+
+  /* ---------- otwarcie ---------- */
+  .hero{container-type:inline-size;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,56px) clamp(24px,4.4vw,64px)}
+  .org{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--ink-2);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .draft{background:var(--blue-deep);color:var(--white);padding:3px 10px;letter-spacing:.1em}
+  h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:min(6rem,18cqi);line-height:.88;letter-spacing:-.012em;margin:0;text-wrap:balance}
+  h1 span{display:block;color:var(--taupe)}
+  .lead{font-family:var(--read);font-size:clamp(1.2rem,1.75vw,1.5rem);line-height:1.42;max-width:30ch;margin:clamp(20px,3vw,34px) 0 0}
+  .lead cite{display:block;font-family:var(--ui);font-style:normal;font-size:.86rem;color:var(--ink-2);margin-top:12px;max-width:44ch}
+  .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(18px,3vw,44px);margin:0;padding:22px 0 0;border-top:1px solid var(--ink)}
+  .facts div{display:flex;flex-direction:column}
+  .facts dt{order:2;font-size:.82rem;color:var(--ink-2);max-width:17ch;line-height:1.3}
+  .facts dd{order:1;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1;color:var(--ink)}
+  .down{font-family:var(--display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--blue-deep);margin-top:18px;display:inline-flex;gap:10px;align-items:center;text-decoration:none}
+  .down svg{width:14px;height:14px;animation:nudge 2.4s var(--ease) infinite}
+  @keyframes nudge{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(5px)}}
+
+  /* ---------- rozdziały ---------- */
+  .stop{min-height:92vh;padding:clamp(40px,7vh,84px) clamp(24px,4.4vw,64px);border-top:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+  .when{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3.6rem,7.6vw,6rem);line-height:.86;letter-spacing:-.015em;color:var(--taupe-soft);margin:0 0 .1em;transition:color .7s var(--ease)}
+  .stop.on .when{color:var(--taupe)}
+  .stop h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.9rem,3.3vw,2.7rem);line-height:1;letter-spacing:.005em;margin:0;text-wrap:balance;position:relative}
+  .where{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.95rem;color:var(--ink-2);margin:12px 0 0}
+  .badge{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:15px;display:grid;place-items:center}
+  .stop p.body{font-family:var(--read);font-size:1.14rem;line-height:1.62;max-width:36em;margin:22px 0 0}
+  blockquote{margin:26px 0 0;font-family:var(--read);font-style:italic;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.36;color:var(--blue-deep);max-width:25em;text-wrap:pretty}
+  blockquote footer{font-family:var(--ui);font-style:normal;font-size:.84rem;color:var(--ink-2);margin-top:10px}
+
+  /* ramka na obiekt z archiwum: narożniki jak w albumie */
+  .object{position:relative;margin:30px 0 0;max-width:27rem;aspect-ratio:4/3;background:var(--taupe-soft);display:grid;place-content:center;justify-items:center;text-align:center;padding:26px;gap:8px}
+  .object::before,.object::after,.object i::before,.object i::after{content:"";position:absolute;width:34px;height:34px;background:var(--taupe)}
+  .object::before{top:0;left:0;clip-path:polygon(0 0,100% 0,0 100%)}
+  .object::after{top:0;right:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+  .object i::before{bottom:0;left:0;clip-path:polygon(0 0,0 100%,100% 100%)}
+  .object i::after{bottom:0;right:0;clip-path:polygon(100% 0,0 100%,100% 100%)}
+  .object b{font-family:var(--read);font-weight:600;font-size:1.12rem;line-height:1.3;max-width:15em;color:var(--ink)}
+  .object span{font-size:.84rem;color:#5f4a37}
+  .object.photo{display:block;aspect-ratio:auto;padding:12px;text-align:left;width:fit-content}
+  .object.photo img{display:block;max-width:100%;max-height:30rem;width:auto;height:auto}
+  .object.photo::before,.object.photo::after,.object.photo i::before,.object.photo i::after{z-index:1}
+  .object.photo figcaption{font-size:.84rem;line-height:1.45;color:#5f4a37;margin:10px 2px 0;max-width:34em}
+  .note{font-size:.84rem;color:var(--ink-2);margin:14px 0 0;max-width:40em}
+  .note strong{color:var(--taupe);font-weight:600}
+
+  /* ---------- zakończenie ---------- */
+  .after{background:var(--navy);color:var(--white);padding:clamp(48px,9vh,96px) clamp(24px,4.4vw,64px)}
+  .after h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.98;margin:0;max-width:14ch;text-wrap:balance}
+  .after ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;max-width:34em}
+  .after li{display:grid;grid-template-columns:2.6rem 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(255,255,255,.22)}
+  .after li b{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1;color:#6cc4ee}
+  .after li span{font-family:var(--read);font-size:1.06rem;line-height:1.5;color:#e4edf2}
+  .after li a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.2em}
+  .after li a:hover,.after li a:focus-visible{text-decoration-color:#6cc4ee}
+  .after li i{display:block;font-style:normal;font-family:var(--display);font-size:.9rem;letter-spacing:.04em;color:#b9cad5;margin-top:2px}
+  .after small{display:block;margin-top:30px;font-size:.84rem;line-height:1.5;color:#b9cad5;max-width:44em}
+
+  /* ---------- mapa ---------- */
+  .leaflet-container{font-family:var(--ui);background:var(--navy)}
+  .leaflet-tile-pane{filter:grayscale(1) invert(1) sepia(1) hue-rotate(160deg) saturate(1.9) brightness(.78) contrast(1.08)}
+  .leaflet-control-attribution{background:rgba(11,42,61,.82)!important;color:#b9cad5!important;font-size:10.5px}
+  .leaflet-control-attribution a{color:#dbe7ee!important}
+  .leaflet-bar{border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+  .leaflet-bar a{background:var(--white);color:var(--navy);border-color:var(--rule)!important}
+  .pin{width:32px;height:32px;border-radius:50%;background:var(--white);color:var(--navy);font-family:var(--display);font-weight:700;font-size:17px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.45);transition:transform .5s var(--ease),background .4s,color .4s;cursor:pointer;position:relative}
+  .pin.done{background:var(--blue-deep);color:var(--white)}
+  .pin.on{background:var(--blue-deep);color:var(--white);transform:scale(1.34)}
+  .pin.on::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--blue);animation:ring 2.2s var(--ease) infinite}
+  @keyframes ring{0%{transform:scale(.75);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+  .leaflet-tooltip{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:14px;background:var(--white);color:var(--navy);border:0;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:5px 10px}
+  .leaflet-tooltip::before{display:none}
+
+  /* pas granatu pod tytułem: czytelność bez poświaty */
+  .mapwrap::before{content:"";position:absolute;z-index:450;left:0;right:0;top:0;height:150px;background:linear-gradient(to bottom,rgba(11,42,61,.94) 30%,rgba(11,42,61,0));pointer-events:none}
+  .now{position:absolute;z-index:500;left:clamp(16px,2.4vw,32px);top:clamp(16px,2.4vw,32px);right:72px;color:var(--white);pointer-events:none}
+  .now b{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:1}
+  .now span{display:block;margin-top:6px;font-size:.92rem;color:#d3e2ea}
+
+  .axis{position:absolute;z-index:500;left:0;right:0;bottom:0;padding:22px clamp(16px,2.4vw,32px) 30px;background:linear-gradient(to top,rgba(11,42,61,.96) 55%,rgba(11,42,61,0))}
+  .axis ol{list-style:none;margin:0;padding:0;position:relative;height:46px}
+  .axis ol::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:rgba(255,255,255,.35)}
+  .axis .fill{position:absolute;left:0;top:9px;height:3px;background:var(--blue);width:0;transition:width .9s var(--ease)}
+  .axis li{position:absolute;top:0;transform:translateX(-50%)}
+  .axis button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:7px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.04em;color:#a9bfcc;padding:0 2px}
+  .axis button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--navy);border:2px solid #a9bfcc;margin-top:4px;transition:background .4s,border-color .4s,transform .4s var(--ease)}
+  .axis button span{opacity:0;transform:translateY(-3px);transition:opacity .4s,transform .5s var(--ease);white-space:nowrap}
+  .axis li.on button span,.axis button:hover span,.axis button:focus-visible span{opacity:1;transform:none}
+  .axis li.on button{color:var(--white)}
+  .axis li.done button::before{background:var(--blue);border-color:var(--blue)}
+  .axis li.on button::before{transform:scale(1.45);background:var(--white);border-color:var(--blue)}
+  .axis button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+  .axis .end{position:absolute;top:23px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.04em;color:#9db4c2}
+  .axis .end.l{left:0}.axis .end.r{right:0}
+
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr}
+    .mapwrap{order:-1;height:44vh;z-index:5}
+    .hero{min-height:auto;gap:34px;padding-top:26px}
+    .stop{min-height:auto}
+    .facts{grid-template-columns:repeat(3,1fr);gap:14px}
+    .now span{display:none}
+    .axis{padding:14px 16px 16px}
+    .axis button span{display:none}
+    .axis button{gap:0}
+    .axis .end{display:none}
+    .axis ol{height:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .down svg,.pin.on::after{animation:none}
+    *{transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <main class="story" id="story">
+    <section class="hero" id="start" data-stop="0">
+      <div class="org"><span>Fundacja im. Kazimierza i&nbsp;Zofii Moczarskich</span></div>
+      <div>
+        <h1>Warszawa <span>Moczarskiego</span></h1>
+        <p class="lead">„Od urodzenia aż do śmierci związany z&nbsp;Warszawą”.
+          <cite>Rada m.st. Warszawy, ustanawiając rok 2027 Rokiem Kazimierza Moczarskiego</cite></p>
+      </div>
+      <div>
+        <dl class="facts">
+          <div><dt>miejsc z&nbsp;jednego życia</dt><dd>9</dd></div>
+          <div><dt>lat od urodzin, 21&nbsp;lipca 2027</dt><dd>120</dd></div>
+          <div><dt>lat od wydania „Rozmów z&nbsp;katem”</dt><dd>50</dd></div>
+        </dl>
+        <a class="down" href="#s1">Przewiń, mapa pójdzie za opowieścią
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5v11M2.5 8 7 12.5 11.5 8"/></svg></a>
+      </div>
+    </section>
+
+    <div id="stops"></div>
+
+    <section class="after" data-stop="10">
+      <h2>Dziewięć miejsc, jedna historia</h2>
+      <ol id="spis"></ol>
+      <small>Mapa będzie rosła. Kolejne miejsca do dodania: mieszkania przy Jasnej i&nbsp;Słonecznej, adresy konspiracji i&nbsp;powstania, redakcja „Kuriera Polskiego”.</small>
+    </section>
+  </main>
+
+  <aside class="mapwrap" aria-label="Mapa miejsc">
+    <div id="map"></div>
+    <div class="now" aria-live="polite"><b id="nowT">Dziewięć miejsc, jedno miasto</b><span id="nowA">Śródmieście, Mokotów, Muranów, Praga</span></div>
+    <nav class="axis" aria-label="Oś czasu">
+      <ol id="axis"><span class="fill" id="fill"></span><span class="end l">1907</span><span class="end r">2027</span></ol>
+    </nav>
+  </aside>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const STOPS=[
+ {when:"Lata 20.", yr:1927, t:"Uniwersytet Warszawski", a:"Krakowskie Przedmieście 26/28", ll:[52.2403,21.0190],
+  p:"Studiuje prawo, potem kończy też Wyższą Szkołę Dziennikarską. Oba zawody zadecydują po latach o tym, jak słuchał i jak zapisywał w pamięci.",
+  obj:"Indeks albo zdjęcie studenckie", img:"img/01-kazimierz-mlody.jpg", cap:"Fotografia z archiwum rodzinnego, ze strony Fundacji. Datę i miejsce opisze Elżbieta Moczarska.", src:"Elżbieta Moczarska w „Raporcie o książkach”, 2026"},
+ {when:"1939", yr:1939, t:"Pokoik na Hożej", a:"ul. Hoża 42", ll:[52.2262,21.0135],
+  p:"Tu mieszka jako radca prawny Ministerstwa Opieki Społecznej. W mieszkaniu spotykają się młodzi urzędnicy, z których wyrośnie pierwszy Klub Demokratyczny. 31 lipca 1939 roku żeni się z Zofią Płoską. Miesiąc później wybucha wojna.",
+  obj:"Zdjęcie ślubne Zofii i Kazimierza", img:"img/02-kazimierz-usmiech.jpg", cap:"Kazimierz Moczarski. Fotografia z archiwum rodzinnego, ze strony Fundacji. Zdjęcie ślubne dołączy po skanowaniu archiwum.", src:"Gala Nagrody 2026; „Raport o książkach”"},
+ {when:"1943", yr:1943, t:"Teren getta", a:"Muranów, pomnik Bohaterów Getta", ll:[52.2494,20.9940],
+  p:"Wiosną 1943 roku Jürgen Stroop niszczy getto warszawskie. Moczarski, wtedy w Kierownictwie Walki Podziemnej, zbiera informacje o Stroopie i bierze udział w planowaniu zamachu na niego. Sześć lat później trafią do jednej celi.",
+  obj:"Notatka konspiracyjna albo strona z raportu Stroopa", img:"img/03-raport-stroopa.jpg", cap:"Strona tytułowa raportu Stroopa, 1943. Domena publiczna, Wikimedia Commons.", src:"„Rozmowy z katem”"},
+ {when:"1949", yr:1949, t:"Więzienie mokotowskie", a:"ul. Rakowiecka 37", ll:[52.2074,21.0096],
+  p:"Aresztowany 11 sierpnia 1945 roku. Jedenaście lat więzienia, w tym cztery w celi śmierci. W 1949 roku przez 255 dni dzieli celę z Jürgenem Stroopem i Gustavem Schielkem. Nie ma ołówka ani papieru. Pisze w pamięci.",
+  q:"Umiałem pisać w myśli, wyobrażając przed sobą kartkę papieru, i to tak, że mogłem potem wracać do jakiegoś oznaczonego miejsca na tej kartce.", qs:"Kazimierz Moczarski w rozmowie z Mieczysławem Orskim, „Odra”",
+  obj:"List z więzienia do Zofii"},
+ {when:"1956", yr:1956, t:"Mieszkanie przy alei Wyzwolenia", a:"al. Wyzwolenia", ll:[52.2186,21.0218],
+  p:"Z więzienia pisał do żony, że po wyjściu powinni zamieszkać przy Promienistej. Zamieszkali przy alei Wyzwolenia. W jednym z dwóch pokoi stał okrągły stół zawalony papierami i teczkami do kolejnych rozdziałów. Tu powstawały „Rozmowy z katem”.",
+  obj:"Stół do pracy, maszynopis, teczki rozdziałów", img:"img/05-rodzina.jpg", cap:"Zofia i Kazimierz Moczarscy z córką. Fotografia z archiwum rodzinnego, ze strony Fundacji. Opis do potwierdzenia.", src:"Gala Nagrody 2026; wspomnienie Elżbiety Moczarskiej", todo:"Do potwierdzenia: czy to ten sam adres co dziś."},
+ {when:"1977", yr:1977, t:"Teatr Powszechny", a:"ul. Zamoyskiego 20", ll:[52.2477,21.0497],
+  p:"Dwa miesiące po pierwszym wydaniu książki Andrzej Wajda wystawia „Rozmowy z katem”. Grają Stanisław Zaczyk, Zygmunt Hübner i Kazimierz Kaczor. Autor nie doczekał ani książki, ani premiery. Zmarł w 1975 roku.",
+  obj:"Afisz albo zdjęcie ze spektaklu", img:"img/06-spektakl.jpg", cap:"Scena z inscenizacji „Rozmów z katem”. Zdjęcie ze strony Fundacji, tymczasowo w miejscu afisza z 1977 roku.", src:"„Raport o książkach”; stanowisko Rady Warszawy"},
+ {when:"2025", yr:2010, t:"Skwer im. Zofii i Kazimierza Moczarskich", a:"róg Mokotowskiej i al. Armii Ludowej", ll:[52.2192,21.0189],
+  p:"Otwarty 24 października 2025 roku, kilka minut od rodzinnego mieszkania.",
+  q:"Przychodziłam tutaj z moim Ojcem…", qs:"Elżbieta Moczarska na otwarciu skweru",
+  obj:"Zdjęcie z otwarcia skweru", img:"img/07-skwer.jpg", cap:"Otwarcie skweru, 24 października 2025. Zdjęcie ze strony Fundacji."},
+ {when:"Dziś", yr:2018, t:"Rękopis „Rozmów z katem”", a:"Pałac Rzeczypospolitej, pl. Krasińskich", ll:[52.2497,21.0073],
+  p:"Rękopis książki można oglądać na wystawie stałej Biblioteki Narodowej w Pałacu Rzeczypospolitej.",
+  obj:"Strona rękopisu", src:"Biblioteka Narodowa, 2026"},
+ {when:"Dziś", yr:2026, t:"Biblioteka Narodowa", a:"al. Niepodległości 213", ll:[52.2140,21.0040],
+  p:"Tu przechowywane jest archiwum Kazimierza Moczarskiego. W czytelniach co roku wręczana jest Nagroda Historyczna m.st. Warszawy jego imienia i „Ołówek” Młodzieżowych Klubów Historycznych.",
+  q:"Archiwum staje się zaczątkiem bardzo dobrego wpływu na teraźniejszość.", qs:"dr Tomasz Makowski, dyrektor Biblioteki Narodowej, gala 29 listopada 2026",
+  obj:"Karta z archiwum w zbiorach Biblioteki Narodowej", img:"img/09-laureatka.jpg", cap:"Laureatka Nagrody ze statuetką. Zdjęcie ze strony Fundacji, tymczasowo w miejscu karty z archiwum."}
+];
+const nb=s=>s.replace(/(^|[ („])([aiouwzAIOUWZ]) /g,'$1$2 ');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* treść */
+const host=document.getElementById('stops');
+STOPS.forEach((s,i)=>{
+  const n=i+1, el=document.createElement('section');
+  el.className='stop'; el.id='s'+n; el.dataset.stop=n;
+  el.innerHTML=`<p class="when" aria-hidden="true">${s.when}</p>
+    <h2>${nb(s.t)}</h2>
+    <p class="where"><span class="badge">${n}</span>${nb(s.a)}</p>
+    <p class="body">${nb(s.p)}</p>
+    ${s.q?`<blockquote>„${nb(s.q)}”<footer>${nb(s.qs)}</footer></blockquote>`:''}
+    ${s.img?`<figure class="object photo"><i></i><img src="${s.img}" alt="" loading="lazy"><figcaption>${nb(s.cap)}</figcaption></figure>`:`<figure class="object"><i></i><b>${nb(s.obj)}</b><span>miejsce na obiekt z archiwum</span></figure>`}
+    ${s.src||s.todo?`<p class="note">${s.src?'Źródło: '+nb(s.src)+'. ':''}${s.todo?'<strong>'+s.todo+'</strong>':''}</p>`:''}`;
+  host.appendChild(el);
+});
+
+/* mapa */
+const all=L.latLngBounds(STOPS.map(s=>s.ll));
+const map=L.map('map',{zoomControl:false,scrollWheelZoom:false,attributionControl:true});
+L.control.zoom({position:'topright'}).addTo(map);
+// Podkład Esri: działa także po otwarciu pliku dwuklikiem
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:18, attribution:'Podkład: Esri, HERE, Garmin, autorzy OpenStreetMap'}).addTo(map);
+const pad=()=>({paddingTopLeft:[40,110],paddingBottomRight:[70,120]});
+map.fitBounds(all,pad());
+
+L.polyline(STOPS.map(s=>s.ll),{color:'#ffffff',weight:1.5,opacity:.38,dashArray:'3 7'}).addTo(map);
+const walked=L.polyline([],{color:'#1b9bd8',weight:4,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(map);
+const toStop=n=>document.getElementById('s'+n).scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+STOPS.forEach((s,i)=>{
+  const n=i+1;
+  L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="pin" id="pin${n}">${n}</div>`,iconSize:[32,32],iconAnchor:[16,16]}),title:s.t,keyboard:false})
+    .addTo(map).bindTooltip(s.t,{direction:'top',offset:[0,-18]}).on('click',()=>toStop(n));
+});
+
+/* oś czasu */
+const axis=document.getElementById('axis'), fill=document.getElementById('fill');
+const pos=y=>((y-1907)/(2027-1907))*100;
+STOPS.forEach((s,i)=>{
+  const li=document.createElement('li'); li.style.left=pos(s.yr)+'%'; li.id='ax'+(i+1);
+  li.innerHTML=`<button type="button" aria-label="${i+1}. ${s.t}"><span>${s.when.replace('Lata 20.','lata 20.').replace('Dziś','dziś')}</span></button>`;
+  li.firstChild.addEventListener('click',()=>toStop(i+1));
+  axis.appendChild(li);
+});
+
+/* zakończenie: spis miejsc, każde wraca do swojego fragmentu */
+document.getElementById('spis').innerHTML=STOPS.map((s,i)=>`<li><b>${i+1}</b><span><a href="#s${i+1}">${nb(s.t)}</a><i>${s.when} · ${nb(s.a)}</i></span></li>`).join('');
+
+/* synchronizacja opowieści z mapą */
+let current=-1;
+function go(k){
+  if(k===current) return; current=k;
+  const nowT=document.getElementById('nowT'), nowA=document.getElementById('nowA');
+  document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('on',+e.dataset.stop===k));
+  STOPS.forEach((s,i)=>{
+    const n=i+1, pin=document.getElementById('pin'+n), ax=document.getElementById('ax'+n);
+    if(pin){pin.classList.toggle('on',n===k);pin.classList.toggle('done',n<k||k===10)}
+    ax.classList.toggle('on',n===k); ax.classList.toggle('done',n<=k||k===10);
+  });
+  const upto=k===10?STOPS.length:Math.max(0,k);
+  walked.setLatLngs(STOPS.slice(0,upto).map(s=>s.ll));
+  fill.style.width=(k<=0?0:k===10?100:pos(STOPS[k-1].yr))+'%';
+  if(k>=1&&k<=9){
+    const s=STOPS[k-1];
+    nowT.textContent=k+'. '+s.t; nowA.textContent=s.a;
+    map.flyTo(s.ll,15,{duration:reduce?0:1.3,easeLinearity:.2});
+  }else{
+    nowT.textContent=k===10?'Dziewięć miejsc, 1907–2027':'Dziewięć miejsc, jedno miasto';
+    nowA.textContent='Śródmieście, Mokotów, Muranów, Praga';
+    map.flyToBounds(all,Object.assign({duration:reduce?0:1.2},pad()));
+  }
+}
+// Aktywny jest ten fragment, który przecina linię czytania: środek ekranu, a w układzie wąskim
+// (mapa przyklejona u góry) miejsce tuż pod mapą. Liczone przy każdym przewinięciu, żeby mapa nie zostawała w tyle.
+const parts=[...document.querySelectorAll('[data-stop]')], mapwrap=document.querySelector('.mapwrap');
+function sync(){
+  const waski=matchMedia('(max-width:880px)').matches;
+  const dol=waski?mapwrap.getBoundingClientRect().bottom:0;
+  const linia=waski?dol+(innerHeight-dol)*.3:innerHeight*.5;
+  let best=null, bd=Infinity;
+  for(const e of parts){
+    const r=e.getBoundingClientRect();
+    const d=linia<r.top?r.top-linia:linia>r.bottom?linia-r.bottom:0;
+    if(d<bd){bd=d;best=e}
+  }
+  if(best) go(+best.dataset.stop);
+}
+addEventListener('scroll',sync,{passive:true});
+addEventListener('resize',sync);
+document.addEventListener('load',sync,true); // doczytane zdjęcie przesuwa tekst bez przewijania
+go(0); sync();
+setTimeout(()=>{map.invalidateSize();map.fitBounds(all,pad())},300);
+addEventListener('resize',()=>map.invalidateSize());
+</script>
+</body>
+</html>
