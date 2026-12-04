@@ -30,6 +30,11 @@ a:hover{color:var(--navy)}
 .top nav a{font-family:var(--ui);font-weight:500;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .top nav a:hover,.top nav a[aria-current]{border-bottom-color:var(--navy)}
 .top h1{font-family:var(--title);font-weight:700;text-transform:uppercase;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1;letter-spacing:.01em;color:#fff;margin:0;padding:0 clamp(18px,4vw,56px) clamp(22px,4vw,44px);text-wrap:balance}
+/* podstrony jak w oryginale: duże zdjęcie pod paskiem; wpisy: sam pasek */
+.top.pod{min-height:74vh}
+.top.bez{min-height:0;display:block}
+.top.bez::after{display:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0!important}
 .burger{display:none;margin-left:auto;width:54px;height:54px;border-radius:50%;border:3px solid var(--navy);background:transparent;cursor:pointer;padding:0;place-items:center;gap:5px;align-content:center}
 .burger span{display:block;width:24px;height:3px;background:var(--navy);border-radius:2px}
 
@@ -134,6 +139,7 @@ th{font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercas
 .dogory svg{width:20px;height:20px}
 
 @media (max-width:820px){
+  .top.pod{min-height:0;aspect-ratio:1/1}
   body{font-size:16px}
   .burger{display:grid}
   .top nav{display:none;flex-basis:100%;flex-direction:column;gap:0;background:rgba(255,255,255,.94);padding:8px 16px;margin:0}
