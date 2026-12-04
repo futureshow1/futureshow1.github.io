@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Thu, 03 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Kreml szerzy fałszywy zapis rozmowy przywódców, a Waszyngton mówi o Rosji dwoma głosami</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-04-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-04-rano/</guid>
+    <pubDate>Fri, 04 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Rosyjska propaganda nagłaśnia sfałszowany zapis rozmowy prezydenta Francji Emmanuela Macrona z premierem Wielkiej Brytanii Andym Burnhamem, a w administracji Donalda Trumpa padają sprzeczne oceny gotowości Moskwy do pokoju. W Polsce Sejm uchwalił zniesienie limitu kadencji samorządowców i odrzucił obywatelską reformę prawa łowieckiego.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-04-rano.mp3" length="4682403" type="audio/mpeg"/>
+    <itunes:duration>520</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Kreml straszy Polskę, a generał Kukuła pisze, że obrona powietrzna NATO nie wystarcza</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-03-wieczor/</link>
