@@ -1,14 +1,14 @@
 {
- "id": "2026-12-04-rano",
- "title": "Kreml szerzy fałszywy zapis rozmowy przywódców, a Waszyngton mówi o Rosji dwoma głosami",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-04-wieczor",
+ "title": "Polska domaga się od NATO więcej obrony powietrznej, a Trump przerzuca decyzję o rakietach na Warszawę",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-04",
  "date_pl": "piątek, 4 grudnia 2026",
- "dur": "8:40",
- "secs": 520,
- "lead": "Rosyjska propaganda nagłaśnia sfałszowany zapis rozmowy prezydenta Francji Emmanuela Macrona z premierem Wielkiej Brytanii Andym Burnhamem, a w administracji Donalda Trumpa padają sprzeczne oceny gotowości Moskwy do pokoju. W Polsce Sejm uchwalił zniesienie limitu kadencji samorządowców i odrzucił obywatelską reformę prawa łowieckiego.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-04-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-04-rano.mp3",
- "generated": "2026-12-04T06:30:00+01:00"
+ "dur": "6:59",
+ "secs": 419,
+ "lead": "Prezydent USA Donald Trump odpowiedział na polskie starania o zgodę na strącanie rosyjskich rakiet nad Ukrainą, że „to zależy od nich”. Wcześniej agencja Reuters ujawniła list szefa Sztabu Generalnego do sojuszników, w którym ocenia on obronę powietrzną NATO jako „zdecydowanie niewystarczającą”. Google i Mozilla zapowiedziały odejście od powszechnie używanego algorytmu kryptograficznego P-256.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-04-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-04-wieczor.mp3",
+ "generated": "2026-12-04T18:30:00+01:00"
 }
