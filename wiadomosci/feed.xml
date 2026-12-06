@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 05 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Europa ma plan rozmów o Ukrainie i znoszeniu sankcji, ale Moskwa nie siada do stołu</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-06-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-06-wieczor/</guid>
+    <pubDate>Sun, 06 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Doradcy ds. bezpieczeństwa narodowego państw europejskich uzgodnili z wysłannikami USA strukturę rozmów pokojowych o Ukrainie, w tym zasady stopniowego znoszenia sankcji wobec Rosji. Plan pozostaje na papierze, dopóki Moskwa nie zgodzi się na termin rozmów. Według amerykańskich mediów szef Pentagonu od miesięcy nie zatwierdza zaś przekazania Ukrainie rakiet Patriot opłaconych przez sojuszników. W tym wydaniu także czwarte przechwycenie rosyjskiego samolotu nad Bałtykiem w ciągu sześciu dni i decyzja YouTube w sprawie muzyki z AI.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-06-wieczor.mp3" length="3663843" type="audio/mpeg"/>
+    <itunes:duration>409</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Szef Nvidii przyznaje przed Senatem, że chipy trafiają do Chin, a rosyjski dron spada siedem kilometrów od Polski</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-05-rano/</link>
