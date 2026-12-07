@@ -515,7 +515,7 @@ const GALLERY={
  historia:["historia-4","historia-7","historia-8","historia-6","historia-9","historia-1","historia-5"],
  sluchowiska:["sluchowiska-1","sluchowiska-2","sluchowiska-3","sluchowiska-4","sluchowiska-5"],
  kinonieme:["kinonieme-1","kinonieme-2","kinonieme-3","kinonieme-4","kinonieme-5","kinonieme-6"],
- dobranocki:["dobranocki-1","dobranocki-5","dobranocki-3","dobranocki-4","dobranocki-6"],
+ dobranocki:["dobranocki-5","dobranocki-3","dobranocki-4","dobranocki-6","dobranocki-1"],
  cardiosim:["cardiosim-5","cardiosim-4","cardiosim-6","cardiosim-2"],
  oilgas:["oilgas-3","oilgas-4","oilgas-5"],
  mnemo:["mnemo-1","mnemo-2","mnemo-3"],
@@ -1131,7 +1131,7 @@ const ROWS = [
 /* kolejność ustalona ręcznie przez Jana (5.10): najpierw nowości, potem przemieszane rodzaje */
 /* kolejność ustalona ręcznie (19.10): dzień premiery Sejm Symulatora — otwiera slideshow */
 /* 28.11: FutureTalk v2 na 2. miejscu (prośba Jana) */
-const FEATURED = ["angielski", "futuretalk", "sejm", "industrial", "awangarda", "sluchowiska", "hinton", "kinonieme", "pokedex", "futurepilot",
+const FEATURED = ["futuretalk", "sejm", "industrial", "awangarda", "sluchowiska", "hinton", "kinonieme", "pokedex",
                   "historia", "klimat", "dobranocki", "sectio", "oilgas", "cardiosim", "polskijazz", "matryca", "mnemo", "sheldrake", "mondrian", "przyluski"];
 
 const UI = {
@@ -1381,7 +1381,7 @@ const FULL = {mnemo:1,mondrian:1,schizogra:1,przyluski:1,hinton:1,switkowski:1,s
 Object.keys(VID).forEach(k=>{ FULL[k]=1; });   // filmy: miniatura na całą kartę
 /* kafelki bez własnego plakatu dostają lekką miniaturę -c.jpg zamiast pełnego zdjęcia z galerii */
 const CARD = {awangarda:1,dobranocki:1,mnemo:1,hinton:1,sheldrake:1,mondrian:1,nbody:1,sejm:1,switkowski:1,przyluski:1,futureform:1,janweb:1,futuretalk:1};
-const posterImg = k => POSTER[k] ? ASSET+k+"-p.jpg" : (CARD[k] ? ASSET+k+"-c.jpg" : (gal(k)[0]||null));
+const posterImg = k => k==="wiadomosci" ? ASSET+"wiadomosci-mapa-p.jpg" : POSTER[k] ? ASSET+k+"-p.jpg" : (CARD[k] ? ASSET+k+"-c.jpg" : (gal(k)[0]||null));
 
 function posterHTML(key){
  const p=P[key];
@@ -1389,7 +1389,7 @@ function posterHTML(key){
    (p.font==="disp"?"text-transform:uppercase;letter-spacing:-.01em;":"");
  const g=gal(key); const pi=posterImg(key);
  const fit=(POSTER[key]||FULL[key])?"":" band";
- const always=p.video?" always":"";   // przy filmie kadr jest treścią, nie dodatkiem
+ const always=(p.video||key==="wiadomosci")?" always":"";   // przy filmie kadr jest treścią, nie dodatkiem
  const photo=pi?`<div class="c-photo${fit}${always}"><img src="${pi}" loading="lazy" alt=""></div>`:"";
  const badge=p.badge?`<div class="c-badge">${p.badge[LANG]}</div>`:"";
  return `${motif(p.motif,p.pal)}${photo}${badge}
