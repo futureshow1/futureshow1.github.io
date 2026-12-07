@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 07 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Izrael i Polska na politycznym zakręcie, a największa fuzja w historii technologii upada</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-07-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-07-wieczor/</guid>
+    <pubDate>Mon, 07 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Gadi Eizenkot chce odsunąć od władzy w Izraelu Benjamina Netanjahu: jego mniejszościowy rząd ma tydzień na uzyskanie wotum zaufania. W Polsce Jarosław Kaczyński, zapytany o Grzegorza Brauna, nie wykluczył koalicji z nikim, kto pomógłby zmienić władzę. W tym wydaniu także koniec rozmów o fuzji Tesli i SpaceX oraz najbardziej szczegółowa dotąd mapa Drogi Mlecznej.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-07-wieczor.mp3" length="3854619" type="audio/mpeg"/>
+    <itunes:duration>431</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Europa ma plan rozmów o Ukrainie i znoszeniu sankcji, ale Moskwa nie siada do stołu</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-06-wieczor/</link>

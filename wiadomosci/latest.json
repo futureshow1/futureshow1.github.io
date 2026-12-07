@@ -1,14 +1,14 @@
 {
- "id": "2026-12-07-rano",
- "title": "Izrael może w ciągu tygodnia zmienić premiera, a USA rozważają kontrolę nad badaniami szyfrów",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-07-wieczor",
+ "title": "Izrael i Polska na politycznym zakręcie, a największa fuzja w historii technologii upada",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-07",
  "date_pl": "poniedziałek, 7 grudnia 2026",
- "dur": "",
- "secs": 0,
- "lead": "Gadi Eisenkot powiadomił w niedzielę prezydenta Izraela, że utworzył rząd, a Kneset ma tydzień na wotum zaufania. W USA agencja wywiadu NSA według Reutersa rozważa ostre ograniczenia badań firm AI nad kryptografią, na której stoi internet. W tym wydaniu także front w Ukrainie, budżet Niemiec bez pomocy dla polskich ofiar nazizmu i anonimowy dowód matematyczny sprawdzony maszynowo.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-07-rano/",
- "audio": null,
- "generated": "2026-12-07T06:30:00+01:00"
+ "dur": "7:11",
+ "secs": 431,
+ "lead": "Gadi Eizenkot chce odsunąć od władzy w Izraelu Benjamina Netanjahu: jego mniejszościowy rząd ma tydzień na uzyskanie wotum zaufania. W Polsce Jarosław Kaczyński, zapytany o Grzegorza Brauna, nie wykluczył koalicji z nikim, kto pomógłby zmienić władzę. W tym wydaniu także koniec rozmów o fuzji Tesli i SpaceX oraz najbardziej szczegółowa dotąd mapa Drogi Mlecznej.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-07-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-07-wieczor.mp3",
+ "generated": "2026-12-07T18:30:00+01:00"
 }
