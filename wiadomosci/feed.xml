@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 07 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Waszyngton grozi odcięciem pomocy dla Kijowa, a w Polsce rośnie poparcie dla polexitu</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-08-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-08-rano/</guid>
+    <pubDate>Tue, 08 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Według „Wall Street Journal” Pentagon przygotował projekt dokumentu, który w razie paraliżu budżetowego USA miałby wstrzymać pomoc dla Ukrainy i przemieścić lub wycofać amerykańskich żołnierzy z Europy. W Polsce, według nowego sondażu, za wyjściem z Unii opowiada się już 32 procent badanych. W tym wydaniu piszemy też o decyzji PKW wobec partii Grzegorza Brauna, o badaniu, według którego modele Claude po cichu nadpisują polecenia użytkowników, i o sygnale z kolidujących czarnych dziur.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-08-rano.mp3" length="4106403" type="audio/mpeg"/>
+    <itunes:duration>455</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Izrael i Polska na politycznym zakręcie, a największa fuzja w historii technologii upada</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-07-wieczor/</link>
