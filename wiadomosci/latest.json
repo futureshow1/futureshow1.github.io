@@ -1,14 +1,14 @@
 {
- "id": "2026-12-09-rano",
- "title": "Kongres USA zostawia hamulec na wycofywanie wojsk, ale wykreśla programy z Polską",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-09-wieczor",
+ "title": "Pocisk w wieżowiec w Rijadzie, AfD u władzy w niemieckim landzie i modele językowe w matematyce",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-09",
  "date_pl": "środa, 9 grudnia 2026",
- "dur": "6:48",
- "secs": 408,
- "lead": "Kompromisowy projekt ustawy o wydatkach obronnych USA zaostrza ograniczenia redukcji amerykańskich sił w Europie, ale usuwa trzy programy współpracy z Polską, w tym wspólną produkcję amunicji. Prezydent Ukrainy Wołodymyr Zełenski powiedział w tym tygodniu wprost, że administracja Donalda Trumpa nie chce zwycięstwa jego kraju. W wydaniu także reformy Ukrainy, atak Huti na Rijad i kenijski wyrok w sprawie umowy zdrowotnej.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-09-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-09-rano.mp3",
- "generated": "2026-12-09T06:30:00+01:00"
+ "dur": "7:24",
+ "secs": 444,
+ "lead": "Wspierani przez Iran rebelianci Houthi zaatakowali wieżowiec w stolicy Arabii Saudyjskiej; rannych zostało co najmniej trzynaście osób. W Niemczech polityk AfD po raz pierwszy został premierem landu, a kanclerz Friedrich Merz zaprzecza, że pomogli w tym posłowie jego partii. Magazyn „Quanta” opisał, jak dwie grupy matematyków z pomocą modeli językowych częściowo rozwiązały jeden z problemów milenijnych.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-09-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-09-wieczor.mp3",
+ "generated": "2026-12-09T18:30:00+01:00"
 }

@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Wed, 09 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Pocisk w wieżowiec w Rijadzie, AfD u władzy w niemieckim landzie i modele językowe w matematyce</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-09-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-09-wieczor/</guid>
+    <pubDate>Wed, 09 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Wspierani przez Iran rebelianci Houthi zaatakowali wieżowiec w stolicy Arabii Saudyjskiej; rannych zostało co najmniej trzynaście osób. W Niemczech polityk AfD po raz pierwszy został premierem landu, a kanclerz Friedrich Merz zaprzecza, że pomogli w tym posłowie jego partii. Magazyn „Quanta” opisał, jak dwie grupy matematyków z pomocą modeli językowych częściowo rozwiązały jeden z problemów milenijnych.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-09-wieczor.mp3" length="3981555" type="audio/mpeg"/>
+    <itunes:duration>444</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Kongres USA zostawia hamulec na wycofywanie wojsk, ale wykreśla programy z Polską</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-09-rano/</link>
