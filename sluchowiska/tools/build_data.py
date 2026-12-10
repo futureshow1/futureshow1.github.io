@@ -96,6 +96,11 @@ for f in ["tools/curated_yt.json", "tools/curated_yt2.json", "tools/curated_yt3.
 WL_SKIP = {"Doktor Jekyll i pan Hyde", "Historia kolorów"}
 WL_SECTION = load("tools/wl_sections.json", {})
 wl = load("results/wolnelektury.json", [])
+# 12.2026: Wolne Lektury przeniosły pliki MP3 z wolnelektury.pl/media/book/ na magazyn OVH (stare adresy dają 404)
+WL_OLD, WL_NEW = "https://wolnelektury.pl/media/book/", "https://wolnelektury.s3.waw.io.cloud.ovh.net/book/"
+for b in wl:
+    for t in b.get("mp3_tracks") or []:
+        if (t.get("url") or "").startswith(WL_OLD): t["url"] = WL_NEW + t["url"][len(WL_OLD):]
 parents = collections.OrderedDict()
 for b in wl:
     if b["title"] in WL_SKIP: continue
@@ -121,6 +126,7 @@ for par, bs in parents.items():
         "note": f"{len(tracks)} nagrań ze zbioru. Domena publiczna, czyta lektor.", "play": {"kind": "mp3", "src": tracks[0]["url"], "tracks": tracks}})
 
 # ---------- 4. Pozycje spoza YouTube i wyniki agentów ----------
+IA_TRACKS = load("results/ia_tracks.json", {})
 def link_item(e, prefix):
     u = e["url"]; play = None
     m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})", u)
@@ -130,10 +136,14 @@ def link_item(e, prefix):
     elif pl: play = {"kind": "yt", "src": None, "list": pl.group(1)}
     elif e.get("mp3"): play = {"kind": "mp3", "src": e["mp3"], "tracks": e.get("tracks")}
     elif re.match(r"https?://archive\.org/details/([^/?#]+)", u): play = {"kind": "embed", "src": "https://archive.org/embed/" + re.match(r"https?://archive\.org/details/([^/?#]+)", u).group(1) + "?playlist=1", "height": 360}
+    # archive.org: zamiast wolnego osadzonego odtwarzacza bezpośrednie MP3 (tools/ia_tracks.py → results/ia_tracks.json)
+    ia = re.search(r"archive\.org/embed/([^/?#]+)", (play or {}).get("src") or "") if play and play["kind"] == "embed" else None
+    if ia and IA_TRACKS.get(ia.group(1)):
+        tr = IA_TRACKS[ia.group(1)]; play = {"kind": "mp3", "src": tr[0]["url"], "tracks": tr}
     cover = e.get("cover") or (f"https://i.ytimg.com/vi/{m.group(1)}/hqdefault.jpg" if m else None)
     return {"id": prefix + hid(u), "section": e["section"], "title": e["title"], "title_en": e.get("title_en"), "author": e.get("author"), "source": e["source"],
         "type": e.get("type", "sluchowisko"), "lang": e.get("lang", "pl"), "url": u, "cover": cover, "duration": e.get("duration") if isinstance(e.get("duration"), int) else hms(e.get("duration")),
-        "parts": e.get("parts") or (len(play["ids"]) if play and play.get("ids") else None), "performers": e.get("performers"), "director": e.get("director"), "year": e.get("year"), "age": e.get("age"), "note": e.get("note"), "note_en": e.get("note_en"), "official": e.get("official", True), "play": play}
+        "parts": e.get("parts") or (len(play["ids"]) if play and play.get("ids") else len(play["tracks"]) if play and len(play.get("tracks") or []) > 1 else None), "performers": e.get("performers"), "director": e.get("director"), "year": e.get("year"), "age": e.get("age"), "note": e.get("note"), "note_en": e.get("note_en"), "official": e.get("official", True), "play": play}
 for f in ["tools/curated_links.json", "tools/curated_world.json", "tools/curated_pr.json", "tools/curated_uk_links.json"]:
     for e in load(f, []): items.append(link_item(e, "ln-"))
 
