@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Thu, 10 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Putin zapowiada wojnę do zajęcia Donbasu, a Unia odkłada do stycznia spór o budżet ważny dla Polski</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-10-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-10-wieczor/</guid>
+    <pubDate>Thu, 10 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Władimir Putin na dorocznej konferencji nie podał terminu końca wojny, zapowiedział za to dalsze walki o obwód doniecki i wzmocnienie wojskowe Królewca. Tego samego dnia Unia Europejska odwołała grudniowy szczyt w sprawie wieloletniego budżetu, więc decyzja o największym źródle inwestycji publicznych w Polsce nie zapadnie przed drugą połową stycznia.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-10-wieczor.mp3" length="3341595" type="audio/mpeg"/>
+    <itunes:duration>370</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Irańska fatwa przestaje obowiązywać, UE uzgadnia wojskowe Schengen</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-10-rano/</link>

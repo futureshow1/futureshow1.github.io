@@ -1,14 +1,14 @@
 {
- "id": "2026-12-10-rano",
- "title": "Irańska fatwa przestaje obowiązywać, UE uzgadnia wojskowe Schengen",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-10-wieczor",
+ "title": "Putin zapowiada wojnę do zajęcia Donbasu, a Unia odkłada do stycznia spór o budżet ważny dla Polski",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-10",
  "date_pl": "czwartek, 10 grudnia 2026",
- "dur": "7:15",
- "secs": 435,
- "lead": "Irański minister spraw zagranicznych ogłosił, że religijny zakaz broni jądrowej przestał obowiązywać po śmierci ajatollaha Alego Chameneiego. W nocy ze środy na czwartek UE uzgodniła przepisy o mobilności wojskowej, nazywane „wojskowym Schengen”; porozumienie jest na razie wstępne.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-10-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-10-rano.mp3",
- "generated": "2026-12-10T06:30:00+01:00"
+ "dur": "6:10",
+ "secs": 370,
+ "lead": "Władimir Putin na dorocznej konferencji nie podał terminu końca wojny, zapowiedział za to dalsze walki o obwód doniecki i wzmocnienie wojskowe Królewca. Tego samego dnia Unia Europejska odwołała grudniowy szczyt w sprawie wieloletniego budżetu, więc decyzja o największym źródle inwestycji publicznych w Polsce nie zapadnie przed drugą połową stycznia.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-10-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-10-wieczor.mp3",
+ "generated": "2026-12-10T18:30:00+01:00"
 }
