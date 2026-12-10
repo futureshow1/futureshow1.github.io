@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Wed, 09 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Irańska fatwa przestaje obowiązywać, UE uzgadnia wojskowe Schengen</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-10-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-10-rano/</guid>
+    <pubDate>Thu, 10 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Irański minister spraw zagranicznych ogłosił, że religijny zakaz broni jądrowej przestał obowiązywać po śmierci ajatollaha Alego Chameneiego. W nocy ze środy na czwartek UE uzgodniła przepisy o mobilności wojskowej, nazywane „wojskowym Schengen”; porozumienie jest na razie wstępne.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-10-rano.mp3" length="3916011" type="audio/mpeg"/>
+    <itunes:duration>435</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Pocisk w wieżowiec w Rijadzie, AfD u władzy w niemieckim landzie i modele językowe w matematyce</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-09-wieczor/</link>
@@ -28,6 +38,16 @@
     <description>Kompromisowy projekt ustawy o wydatkach obronnych USA zaostrza ograniczenia redukcji amerykańskich sił w Europie, ale usuwa trzy programy współpracy z Polską, w tym wspólną produkcję amunicji. Prezydent Ukrainy Wołodymyr Zełenski powiedział w tym tygodniu wprost, że administracja Donalda Trumpa nie chce zwycięstwa jego kraju. W wydaniu także reformy Ukrainy, atak Huti na Rijad i kenijski wyrok w sprawie umowy zdrowotnej.</description>
     <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-09-rano.mp3" length="3691563" type="audio/mpeg"/>
     <itunes:duration>408</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+  <item>
+    <title>AfD przejmuje władzę w niemieckim landzie, Polska mierzy się z rosyjską dywersją i wyciekiem danych</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-08-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-08-wieczor/</guid>
+    <pubDate>Tue, 08 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Skrajna prawica po raz pierwszy od 1945 roku stanęła na czele niemieckiego kraju związkowego: Ulrich Siegmund z AfD został premierem Saksonii-Anhalt. W Polsce prokuratura postawiła zarzuty w sprawie podpalenia stacji Starlink, hakerzy ukradli z urzędu kolejowego dane około 4,5 tys. maszynistów, a Donald Tusk złożył pierwszą od 2017 roku wizytę polskiego premiera w Chinach.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-08-wieczor.mp3" length="4118091" type="audio/mpeg"/>
+    <itunes:duration>458</itunes:duration>
     <itunes:episodeType>full</itunes:episodeType>
   </item>
   <item>
