@@ -17,6 +17,11 @@ Baza darmowych, legalnie dostępnych słuchowisk, bajek audio i audiobooków dla
   po zgaszeniu ekranu — ograniczenie YouTube, niezależne od Premium.
 - **Priorytet dla odtwarzania na stronie:** w każdym rozdziale najpierw MP3, potem YouTube/archive.org, linki zewnętrzne
   na końcu (przycisk „Słuchaj w serwisie”, karta przygaszona); filtr „▶ gra na stronie”.
+- **Telefon (≤900/700 px):** przyklejony pasek = wyszukiwarka + przycisk „Filtry” (panel zwijany, licznik aktywnych filtrów)
+  + poziomy pasek rozdziałów ze skrótami (`short`/`short_en` w `tools/sections.json`, aktywny rozdział podświetlony i
+  dosuwany do środka, skok natychmiastowy); na ≤700 px nagłówek = jedna linia tytułu + licznik (opis przeniesiony do stopki), a każdy rozdział to
+  rząd okładek przesuwany w bok (12 kafli + „Pokaż wszystkie”); stuknięcie w kafel rozwija rozdział w listę
+  kart-wierszy i od razu gra; „zwiń ↑” wraca do rzędu (przy wyszukiwaniu zawsze lista); na pasku odtwarzacza bez głośności. Reguły telefonu MUSZĄ być na końcu `<style>`.
 - Wyszukiwarka, filtry (język, typ: słuchowisko / audiobook / wiersze / podcast / kolekcja, źródło),
   spis rozdziałów ze scroll-spy, PL/EN, tryb ciemny/jasny.
 - Pozycje z kanałów nieoficjalnych (archiwalne wrzutki winyli Polskich Nagrań) mają plakietkę

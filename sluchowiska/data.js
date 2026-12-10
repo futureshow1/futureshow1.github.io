@@ -6,98 +6,126 @@ window.SECTIONS = [
   "title": "Polskie Radio: Teatr Polskiego Radia i Radio Dzieciom",
   "title_en": "Polish Radio: Radio Theatre and Radio for Kids",
   "desc": "Archiwum Polskiego Radia — słuchowiska Teatru Polskiego Radia, audycje Polskiego Radia Dzieciom i podcasty z bajkami. Odtwarzane na stronach nadawcy.",
-  "desc_en": "Polish Radio archive — Radio Theatre dramas, Polish Radio for Kids programmes and story podcasts, played on the broadcaster's own site."
+  "desc_en": "Polish Radio archive — Radio Theatre dramas, Polish Radio for Kids programmes and story podcasts, played on the broadcaster's own site.",
+  "short": "Polskie Radio",
+  "short_en": "Polish Radio"
  },
  {
   "id": "bajki-grajki",
   "title": "Bajki muzyczne Polskich Nagrań (Bajki-Grajki)",
   "title_en": "Musical fairy tales of Polskie Nagrania",
   "desc": "Legendarne słuchowiska z winyli Polskich Nagrań „Muza” z lat 60.–80.: Koziołek Matołek, Alicja, Pinokio, Jaś i Małgosia, Ali Baba, Król Bul, Tadek-Niejadek. Albumy z oficjalnego kanału dystrybucyjnego (YouTube Music) oraz archiwalne wrzutki kanału doremisie tv — te drugie oznaczamy jako nieoficjalne.",
-  "desc_en": "Legendary audio plays from 1960s–80s Polskie Nagrania vinyls. Albums from the official distribution channel plus archival uploads from the doremisie tv channel (marked as unofficial)."
+  "desc_en": "Legendary audio plays from 1960s–80s Polskie Nagrania vinyls. Albums from the official distribution channel plus archival uploads from the doremisie tv channel (marked as unofficial).",
+  "short": "Bajki-Grajki",
+  "short_en": "Vinyl tales"
  },
  {
   "id": "teatry",
   "title": "Teatry lalkowe i instytucje: słuchowiska online",
   "title_en": "Puppet theatres and institutions: audio plays online",
   "desc": "Słuchowiska nagrane przez teatry — głównie w pandemii 2020–2021 — i udostępnione na ich oficjalnych kanałach: Estrada Poznańska, Opolski Teatr Lalki i Aktora, Wrocławski Teatr Lalek, Ateneum Katowice, Teatr Maska, Teatr MŁYN, Fundacja Teatr Wyobraźni.",
-  "desc_en": "Audio plays recorded by theatres, mostly during the 2020–21 pandemic, on their official channels."
+  "desc_en": "Audio plays recorded by theatres, mostly during the 2020–21 pandemic, on their official channels.",
+  "short": "Teatry",
+  "short_en": "Theatres"
  },
  {
   "id": "sluchowiska-wspolczesne",
   "title": "Współczesne słuchowiska i bajki na dobranoc",
   "title_en": "Contemporary audio dramas and bedtime stories",
   "desc": "Produkcje niezależnych studiów i stacji dla dzieci: Soundsitive Kids (Kot Mundek), MiniMini+ (Jeżyk Franek), Projekt Muzyka, Bajkowisko, Zaczytani.",
-  "desc_en": "Independent studios and kids' channels: Soundsitive Kids, MiniMini+, Projekt Muzyka, Bajkowisko, Zaczytani."
+  "desc_en": "Independent studios and kids' channels: Soundsitive Kids, MiniMini+, Projekt Muzyka, Bajkowisko, Zaczytani.",
+  "short": "Współczesne",
+  "short_en": "Contemporary"
  },
  {
   "id": "audiobooki-aktorzy",
   "title": "Audiobooki czytane przez aktorów",
   "title_en": "Audiobooks read by actors",
   "desc": "Pełne odcinki i lektury z kanałów aktorów i wydawców: Edyta Jungowska czyta Lindgren, Kästnera i Endego; Piotr Fronczewski czyta Tuwima; Siedmioróg — lektury klas 1–3.",
-  "desc_en": "Full episodes from actors' and publishers' channels: Edyta Jungowska reads Lindgren, Kästner and Ende; Piotr Fronczewski reads Tuwim."
+  "desc_en": "Full episodes from actors' and publishers' channels: Edyta Jungowska reads Lindgren, Kästner and Ende; Piotr Fronczewski reads Tuwim.",
+  "short": "Czytają aktorzy",
+  "short_en": "Read by actors"
  },
  {
   "id": "wydawcy",
   "title": "Wydawcy audiobooków: darmowe pełne nagrania",
   "title_en": "Audiobook publishers: free full recordings",
   "desc": "To, co Audioteka, Empik Go i Nasza Księgarnia udostępniły w całości lub w długich fragmentach na swoich oficjalnych kanałach.",
-  "desc_en": "What Audioteka, Empik Go and Nasza Księgarnia published in full or as long excerpts on official channels."
+  "desc_en": "What Audioteka, Empik Go and Nasza Księgarnia published in full or as long excerpts on official channels.",
+  "short": "Wydawcy",
+  "short_en": "Publishers"
  },
  {
   "id": "podcasty",
   "title": "Podcasty z bajkami",
   "title_en": "Story podcasts",
   "desc": "Regularne serie bajek na Spotify i Apple Podcasts — także w aplikacjach bez konta.",
-  "desc_en": "Regular story series on Spotify and Apple Podcasts."
+  "desc_en": "Regular story series on Spotify and Apple Podcasts.",
+  "short": "Podcasty",
+  "short_en": "Podcasts"
  },
  {
   "id": "wl-basnie",
   "title": "Wolne Lektury: baśnie i legendy",
   "title_en": "Wolne Lektury: fairy tales and legends",
   "desc": "Andersen, bracia Grimm, Perrault, Konopnicka, Leśmian, Oppman, legendy polskie — audiobooki w domenie publicznej czytane przez lektorów, gotowe do odtworzenia prosto z serwerów Wolnych Lektur.",
-  "desc_en": "Andersen, Grimm, Perrault, Konopnicka, Leśmian — public-domain audiobooks played straight from Wolne Lektury servers."
+  "desc_en": "Andersen, Grimm, Perrault, Konopnicka, Leśmian — public-domain audiobooks played straight from Wolne Lektury servers.",
+  "short": "Baśnie",
+  "short_en": "Fairy tales"
  },
  {
   "id": "wl-powiesci",
   "title": "Wolne Lektury: powieści dla dzieci i młodzieży",
   "title_en": "Wolne Lektury: novels for children and teens",
   "desc": "Wielogodzinne audiobooki klasyki: Korczak, Makuszyński, Montgomery, Burnett, Twain, Verne, Kipling, Sienkiewicz. Odtwarzacz gra kolejne części po kolei.",
-  "desc_en": "Multi-hour classics: Korczak, Makuszyński, Montgomery, Burnett, Twain, Verne, Kipling. The player runs through all parts."
+  "desc_en": "Multi-hour classics: Korczak, Makuszyński, Montgomery, Burnett, Twain, Verne, Kipling. The player runs through all parts.",
+  "short": "Powieści",
+  "short_en": "Novels"
  },
  {
   "id": "wl-wiersze",
   "title": "Wolne Lektury: wiersze i bajki wierszem",
   "title_en": "Wolne Lektury: poems and verse fables",
   "desc": "Tuwim, Konopnicka, Jachowicz, Fredro, Krasicki — krótkie nagrania do słuchania na raz.",
-  "desc_en": "Tuwim, Konopnicka, Jachowicz, Fredro, Krasicki — short recordings."
+  "desc_en": "Tuwim, Konopnicka, Jachowicz, Fredro, Krasicki — short recordings.",
+  "short": "Wiersze",
+  "short_en": "Poems"
  },
  {
   "id": "en-drama",
   "title": "English: dramatized classics and radio plays",
   "title_en": "English: dramatized classics and radio plays",
   "desc": "Wieloobsadowe nagrania LibriVox i słuchowiska radiowe z domeny publicznej.",
-  "desc_en": "Multi-voice LibriVox recordings and public-domain radio drama."
+  "desc_en": "Multi-voice LibriVox recordings and public-domain radio drama.",
+  "short": "EN: drama",
+  "short_en": "EN: drama"
  },
  {
   "id": "en-otr",
   "title": "English: golden age of children's radio",
   "title_en": "English: golden age of children's radio",
   "desc": "Amerykańskie i brytyjskie radio dla dzieci lat 30.–50. z Internet Archive: Let's Pretend, The Cinnamon Bear, Big Jon and Sparkie.",
-  "desc_en": "American and British children's radio of the 1930s–50s from the Internet Archive."
+  "desc_en": "American and British children's radio of the 1930s–50s from the Internet Archive.",
+  "short": "EN: stare radio",
+  "short_en": "EN: old radio"
  },
  {
   "id": "en-stories",
   "title": "English: audiobooks, Storynory and podcasts",
   "title_en": "English: audiobooks, Storynory and podcasts",
   "desc": "LibriVox, Storynory, Loyal Books, Lit2Go oraz podcasty dla dzieci.",
-  "desc_en": "LibriVox, Storynory, Loyal Books, Lit2Go and kids' podcasts."
+  "desc_en": "LibriVox, Storynory, Loyal Books, Lit2Go and kids' podcasts.",
+  "short": "EN: audiobooki",
+  "short_en": "EN: audiobooks"
  },
  {
   "id": "world",
   "title": "Inne języki: niemiecki, czeski, ukraiński",
   "title_en": "Other languages: German, Czech, Ukrainian",
   "desc": "Hörspiele z ARD Audiothek i Ohrka, pohádky Českého rozhlasu, ukraińskie audiokazky z Suspilne, Lirnyka Saszka i teatrów.",
-  "desc_en": "German Hörspiele, Czech radio fairy tales, Ukrainian audio tales from Suspilne, Lirnyk Sashko and theatres."
+  "desc_en": "German Hörspiele, Czech radio fairy tales, Ukrainian audio tales from Suspilne, Lirnyk Sashko and theatres.",
+  "short": "DE · CS · UK",
+  "short_en": "DE · CS · UK"
  }
 ];
 window.SOURCES = [
