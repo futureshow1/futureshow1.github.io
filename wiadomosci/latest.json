@@ -1,14 +1,14 @@
 {
- "id": "2026-12-11-rano",
- "title": "Izrael ma nowy rząd bez Netanjahu, a Nvidia zachowa kontrolę nad swoimi systemami AI za granicą",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-11-wieczor",
+ "title": "Rosja zabija cywilów w Zaporożu, a Trump ogłasza świąteczne rozejmy uzgodnione z Putinem",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-11",
  "date_pl": "piątek, 11 grudnia 2026",
- "dur": "6:19",
- "secs": 379,
- "lead": "Izraelski parlament poparł mniejszościowy rząd Gadiego Eisenkota, który odsunął od władzy Benjamina Netanjahu. Ważna jest też zapowiedź Nvidii: części zagranicznych klientów nie sprzeda już swoich systemów AI, tylko je wynajmie i będzie nadzorować, kto z nich korzysta.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-11-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-11-rano.mp3",
- "generated": "2026-12-11T06:30:00+01:00"
+ "dur": "6:13",
+ "secs": 373,
+ "lead": "Jednego dnia Ukraina przeżyła krwawy atak na cywilów w Zaporożu i zamach bombowy na generała w centrum Kijowa, a Donald Trump ogłosił, że Władimir Putin zgodził się na dwa krótkie świąteczne rozejmy i wymianę jeńców 1702 na 1702. W Polsce prezydent Karol Nawrocki zawetował dwie ustawy i podpisał zakaz nocnej sprzedaży alkoholu w sklepach.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-11-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-11-wieczor.mp3",
+ "generated": "2026-12-11T18:30:00+01:00"
 }
