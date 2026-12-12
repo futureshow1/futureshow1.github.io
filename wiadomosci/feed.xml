@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 12 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Wybuch w serbskiej fabryce materiałów wybuchowych zabił co najmniej 11 osób, a hipoteza sabotażu na razie nie ma dowodów</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-12-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-12-wieczor/</guid>
+    <pubDate>Sat, 12 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Najważniejsza wiadomość wieczoru to eksplozja w państwowej fabryce Prva Iskra pod Belgradem, w której zginęło co najmniej 11 osób, a ponad 1600 zostało rannych. Po październikowych wyborach Serbią rządzi gabinet tymczasowy. Pełniący obowiązki ministra obrony nie wyklucza sabotażu, ale kontrwywiad wojskowy mówi, że na razie nie ma na to dowodów. Do tego dymisja rządu Belgii, polskie starania o miejsce w G20 i dane OpenAI o zużyciu prądu i wody przez ChatGPT.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-12-wieczor.mp3" length="3617187" type="audio/mpeg"/>
+    <itunes:duration>404</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>O bezpieczeństwie cyfrowym coraz częściej decydują prywatne firmy i rząd USA, a nie otwarta debata</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-12-rano/</link>

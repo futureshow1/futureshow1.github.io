@@ -1,14 +1,14 @@
 {
- "id": "2026-12-12-rano",
- "title": "O bezpieczeństwie cyfrowym coraz częściej decydują prywatne firmy i rząd USA, a nie otwarta debata",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-12-wieczor",
+ "title": "Wybuch w serbskiej fabryce materiałów wybuchowych zabił co najmniej 11 osób, a hipoteza sabotażu na razie nie ma dowodów",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-12",
  "date_pl": "sobota, 12 grudnia 2026",
- "dur": "5:41",
- "secs": 341,
- "lead": "Maryland jako pierwszy stan USA ogłosił stan wyjątkowy z powodu fali cyberataków, które władze przypisują narzędziom sztucznej inteligencji. Jednocześnie ponad stu kryptografów domaga się od OpenAI i Anthropic dostępu do modeli, które firmy zamknęły po ogłoszeniu słabości w szyfrowaniu. Poza tym w wydaniu: świąteczne rozejmy w wojnie w Ukrainie, ślad zamachu w Kijowie prowadzący przez Polskę i kwaśniejący ocean wokół Antarktydy.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-12-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-12-rano.mp3",
- "generated": "2026-12-12T06:30:00+01:00"
+ "dur": "6:44",
+ "secs": 404,
+ "lead": "Najważniejsza wiadomość wieczoru to eksplozja w państwowej fabryce Prva Iskra pod Belgradem, w której zginęło co najmniej 11 osób, a ponad 1600 zostało rannych. Po październikowych wyborach Serbią rządzi gabinet tymczasowy. Pełniący obowiązki ministra obrony nie wyklucza sabotażu, ale kontrwywiad wojskowy mówi, że na razie nie ma na to dowodów. Do tego dymisja rządu Belgii, polskie starania o miejsce w G20 i dane OpenAI o zużyciu prądu i wody przez ChatGPT.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-12-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-12-wieczor.mp3",
+ "generated": "2026-12-12T18:30:00+01:00"
 }
