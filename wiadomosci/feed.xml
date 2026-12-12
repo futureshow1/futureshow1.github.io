@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Fri, 11 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>O bezpieczeństwie cyfrowym coraz częściej decydują prywatne firmy i rząd USA, a nie otwarta debata</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-12-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-12-rano/</guid>
+    <pubDate>Sat, 12 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Maryland jako pierwszy stan USA ogłosił stan wyjątkowy z powodu fali cyberataków, które władze przypisują narzędziom sztucznej inteligencji. Jednocześnie ponad stu kryptografów domaga się od OpenAI i Anthropic dostępu do modeli, które firmy zamknęły po ogłoszeniu słabości w szyfrowaniu. Poza tym w wydaniu: świąteczne rozejmy w wojnie w Ukrainie, ślad zamachu w Kijowie prowadzący przez Polskę i kwaśniejący ocean wokół Antarktydy.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-12-rano.mp3" length="3070563" type="audio/mpeg"/>
+    <itunes:duration>341</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosja zabija cywilów w Zaporożu, a Trump ogłasza świąteczne rozejmy uzgodnione z Putinem</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-11-wieczor/</link>
