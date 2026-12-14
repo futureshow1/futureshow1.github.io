@@ -1,14 +1,14 @@
 {
- "id": "2026-12-14-rano",
- "title": "Polska pomogła zablokować reformę unijnego rynku emisji, a brytyjski wywiad ostrzega przed rosyjską presją w 2027 roku",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-14-wieczor",
+ "title": "Izrael po raz pierwszy rozliczy własne zaniedbania przed 7 października, a Rosja buduje wizerunek strony szukającej pokoju",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-14",
  "date_pl": "poniedziałek, 14 grudnia 2026",
- "dur": "5:48",
- "secs": 348,
- "lead": "W Brukseli koalicja prawicowych rządów, w tym polskiego, zatrzymała przegląd unijnego systemu handlu emisjami, więc spór o politykę klimatyczną UE przechodzi na 2027 rok. Brytyjskie służby przedstawiają odtajnioną ocenę zamiarów Rosji, a Australia, nękana falą cyberataków, szuka pomocy u największych firm AI.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-14-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-14-rano.mp3",
- "generated": "2026-12-14T06:30:00+01:00"
+ "dur": "6:00",
+ "secs": 360,
+ "lead": "Nowy rząd Izraela powołał państwową komisję, która zbada decyzje polityków i wojska przed atakiem Hamasu z 7 października 2023 roku. Rosja w tym samym czasie ogłasza świąteczne rozejmy w Ukrainie i występuje na szczycie G20, a w Polsce prezes PiS Jarosław Kaczyński mówi o „uzbrojonej” formacji, która mogłaby stawić opór rządowi.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-14-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-14-wieczor.mp3",
+ "generated": "2026-12-14T18:30:00+01:00"
 }
