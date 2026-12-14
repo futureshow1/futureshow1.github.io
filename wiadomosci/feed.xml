@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sun, 13 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Polska pomogła zablokować reformę unijnego rynku emisji, a brytyjski wywiad ostrzega przed rosyjską presją w 2027 roku</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-14-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-14-rano/</guid>
+    <pubDate>Mon, 14 Dec 2026 06:30:00 +0100</pubDate>
+    <description>W Brukseli koalicja prawicowych rządów, w tym polskiego, zatrzymała przegląd unijnego systemu handlu emisjami, więc spór o politykę klimatyczną UE przechodzi na 2027 rok. Brytyjskie służby przedstawiają odtajnioną ocenę zamiarów Rosji, a Australia, nękana falą cyberataków, szuka pomocy u największych firm AI.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-14-rano.mp3" length="3126867" type="audio/mpeg"/>
+    <itunes:duration>348</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Waszyngton wstrzymuje opłacone przez Europę pociski dla Ukrainy, a po wybuchu w Serbii bydgoska fabryka trotylu może zostać sama</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-13-wieczor/</link>
