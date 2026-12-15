@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Tue, 15 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Europejscy regulatorzy uderzają w Metę, a Rosja i Ukraina przeprowadzają największą wymianę jeńców w tej wojnie</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-15-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-15-wieczor/</guid>
+    <pubDate>Tue, 15 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Tego wieczoru najważniejsze są dwie decyzje przeciw Mecie, właścicielowi Facebooka, Instagrama i WhatsAppa: brytyjski regulator każe jej wpuścić konkurencyjnych agentów AI z powrotem do komunikatora, a francuski nakłada 275 mln euro kary. Obok tego Rosja i Ukraina wymieniają jeńców na niespotykaną dotąd skalę, a pierwszy w Niemczech rząd Alternatywy dla Niemiec (AfD) pokazuje, co zamierza zrobić z władzą w landzie.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-15-wieczor.mp3" length="3543291" type="audio/mpeg"/>
+    <itunes:duration>396</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Na szczycie G20 Trump nie stanął po stronie Europy wobec Putina, a Londyn wskazał rosyjską FSB jako sprawcę ataku na brytyjską energetykę</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-15-rano/</link>
