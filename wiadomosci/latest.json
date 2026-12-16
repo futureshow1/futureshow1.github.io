@@ -1,14 +1,14 @@
 {
- "id": "2026-12-16-rano",
- "title": "Rosja i Ukraina wymieniają jeńców w rekordowej skali, a Kreml według Bloomberga chce przed rozmowami zająć Donbas",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-16-wieczor",
+ "title": "Regulatorzy wyznaczają Big Techowi granice: Google płaci miliard dolarów, a cztery stany USA chcą zatrzymać trening nowych modeli AI",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-16",
  "date_pl": "środa, 16 grudnia 2026",
- "dur": "6:29",
- "secs": 389,
- "lead": "Po szczycie G20 w Miami jednym z nielicznych konkretnych efektów amerykańskiej mediacji w wojnie w Ukrainie pozostaje największa w tej wojnie wymiana jeńców, a według Bloomberga Władimir Putin chce przed rozmowami pokojowymi zająć resztę Donbasu. W Polsce prokuratura sięga po dokumenty fundacji żony prezydenta, a wojsko kupuje system analizy danych od amerykańskiego Palantira. Piszemy też o sporze wokół słów współzałożyciela Anthropic o „osobliwości” i o zmianach konstytucji Etiopii.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-16-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-16-rano.mp3",
- "generated": "2026-12-16T06:30:00+01:00"
+ "dur": "6:47",
+ "secs": 407,
+ "lead": "Najważniejsza zmiana dnia dotyczy granic dla największych firm technologicznych. Google zapłaci 1 mld dolarów i musi pozwolić szkołom i rodzicom wyłączyć sztuczną inteligencję w wyszukiwarce, a cztery amerykańskie stany chcą sądownie wstrzymać trening nowych modeli, dopóki firmy nie wykażą, że są bezpieczne. Poza tym: ofiary wśród żołnierzy ONZ na Wzgórzach Golan, umowa UE z Indiami i największa wymiana jeńców w tej wojnie.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-16-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-16-wieczor.mp3",
+ "generated": "2026-12-16T18:30:00+01:00"
 }
