@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Tue, 15 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosja i Ukraina wymieniają jeńców w rekordowej skali, a Kreml według Bloomberga chce przed rozmowami zająć Donbas</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-16-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-16-rano/</guid>
+    <pubDate>Wed, 16 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Po szczycie G20 w Miami jednym z nielicznych konkretnych efektów amerykańskiej mediacji w wojnie w Ukrainie pozostaje największa w tej wojnie wymiana jeńców, a według Bloomberga Władimir Putin chce przed rozmowami pokojowymi zająć resztę Donbasu. W Polsce prokuratura sięga po dokumenty fundacji żony prezydenta, a wojsko kupuje system analizy danych od amerykańskiego Palantira. Piszemy też o sporze wokół słów współzałożyciela Anthropic o „osobliwości” i o zmianach konstytucji Etiopii.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-16-rano.mp3" length="3497235" type="audio/mpeg"/>
+    <itunes:duration>389</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Europejscy regulatorzy uderzają w Metę, a Rosja i Ukraina przeprowadzają największą wymianę jeńców w tej wojnie</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-15-wieczor/</link>
