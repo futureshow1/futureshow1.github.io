@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Wed, 16 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rząd chce omijać weta prezydenta przez Trybunał Konstytucyjny, co grozi Polsce dwoma porządkami prawnymi naraz</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-17-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-17-rano/</guid>
+    <pubDate>Thu, 17 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Rząd Donalda Tuska szuka sposobu na weta prezydenta Karola Nawrockiego i chce przeprowadzać reformy przez Trybunał Konstytucyjny w nowym składzie. Jeśli rząd uzna wyroki Trybunału za wiążące, a prezydent za nieważne, Polska może mieć dwa porządki prawne naraz. W wydaniu także rozmowy akcesyjne Ukrainy, spór kryptografów z firmami AI i wirus bydła, który pierwszy raz zabił człowieka.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-17-rano.mp3" length="3430467" type="audio/mpeg"/>
+    <itunes:duration>384</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Regulatorzy wyznaczają Big Techowi granice: Google płaci miliard dolarów, a cztery stany USA chcą zatrzymać trening nowych modeli AI</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-16-wieczor/</link>
