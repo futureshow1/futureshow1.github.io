@@ -1,14 +1,14 @@
 {
- "id": "2026-12-17-rano",
- "title": "Rząd chce omijać weta prezydenta przez Trybunał Konstytucyjny, co grozi Polsce dwoma porządkami prawnymi naraz",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-17-wieczor",
+ "title": "Regulatorzy w Europie i USA zaczęli karać platformy za sam projekt produktów, nie tylko za treści",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-17",
  "date_pl": "czwartek, 17 grudnia 2026",
- "dur": "6:24",
- "secs": 384,
- "lead": "Rząd Donalda Tuska szuka sposobu na weta prezydenta Karola Nawrockiego i chce przeprowadzać reformy przez Trybunał Konstytucyjny w nowym składzie. Jeśli rząd uzna wyroki Trybunału za wiążące, a prezydent za nieważne, Polska może mieć dwa porządki prawne naraz. W wydaniu także rozmowy akcesyjne Ukrainy, spór kryptografów z firmami AI i wirus bydła, który pierwszy raz zabił człowieka.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-17-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-17-rano.mp3",
- "generated": "2026-12-17T06:30:00+01:00"
+ "dur": "6:15",
+ "secs": 375,
+ "lead": "Tego samego dnia Komisja Europejska nałożyła na TikToka najwyższą możliwą karę z aktu o usługach cyfrowych, a amerykańska Federalna Komisja Handlu wymusiła na Google rekordową ugodę za włączenie chatbota Gemini dzieciom. W Polsce Orlen zgłosił cyberatak, a Tauron możliwy wyciek danych klientów. Jerzy Owsiak odszedł z kierowania Wielką Orkiestrą Świątecznej Pomocy.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-17-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-17-wieczor.mp3",
+ "generated": "2026-12-17T18:30:00+01:00"
 }

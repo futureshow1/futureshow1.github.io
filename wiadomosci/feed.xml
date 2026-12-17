@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Thu, 17 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Regulatorzy w Europie i USA zaczęli karać platformy za sam projekt produktów, nie tylko za treści</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-17-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-17-wieczor/</guid>
+    <pubDate>Thu, 17 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Tego samego dnia Komisja Europejska nałożyła na TikToka najwyższą możliwą karę z aktu o usługach cyfrowych, a amerykańska Federalna Komisja Handlu wymusiła na Google rekordową ugodę za włączenie chatbota Gemini dzieciom. W Polsce Orlen zgłosił cyberatak, a Tauron możliwy wyciek danych klientów. Jerzy Owsiak odszedł z kierowania Wielką Orkiestrą Świątecznej Pomocy.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-17-wieczor.mp3" length="3370515" type="audio/mpeg"/>
+    <itunes:duration>375</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rząd chce omijać weta prezydenta przez Trybunał Konstytucyjny, co grozi Polsce dwoma porządkami prawnymi naraz</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-17-rano/</link>
