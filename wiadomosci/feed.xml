@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Thu, 17 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Cyberatak na Orlen trafia w szczyt europejskiej fali włamań i hybrydowych zagrożeń</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-18-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-18-rano/</guid>
+    <pubDate>Fri, 18 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Największy polski koncern paliwowy padł ofiarą cyberataku w chwili, gdy w całej Europie gwałtownie przybywa włamań, a BBC wiąże tę falę z ogólnodostępnym narzędziem AI. Równocześnie belgijski wywiad potwierdza inwigilację dziennikarzy w Brukseli, a Rumunia oskarża Rosję o próby sabotażu. Cyfrowe i hybrydowe zagrożenia to dziś główny temat dla Europy Środkowej.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-18-rano.mp3" length="3346851" type="audio/mpeg"/>
+    <itunes:duration>369</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Regulatorzy w Europie i USA zaczęli karać platformy za sam projekt produktów, nie tylko za treści</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-17-wieczor/</link>
