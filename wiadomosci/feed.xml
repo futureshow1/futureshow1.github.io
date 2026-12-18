@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Fri, 18 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Niemcy i Polska tego samego dnia poszerzają kontrolę państwa nad internetem</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-18-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-18-wieczor/</guid>
+    <pubDate>Fri, 18 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Dwa parlamenty podjęły w piątek decyzje, które zmieniają zasady korzystania z sieci: Bundestag przyjął trzymiesięczne przechowywanie danych o adresach IP, a Sejm niemal jednogłośnie nakazał serwisom pornograficznym weryfikować wiek użytkowników. Na wojnie Ukraina znów uderzyła w most krymski, a w Polsce sędzia Trybunału Konstytucyjnego stracił immunitet w sprawie Pegasusa.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-18-wieczor.mp3" length="3044403" type="audio/mpeg"/>
+    <itunes:duration>340</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Cyberatak na Orlen trafia w szczyt europejskiej fali włamań i hybrydowych zagrożeń</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-18-rano/</link>
