@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 19 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rumunia oskarża Rosję o atak dronami na statki handlowe na swoich wodach</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-19-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-19-wieczor/</guid>
+    <pubDate>Sat, 19 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Rumunia, państwo NATO, oficjalnie przypisała Rosji atak dronami na trzy statki handlowe na swoich wodach terytorialnych. W Polsce w sobotę po południu przestały działać e-recepty, a w Stanach Zjednoczonych byli pracownicy OpenAI i Anthropic zeznali, że firmy łagodziły własne zasady bezpieczeństwa.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-19-wieczor.mp3" length="3178179" type="audio/mpeg"/>
+    <itunes:duration>355</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosja przechodzi od szpiegowania do niszczenia infrastruktury, a celem stała się także polska energetyka</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-19-rano/</link>
