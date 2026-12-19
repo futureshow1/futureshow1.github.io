@@ -1,14 +1,14 @@
 {
- "id": "2026-12-18-wieczor",
- "title": "Niemcy i Polska tego samego dnia poszerzają kontrolę państwa nad internetem",
- "label": "Wydanie wieczorne",
- "edition": "wieczor",
- "date": "2026-12-18",
- "date_pl": "piątek, 18 grudnia 2026",
- "dur": "5:40",
- "secs": 340,
- "lead": "Dwa parlamenty podjęły w piątek decyzje, które zmieniają zasady korzystania z sieci: Bundestag przyjął trzymiesięczne przechowywanie danych o adresach IP, a Sejm niemal jednogłośnie nakazał serwisom pornograficznym weryfikować wiek użytkowników. Na wojnie Ukraina znów uderzyła w most krymski, a w Polsce sędzia Trybunału Konstytucyjnego stracił immunitet w sprawie Pegasusa.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-18-wieczor/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-18-wieczor.mp3",
- "generated": "2026-12-18T18:30:00+01:00"
+ "id": "2026-12-19-rano",
+ "title": "Rosja przechodzi od szpiegowania do niszczenia infrastruktury, a celem stała się także polska energetyka",
+ "label": "Wydanie poranne",
+ "edition": "rano",
+ "date": "2026-12-19",
+ "date_pl": "sobota, 19 grudnia 2026",
+ "dur": "6:30",
+ "secs": 390,
+ "lead": "Polska i Wielka Brytania przypisały Rosji cyberataki na swoją energetykę, a sprawcą okazała się jednostka FSB, która dotąd zajmowała się głównie szpiegostwem. Europejskie wywiady spierają się, czy Moskwa szykuje próbę sił z NATO, czy tylko gra na strachu. Z USA płyną dwa sygnały ważne dla praw cyfrowych: platformy muszą wydawać dane anonimowych krytyków służby imigracyjnej, a urzędy antymonopolowe zamykają furtkę przy przejęciach firm AI.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-19-rano/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-19-rano.mp3",
+ "generated": "2026-12-19T06:30:00+01:00"
 }
