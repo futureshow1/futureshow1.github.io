@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sun, 20 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Ukraina twierdzi, że przerwała kolejowe połączenie z Krymem, a europejskie wywiady według „Wall Street Journal” przestają ufać Waszyngtonowi</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-20-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-20-wieczor/</guid>
+    <pubDate>Sun, 20 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Ukraina po raz drugi w ciągu trzech dni uderzyła w kolejową część Mostu Krymskiego, a jej Sztab Generalny twierdzi, że połączenie kolejowe z okupowanym półwyspem zostało przerwane. Tego samego dnia „Wall Street Journal” napisał, że część europejskich wywiadów nie przekazuje już Amerykanom planów takich uderzeń, bo nie ufa administracji Donalda Trumpa. W wydaniu także zablokowany w Senacie USA budżet obronny, węglowy bilans polskiej energetyki, spór o nowe ograniczenia w modelach Claude i laboratoryjny sposób na „wieczne chemikalia”.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-20-wieczor.mp3" length="3351411" type="audio/mpeg"/>
+    <itunes:duration>372</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosyjska wojna zastępcza w Europie sięga już Serbii, sojuszniczki Moskwy</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-20-rano/</link>

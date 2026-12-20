@@ -1,14 +1,14 @@
 {
- "id": "2026-12-20-rano",
- "title": "Rosyjska wojna zastępcza w Europie sięga już Serbii, sojuszniczki Moskwy",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-20-wieczor",
+ "title": "Ukraina twierdzi, że przerwała kolejowe połączenie z Krymem, a europejskie wywiady według „Wall Street Journal” przestają ufać Waszyngtonowi",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-20",
  "date_pl": "niedziela, 20 grudnia 2026",
- "dur": "6:08",
- "secs": 368,
- "lead": "Amerykański wywiad przypisuje rosyjskiemu wywiadowi wojskowemu wybuch w serbskiej fabryce materiałów wybuchowych, a minister Tomasz Siemoniak opisuje w „New York Timesie” rosyjski sabotaż w Polsce. Jeśli wstępna ocena wywiadu USA się potwierdzi, oznaczałoby to atak Rosji na jednego z jej tradycyjnych sojuszników w Europie. Poza tym OpenAI ogłosiło dowód części jednego z problemów milenijnych, którego nikt z zewnątrz jeszcze nie sprawdził.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-20-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-20-rano.mp3",
- "generated": "2026-12-20T06:30:00+01:00"
+ "dur": "6:12",
+ "secs": 372,
+ "lead": "Ukraina po raz drugi w ciągu trzech dni uderzyła w kolejową część Mostu Krymskiego, a jej Sztab Generalny twierdzi, że połączenie kolejowe z okupowanym półwyspem zostało przerwane. Tego samego dnia „Wall Street Journal” napisał, że część europejskich wywiadów nie przekazuje już Amerykanom planów takich uderzeń, bo nie ufa administracji Donalda Trumpa. W wydaniu także zablokowany w Senacie USA budżet obronny, węglowy bilans polskiej energetyki, spór o nowe ograniczenia w modelach Claude i laboratoryjny sposób na „wieczne chemikalia”.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-20-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-20-wieczor.mp3",
+ "generated": "2026-12-20T18:30:00+01:00"
 }
