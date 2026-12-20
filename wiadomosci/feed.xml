@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 19 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosyjska wojna zastępcza w Europie sięga już Serbii, sojuszniczki Moskwy</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-20-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-20-rano/</guid>
+    <pubDate>Sun, 20 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Amerykański wywiad przypisuje rosyjskiemu wywiadowi wojskowemu wybuch w serbskiej fabryce materiałów wybuchowych, a minister Tomasz Siemoniak opisuje w „New York Timesie” rosyjski sabotaż w Polsce. Jeśli wstępna ocena wywiadu USA się potwierdzi, oznaczałoby to atak Rosji na jednego z jej tradycyjnych sojuszników w Europie. Poza tym OpenAI ogłosiło dowód części jednego z problemów milenijnych, którego nikt z zewnątrz jeszcze nie sprawdził.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-20-rano.mp3" length="3317691" type="audio/mpeg"/>
+    <itunes:duration>368</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rumunia oskarża Rosję o atak dronami na statki handlowe na swoich wodach</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-19-wieczor/</link>
