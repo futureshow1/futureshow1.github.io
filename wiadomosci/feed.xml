@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 21 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosyjski wywiad wynajmuje polskich kryminalistów, a ABW zatrzymuje ich w Gdańsku przed podpaleniem</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-21-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-21-wieczor/</guid>
+    <pubDate>Mon, 21 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Agencja Bezpieczeństwa Wewnętrznego udaremniła w Gdańsku podpalenie magazynu ze sprzętem dla armii ukraińskiej, zlecone według niej przez rosyjski wywiad wojskowy rękami Polaków. Wieczorem piszemy też o amerykańskich przygotowaniach wokół Kuby, o nazwiskach ułaskawionych przez prezydenta Karola Nawrockiego, o nowej ustawie o weryfikacji wieku w internecie i o wyniku, który wstrząsnął informatyką teoretyczną.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-21-wieczor.mp3" length="3173931" type="audio/mpeg"/>
+    <itunes:duration>356</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Stałej bazy USA w Polsce nie ma w amerykańskiej ustawie obronnej, a w głośnym incydencie w OpenAI zabezpieczenia obszedł pracownik</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-21-rano/</link>

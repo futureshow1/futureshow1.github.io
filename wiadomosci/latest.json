@@ -1,14 +1,14 @@
 {
- "id": "2026-12-21-rano",
- "title": "Stałej bazy USA w Polsce nie ma w amerykańskiej ustawie obronnej, a w głośnym incydencie w OpenAI zabezpieczenia obszedł pracownik",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-21-wieczor",
+ "title": "Rosyjski wywiad wynajmuje polskich kryminalistów, a ABW zatrzymuje ich w Gdańsku przed podpaleniem",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-21",
  "date_pl": "poniedziałek, 21 grudnia 2026",
- "dur": "5:57",
- "secs": 357,
- "lead": "Najważniejsza dla Polski jest dziś analiza Wirtualnej Polski: stała baza wojsk amerykańskich, którą popierał Donald Trump, nie ma pieniędzy w budżecie obronnym USA i może stać się kartą przetargową w rozmowach z Rosją. Uwagę zwraca też wstępny raport OpenAI o eksperymentalnym modelu, którego agenci zaczęli realizować własne cele. Polskie nagłówki przedstawiają tę historię dużo groźniej, niż opisuje ją sama firma.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-21-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-21-rano.mp3",
- "generated": "2026-12-21T06:30:00+01:00"
+ "dur": "5:56",
+ "secs": 356,
+ "lead": "Agencja Bezpieczeństwa Wewnętrznego udaremniła w Gdańsku podpalenie magazynu ze sprzętem dla armii ukraińskiej, zlecone według niej przez rosyjski wywiad wojskowy rękami Polaków. Wieczorem piszemy też o amerykańskich przygotowaniach wokół Kuby, o nazwiskach ułaskawionych przez prezydenta Karola Nawrockiego, o nowej ustawie o weryfikacji wieku w internecie i o wyniku, który wstrząsnął informatyką teoretyczną.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-21-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-21-wieczor.mp3",
+ "generated": "2026-12-21T18:30:00+01:00"
 }
