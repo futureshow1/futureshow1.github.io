@@ -521,6 +521,7 @@ const GALLERY={
  oilgas:["oilgas-3","oilgas-4","oilgas-5"],
  mnemo:["mnemo-1","mnemo-2","mnemo-3"],
  hinton:["hinton-3","hinton-cyber-2","hinton-5","hinton-cyber-3","hinton-4","hinton-cyber-4"],
+ ksiegaprzemian:["ksiegaprzemian-1","ksiegaprzemian-2","ksiegaprzemian-3","ksiegaprzemian-4"],
  sheldrake:["sheldrake-4","sheldrake-5","sheldrake-6","sheldrake-3"],
  mondrian:["mondrian-3","mondrian-2","mondrian-1"],
  sectio:["sectio-0","sectio-7","sectio-4","sectio-8","sectio-5","sectio-9","sectio-6"],
@@ -578,6 +579,15 @@ const P = {
   d:{pl:"Świat, Polska, technologia, nauka, społeczeństwo: krótki przegląd najważniejszych wydarzeń z interpretacją, dwa razy dziennie. Do przeczytania w pięć minut albo do posłuchania w drodze; każda informacja ma link do źródła. Także jako podcast (RSS).",
      en:"World, Poland, technology, science, society: a short, interpreted digest of the day's most important events, twice a day. Five minutes to read or listen on the go; every item links to its source. Also available as a podcast (RSS)."},
   link:"wiadomosci/", link_en:"wiadomosci/", direct:true},
+ ksiegaprzemian:{
+  t:"Księga Przemian", kick:{pl:"I Cing w 3D · portal i film",en:"I Ching in 3D · portal & film"},
+  badge:{pl:"NOWOŚĆ",en:"NEW"},
+  year:"2026", tag:{pl:"portal wiedzy 3D",en:"3D knowledge portal"}, font:"serif",
+  pal:{bg:"#d92f17",ink:"#fff4d6",acc:"#ffc61a"}, motif:"feed",
+  stats:["64 znaki","384 linie","192 przemiany"],
+  d:{pl:"Chińska księga sprzed prawie trzech tysięcy lat, zbudowana z samych kresek. Obracaj trójwymiarową mapę 64 heksagramów, czytaj ich linie po polsku i po chińsku, rzuć monetami i zobacz, jak jeden znak przechodzi w drugi. W środku film, który objaśnia całość w 101 sekund. Przekład roboczy, z oryginału.",
+     en:"A Chinese book almost three thousand years old, made entirely of lines. Rotate a 3D map of the 64 hexagrams, toss the coins and watch one sign turn into another. Includes a 101-second explainer film. In Polish, with the Chinese original."},
+  link:"ksiega-przemian/", link_en:"ksiega-przemian/", direct:true, kadr:true},
  przewodnik:{
   t:"Przewodnik", kick:{pl:"Film · 83 sekundy",en:"Video · 83 seconds"},
   badge:{pl:"NOWOŚĆ",en:"NEW"},
@@ -1069,7 +1079,7 @@ const T_EN = {v_yoshimoto:"Bacteria Called Butoh — Daisuke Yoshimoto", v_butoh
  schizogra:"Schizoanalysis: The Game", schizoraport:"Schizoanalysis: The Report",
  ghykakomp:"The Golden Number", switkowski:"Occultism and Magic (1939)",
  klimat:"Climate — an educational portal", polskijazz:"Polish Jazz", industrial:"Industrial", angielski:"English with Pokémon", afery:"40 Polish Scandals",
- aferymock:"40 Scandals: Covers", matrycamock:"Matryca: Covers", sheldrake:"Resonance",
+ aferymock:"40 Scandals: Covers", matrycamock:"Matryca: Covers", sheldrake:"Resonance", ksiegaprzemian:"Book of Changes",
  emfazy:"EMFAZY — archive",
  v_gniew:"Wrath (The Iliad)", v_emfazy:"Emfazy and Psychotronics", v_dzik:"The Legend of the Black Boar",
  v_lupa:"Krystian Lupa. Mysteries", v_chile:"Chile: In Domeyko's Footsteps",
@@ -1084,6 +1094,7 @@ const STATS_EN = {
  matryca:["33 cases","480+ sources","PL"], sejm:["3,345 word↔vote pairs","44 verified splits","4,941 votes"],
  cardiosim:["10 drugs","8 scenarios","real-time"], oilgas:["420 sites","130 pipelines","13 scenarios"],
  mnemo:["14 chapters","9 trainers","since Cicero"], hinton:["15 sections","cyberpunk edition","PL · EN"],
+ ksiegaprzemian:["64 signs","384 lines","192 changes"],
  sheldrake:["Rupert Sheldrake","10 dogmas of science","morphic resonance"],
  awangarda:["564 films","119 artists","30 chapters"], historia:["430 films","231 creators","1833 → today"], kinonieme:["828 films","30 chapters","1895 → 1930"], sluchowiska:["452 recordings","750 hours","PL · EN · UK"],
  dobranocki:["326 episodes","53 series","1980–2000"], mondrian:["3D triptych","42 quotes","three.js"],
@@ -1117,11 +1128,11 @@ const ss=p=>(LANG==="en"&&p.stats_en)?p.stats_en:(p.stats||[]);
 
 const ROWS = [
  {id:"r-new", t:{pl:"Nowości i aktualizacje",en:"New & updated"},
-  items:["wiadomosci","przewodnik","angielski","futuretalk","industrial","sejm","sluchowiska","kinonieme","futurepilot","klimat","futureform","matryca","polskijazz","pokedex","cardiosim"]},
+  items:["wiadomosci","ksiegaprzemian","przewodnik","angielski","futuretalk","industrial","sejm","sluchowiska","kinonieme","futurepilot","klimat","futureform","matryca","polskijazz","pokedex","cardiosim"]},
  {id:"r-data", t:{pl:"Śledztwa i dane",en:"Investigations & data"},
   items:["matryca","sejm","oilgas","cambridge","afery","panama"]},
  {id:"r-know", t:{pl:"Portale wiedzy — czytaj, klikaj, sprawdzaj się",en:"Knowledge portals — read, explore, test yourself"},
-  items:["klimat","pokedex","hinton","swidzinski","sheldrake","switkowski","mondrian","ghykakomp","przyluski"]},
+  items:["ksiegaprzemian","klimat","pokedex","hinton","swidzinski","sheldrake","switkowski","mondrian","ghykakomp","przyluski"]},
  {id:"r-film", t:{pl:"Streaming — kino, animacja, dobranocki, jazz, industrial",en:"Streaming — cinema, animation, cartoons, jazz, industrial"},
   items:["dobranocki","awangarda","sluchowiska","industrial","historia","kinonieme","polskijazz"]},
  {id:"r-sim", t:{pl:"Symulatory",en:"Simulators"},
@@ -1388,7 +1399,7 @@ const fontFor = f => f==="disp"?"var(--disp)":f==="serif"?"var(--serif)":"var(--
 const wFor = f => f==="disp"?"400":f==="serif"?"600":"800";
 const gal = k => (GALLERY[k]||[]).map(f=>ASSET+f+".jpg");
 /* pionowe plakaty dla kart (hero i modal uzywaja galerii 16:9) */
-const POSTER = {angielski:1,wiadomosci:1,przewodnik:1,sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,industrial:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
+const POSTER = {ksiegaprzemian:1,angielski:1,wiadomosci:1,przewodnik:1,sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,industrial:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
 /* zdjecia pionowe / kadry filmowe, ktore dobrze znosza przyciecie do 2:3 — reszta pokazuje sie jako pasek 16:9 */
 const FULL = {mnemo:1,mondrian:1,schizogra:1,przyluski:1,hinton:1,switkowski:1,sejm:1,nbody:1,awangarda:1,dobranocki:1};
 Object.keys(VID).forEach(k=>{ FULL[k]=1; });   // filmy: miniatura na całą kartę
@@ -1426,6 +1437,7 @@ const KEYS = {
  oilgas:"ropa gaz rurociągi energetyka surowce tankowce geopolityka oil gas pipelines energy",
  mnemo:"pamięć mnemotechnika pałac pamięci ars memoriae memory mnemonics",
  hinton:"sztuczna inteligencja ai sieci neuronowe uczenie maszynowe neuron machine learning neural networks",
+ ksiegaprzemian:"i cing i ching yijing yi jing ji cing heksagram heksagramy trygram yin yang wróżba monety chiny book of changes hexagram",
  sheldrake:"rezonans morficzny biologia pola morfogenetyczne heterodoksja morphic resonance biology",
  awangarda:"film eksperymentalny dadaizm surrealizm kino awangarda experimental cinema avant-garde",
  historia:"animacja kreskówki film animowany disney anime pixar animation cartoons",
