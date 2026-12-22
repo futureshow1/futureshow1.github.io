@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sprawdzam. Śledztwa w Warszawie (prototyp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* Identyfikacja za stroną Fundacji: cyjan, granat, biel; Roboto Condensed (tytuły), Poppins (tekst) */
+:root{
+  --cyan:#00b9f1; --cyan-text:#0086b3; --navy:#1c2a45; --ink:#1c2a45; --ink2:#4a566b; --black:#231f20;
+  --rule:#d9e3ea; --soft:#f1f8fc; --white:#fff;
+  --red:#c4161c; --green:#1f7a3f; --amber:#a86a00;
+  --title:"Roboto Condensed","Arial Narrow",sans-serif; --ui:"Poppins",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:300 17px/1.65 var(--ui);min-height:100vh;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cyan);color:var(--navy)}
+strong,b{font-weight:600}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--white);border-bottom:4px solid var(--cyan);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy)}
+.brand img{height:42px;width:auto;display:block}
+.brand span{font:700 15px/1.1 var(--title);letter-spacing:.08em;text-transform:uppercase;border-left:1px solid var(--rule);padding-left:14px}
+.brand small{display:block;font:400 11px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink2)}
+.hud{display:flex;align-items:center;gap:10px;font:500 13px var(--ui);color:var(--ink2)}
+.dots{display:flex;gap:5px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--rule)}
+.dots i.done{background:var(--navy);border-color:var(--navy)}.dots i.now{border-color:var(--cyan);background:var(--cyan)}
+.iconbtn{border:1px solid var(--rule);background:var(--white);border-radius:30px;padding:6px 12px;font:500 12px var(--ui);color:var(--navy);cursor:pointer}
+.iconbtn:hover{border-color:var(--navy)}
+main{max-width:780px;margin:0 auto;padding:30px 20px 44px}
+h1{font:700 clamp(40px,9vw,76px)/.95 var(--title);text-transform:uppercase;letter-spacing:.04em;color:var(--black);margin:.15em 0 .4em}
+h2{font:500 clamp(26px,4vw,34px)/1.15 var(--title);color:var(--cyan-text);margin:.15em 0 .5em;text-wrap:balance}
+.kicker{font:600 12px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.kicker::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan);margin-right:8px;vertical-align:0}
+p.lead{font-size:19px;font-weight:400}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);border-radius:40px;padding:12px 26px;font:600 16px var(--ui);letter-spacing:.02em;cursor:pointer;background:var(--navy);color:var(--white);min-height:48px;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.btn.secondary{background:var(--white);color:var(--navy)}
+.btn.secondary:hover{background:var(--soft);border-color:var(--navy)}
+.btn:disabled{opacity:.3;cursor:not-allowed;background:var(--navy);color:var(--white);border-color:var(--navy)}
+.btn.big{font-size:18px;padding:14px 34px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Intro: koło jak w logo Fundacji */
+.hero{position:relative;isolation:isolate;min-height:clamp(160px,30vw,214px);display:flex;align-items:center;margin:6px 0 10px}
+.hero::before{content:"";position:absolute;z-index:-1;left:-30px;top:50%;transform:translateY(-50%);width:clamp(150px,28vw,204px);aspect-ratio:1;border-radius:50%;background:var(--cyan)}
+.hero h1{margin:0}
+.hero h1 span{display:block;font-size:.46em;letter-spacing:.06em;margin-top:.25em}
+.folder{background:var(--soft);padding:22px 26px;margin-top:26px;border-radius:4px}
+.folder b{font:700 20px/1.2 var(--title);text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+.steps li{counter-increment:s;padding:9px 0 9px 46px;position:relative;border-top:1px solid var(--rule)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font:700 16px var(--title)}
+
+/* Post */
+.phone{background:#fff;border-radius:18px;border:1px solid var(--rule);box-shadow:0 18px 40px -24px rgba(28,42,69,.45);padding:16px 18px;font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative;overflow:hidden;max-width:540px}
+.phone .who{display:flex;gap:10px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px system-ui,sans-serif}
+.who b{display:block}.who span{color:#777;font-size:14px}
+.phone .txt{font-size:18px;margin:12px 0}
+.stats{display:flex;gap:18px;color:#666;font-size:14px;border-top:1px solid #eee;padding-top:10px}
+.stats .shares{color:var(--red);font-weight:700}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.stamp span{font:700 clamp(36px,8vw,58px)/1 var(--title);text-transform:uppercase;letter-spacing:.08em;padding:6px 20px;border:5px solid currentColor;border-radius:6px;transform:rotate(-10deg);opacity:.9;background:rgba(255,255,255,.7);animation:stamp .38s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:rotate(-10deg) scale(2.4);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:.9}}
+.c-falsz,.vbtn.c-falsz{color:var(--red)}.c-prawda,.vbtn.c-prawda{color:var(--green)}.c-polprawda,.vbtn.c-polprawda{color:var(--amber)}
+
+/* Biurko */
+.deskhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.claim{background:var(--soft);padding:12px 16px;border-radius:4px;font:400 16px/1.5 var(--ui);margin:6px 0 20px}
+.claim b{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:480px){.cards{grid-template-columns:1fr}}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;background:var(--white);border:1px solid var(--rule);border-top:5px solid var(--navy);padding:14px 16px 14px;position:relative;min-height:148px;display:flex;flex-direction:column;gap:5px;transition:transform .15s,box-shadow .15s}
+.ev:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(28,42,69,.6)}
+.ev:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.ev .lbl{font:600 11px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-text)}
+.ev .t{font:700 21px/1.15 var(--title);color:var(--navy)}
+.ev .d{font:400 13px var(--ui);color:var(--ink2)}
+.ev .tags{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:600 11px var(--ui);padding:3px 10px;border-radius:20px;background:var(--soft);color:var(--navy)}
+.tag.src{background:#d9f3fd;color:var(--navy)}.tag.op{background:#fbe1e2;color:var(--red)}.tag.key{background:var(--navy);color:var(--white)}
+.tag.new{background:transparent;border:1px dashed var(--ink2);color:var(--ink2)}
+.bar{position:sticky;bottom:0;margin-top:22px;padding:14px 0;background:linear-gradient(rgba(255,255,255,0),#fff 30%);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hint{font:400 14px var(--ui);color:var(--ink2)}
+
+/* Dokument */
+dialog{border:0;padding:0;max-width:620px;width:calc(100% - 28px);background:transparent}
+dialog::backdrop{background:rgba(28,42,69,.62)}
+.doc{background:var(--white);border-top:8px solid var(--cyan);padding:26px 26px 22px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.doc .x{position:absolute;top:12px;right:12px}
+.doc .meta{font:600 11px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-text);padding-right:110px}
+.doc h3{font:700 28px/1.1 var(--title);color:var(--navy);margin:.3em 0 .6em}
+.doc .body{font:400 16.5px/1.7 var(--ui);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;margin-bottom:14px}
+.doc .note{font:400 13px var(--ui);color:var(--ink2);margin:-6px 0 14px}
+.q{font:600 16px var(--ui);color:var(--navy);margin:4px 0 10px}
+.fb{font:400 15px/1.5 var(--ui);padding:10px 14px;margin:10px 0;border-radius:4px}
+.fb.ok{background:#e6f4ea;color:#14532d}.fb.bad{background:#fbe1e2;color:#7f1d1d}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice .btn{flex:1;min-width:140px}
+
+/* Werdykt */
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}
+.vbtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:16px 8px;border:3px solid currentColor;border-radius:6px;font:700 clamp(18px,3.8vw,24px) var(--title);text-transform:uppercase;letter-spacing:.08em;background:var(--white);transition:transform .12s}
+.vbtn:hover{transform:rotate(-2deg)}
+.vbtn[aria-pressed=true]{background:currentColor}
+.vbtn[aria-pressed=true] span{color:var(--white)}
+.vbtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.reasons{display:grid;gap:10px}
+.rbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 18px;border:1.5px solid var(--rule);border-radius:10px;background:var(--white);font:400 16px/1.5 var(--ui)}
+.rbtn:hover{border-color:var(--cyan)}
+.rbtn[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);background:var(--soft)}
+.rbtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.picked{font:400 14px var(--ui);color:var(--ink2);margin:0 0 4px}
+
+/* Wynik */
+.score{display:grid;grid-template-columns:1fr auto;gap:4px 18px;font:400 15px var(--ui);background:var(--soft);padding:14px 18px;margin:18px 0}
+.score b{text-align:right}.score .sum{border-top:1px solid var(--rule);padding-top:6px;font-weight:600}
+h2.small{font-size:24px;color:var(--navy);margin-top:1.2em}
+.truth{font-size:18px;font-weight:400}
+.mocz{background:var(--soft);padding:12px 16px 12px 46px;position:relative;border-radius:4px;margin:18px 0;color:var(--navy);font-weight:400}
+.about{margin-top:48px;padding-top:30px;border-top:1px solid var(--rule)}
+.about-lead{font:400 21px/1.55 var(--ui);color:var(--navy);position:relative;padding-left:34px}
+.about-lead::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--cyan)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.facts div{background:var(--soft);padding:14px 16px;border-radius:4px}
+.facts dt{font:700 14px var(--title);text-transform:uppercase;letter-spacing:.08em;color:var(--cyan-text);margin-bottom:4px}
+.facts dd{margin:0;font-size:15px;line-height:1.5}
+@media (max-width:620px){.facts{grid-template-columns:1fr}}
+.mocz::before{content:"";position:absolute;left:16px;top:17px;width:16px;height:16px;border-radius:50%;background:var(--cyan)}
+.fixed{background:#fff;border-radius:12px;padding:12px 14px;font:400 16px/1.45 system-ui,sans-serif;border:1px solid var(--rule)}
+#map{height:360px;border:1px solid var(--rule);margin:16px 0}
+.leaflet-tile-pane{filter:grayscale(1) contrast(1.05) brightness(1.04)}
+.pin{width:34px;height:34px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font:700 17px var(--title);border:3px solid var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+footer{background:var(--navy);color:#c9d6e2;font:400 12px/1.6 var(--ui)}
+footer div{max-width:780px;margin:0 auto;padding:16px 20px}
+.big-score{font:700 84px/1 var(--title);color:var(--black);position:relative;isolation:isolate;padding:0 6px}
+.big-score::before{content:"";position:absolute;z-index:-1;left:-14px;top:-10px;width:96px;height:96px;border-radius:50%;background:var(--cyan)}
+@media (max-width:520px){.verdicts{grid-template-columns:1fr}.doc{padding:22px 18px}.brand small,.brand span{display:none}.brand img{height:36px}header.top{padding:8px 14px}.hud{gap:8px}}
+.hud,.iconbtn{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="logo_fundacji.jpg" alt="Fundacja im. Kazimierza i Zofii Moczarskich"><span>Sprawdzam<small>Śledztwa w Warszawie · prototyp</small></span></div>
+  <div class="hud"><div class="dots" id="dots" aria-hidden="true"></div><span id="pts"></span><button class="iconbtn" id="snd" aria-pressed="false">Dźwięk: wył.</button></div>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer><div>Prototyp roboczy. Fundacja im. Kazimierza i Zofii Moczarskich, Rok Kazimierza Moczarskiego 2027. Opisy dokumentów to streszczenia przygotowane na potrzeby prototypu, nie skany. Konta w mediach społecznościowych są zmyślone.</div></footer>
+
+<dialog id="dlg"><div id="dlgbody"></div></dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+const CASES = [
+{
+  id:"getto",
+  title:"Dwa powstania czy jedno?",
+  post:{name:"Historia w minutę",handle:"@historia_w_minute",color:"#c0392b",ini:"H",
+    text:"Powstanie w getcie i Powstanie Warszawskie to jedno i to samo 🔥 Warszawa walczyła w 1944, koniec tematu. #historia #warszawa",time:"2 godz."},
+  shares0:1240,
+  evidence:[
+    {id:"A",type:"source",key:"yes",kind:"Dokument",title:"Raport Jürgena Stroopa",date:"maj 1943",
+     body:"Jürgen Stroop, generał SS, dowodził oddziałami, które stłumiły powstanie w getcie warszawskim. Swój raport dla przełożonych zatytułował „Es gibt keinen jüdischen Wohnbezirk in Warschau mehr!”, czyli „Żydowskiej dzielnicy mieszkaniowej w Warszawie już nie ma!”. Raport opisuje walki od 19 kwietnia do 16 maja 1943 roku.",
+     why:"To źródło: dokument z epoki, z datą i autorem."},
+    {id:"B",type:"source",key:"yes",kind:"Rozkaz",title:"Godzina „W”",date:"31 lipca 1944",
+     body:"Komendant Okręgu Warszawskiego Armii Krajowej, płk Antoni Chruściel „Monter”, wyznaczył początek walki na 1 sierpnia 1944 roku, godzinę 17.00. Powstanie Warszawskie trwało 63 dni, do kapitulacji 2 października 1944 roku.",
+     why:"To źródło: rozkaz z epoki, z datą i nazwiskiem dowódcy."},
+    {id:"C",type:"source",key:"ok",kind:"Miejsce",title:"Dwa pomniki",date:"1948 i 1989",
+     body:"Pomnik Bohaterów Getta stoi przy ulicy Zamenhofa. Odsłonięto go w 1948 roku. Pomnik Powstania Warszawskiego stoi na placu Krasińskich. Odsłonięto go w 1989 roku. Dwa wydarzenia, dwa osobne miejsca pamięci.",
+     why:"To źródło: pomniki, ich napisy i daty można sprawdzić na miejscu."},
+    {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@marek_77 pod postem",date:"1 godz. temu",
+     body:"Przecież to było jedno powstanie, tak mnie uczyli. Kto by to rozróżniał.",
+     why:"To opinia: autor nie podaje, skąd to wie. „Tak mnie uczyli” to nie dowód."}
+  ],
+  verdict:"falsz",
+  reasons:[
+    {t:"To jedno powstanie, które zaczęło się w 1943 roku i skończyło w 1944 roku.",ok:false},
+    {t:"To dwa różne powstania: w 1943 roku w getcie walczyli bojownicy żydowscy, w 1944 roku całe miasto z Armią Krajową.",ok:true},
+    {t:"Powstanie w getcie było pierwszym dniem Powstania Warszawskiego.",ok:false}
+  ],
+  truth:"Powstanie w getcie wybuchło 19 kwietnia 1943 roku. Walczyli w nim bojownicy Żydowskiej Organizacji Bojowej, dowodzonej przez Mordechaja Anielewicza, i Żydowskiego Związku Wojskowego. Powstanie Warszawskie wybuchło ponad rok później, 1 sierpnia 1944 roku, i prowadziła je Armia Krajowa. Mylenie tych dwóch powstań to częsty błąd, także w zagranicznych mediach.",
+  mocz:"Kazimierz Moczarski walczył w Powstaniu Warszawskim. Kilka lat później, w więzieniu przy Rakowieckiej, trafił do jednej celi z Jürgenem Stroopem, autorem raportu z dowodu A.",
+  fixed:"Powstanie w getcie (1943) i Powstanie Warszawskie (1944) to dwa różne powstania. Pamiętajmy o obu.",
+  pin:{lat:52.2495,lng:20.9935,label:"Pomnik Bohaterów Getta, ul. Zamenhofa"}
+},
+{
+  id:"starowka",
+  title:"Kopia na liście UNESCO?",
+  post:{name:"Miejskie ciekawostki",handle:"@warszawa_fakty",color:"#1d6fa5",ini:"M",
+    text:"Starówka w Warszawie jest na liście UNESCO, chociaż prawie cała została zbudowana od nowa po wojnie. Serio 🤯",time:"5 godz."},
+  shares0:860,
+  evidence:[
+    {id:"A",type:"source",key:"yes",kind:"Dokument",title:"Wpis na Listę światowego dziedzictwa",date:"1980",
+     body:"W 1980 roku UNESCO wpisało Historyczne Centrum Warszawy na Listę światowego dziedzictwa. W uzasadnieniu podkreślono, że to wyjątkowy przykład niemal całkowitej odbudowy miasta zniszczonego w czasie wojny.",
+     why:"To źródło: oficjalny dokument z datą, wydany przez instytucję."},
+    {id:"B",type:"source",key:"ok",kind:"Obraz",title:"Widoki Warszawy Bernarda Bellotta",date:"XVIII wiek",
+     body:"Bernardo Bellotto, zwany Canalettem, namalował ponad dwadzieścia bardzo dokładnych widoków Warszawy. Po wojnie architekci korzystali z nich, odtwarzając wygląd ulic i kamienic.",
+     why:"To źródło: obrazy z epoki, które można obejrzeć w Zamku Królewskim."},
+    {id:"C",type:"source",key:"yes",kind:"Fotografia",title:"Rynek Starego Miasta",date:"1945",
+     body:"Na fotografiach z 1945 roku Rynek Starego Miasta to ruiny. Z kamienic zostały głównie fragmenty ścian i piwnice. Ulice zasypał gruz.",
+     why:"To źródło: fotografie z epoki, z datą i miejscem."},
+    {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@kasia.trip pod postem",date:"3 godz. temu",
+     body:"Kopia to kopia. Prawdziwe zabytki są w Krakowie.",
+     why:"To opinia: ocena autorki, bez żadnego dowodu."}
+  ],
+  verdict:"prawda",
+  reasons:[
+    {t:"Fałsz: UNESCO wpisuje na listę tylko budowle, które przetrwały w oryginale.",ok:false},
+    {t:"Fałsz: Starówka przetrwała wojnę prawie bez zniszczeń.",ok:false},
+    {t:"Prawda: UNESCO wpisało Starówkę właśnie za wzorową odbudowę, opartą na dokumentach, zdjęciach i obrazach.",ok:true}
+  ],
+  truth:"W czasie Powstania Warszawskiego i po jego upadku Stare Miasto zostało prawie całkowicie zniszczone. Po wojnie odbudowano je na podstawie przedwojennych pomiarów, fotografii i obrazów Bellotta. Właśnie za tę odbudowę Starówka trafiła w 1980 roku na listę UNESCO. Ten post jest prawdziwy, choć brzmi jak plotka. Sprawdzanie nie zawsze kończy się słowem „fałsz”.",
+  mocz:"",
+  fixed:"Prawda! Warto dodać, że Starówkę odbudowano na podstawie dokumentów, zdjęć i obrazów Bellotta.",
+  pin:{lat:52.2497,lng:21.0122,label:"Rynek Starego Miasta"}
+},
+{
+  id:"rakowiecka",
+  title:"Kto siedział na Rakowieckiej?",
+  post:{name:"Mroczne miejsca",handle:"@mroczna_warszawa",color:"#333",ini:"M",
+    text:"Więzienie na Rakowieckiej? Po wojnie siedzieli tam niemieccy zbrodniarze wojenni. Zasłużyli ⛓️",time:"1 godz."},
+  shares0:2100,
+  evidence:[
+    {id:"A",type:"source",key:"ok",kind:"Wyrok",title:"Sprawa Jürgena Stroopa",date:"1951–1952",
+     body:"Po wojnie Stroopa wydano Polsce. Sąd w Warszawie skazał go na śmierć w 1951 roku. Wyrok wykonano w 1952 roku w więzieniu przy Rakowieckiej.",
+     why:"To źródło: wyrok sądu, z datą."},
+    {id:"B",type:"source",key:"yes",kind:"Życiorys",title:"Kazimierz Moczarski",date:"1906–1975",
+     body:"Żołnierz Armii Krajowej, uczestnik Powstania Warszawskiego. W 1945 roku aresztowany przez władze komunistyczne i fałszywie oskarżony. W 1949 roku przez 255 dni siedział w jednej celi z Jürgenem Stroopem. Wyszedł na wolność w 1956 roku i został zrehabilitowany.",
+     why:"To źródło: życiorys oparty na dokumentach sądowych i więziennych."},
+    {id:"C",type:"source",key:"yes",kind:"Miejsce",title:"Tablice pamięci, Rakowiecka 37",date:"dziś",
+     body:"W tym więzieniu władze komunistyczne straciły m.in. rotmistrza Witolda Pileckiego (1948) i generała Augusta Emila Fieldorfa „Nila” (1953). Dziś w dawnym więzieniu działa muzeum poświęcone więźniom politycznym.",
+     why:"To źródło: tablice i muzeum opierają się na dokumentach, a daty można sprawdzić."},
+    {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@tomek_wawa pod postem",date:"40 min temu",
+     body:"Jak kogoś zamknęli, to na pewno był winny.",
+     why:"To opinia, i to bardzo niebezpieczna. Wyroki w czasach stalinowskich często zapadały na podstawie fałszywych oskarżeń."}
+  ],
+  verdict:"polprawda",
+  reasons:[
+    {t:"Prawda: więzienie było przeznaczone tylko dla Niemców.",ok:false},
+    {t:"Półprawda: siedzieli tam niemieccy zbrodniarze, ale także polscy więźniowie polityczni, m.in. żołnierze AK więzieni przez władze komunistyczne.",ok:true},
+    {t:"Fałsz: Niemców sądzono tylko w Norymberdze, w Polsce nie było takich procesów.",ok:false}
+  ],
+  truth:"Po wojnie w więzieniu mokotowskim przy Rakowieckiej przetrzymywano niemieckich zbrodniarzy, takich jak Jürgen Stroop. Było to jednak także jedno z głównych miejsc, w których władze komunistyczne więziły, torturowały i zabijały przeciwników politycznych, w tym żołnierzy podziemia. Post mówi tylko połowę prawdy, a druga połowa jest ważniejsza.",
+  mocz:"Jednym z tych więźniów był Kazimierz Moczarski. Rozmowy, które prowadził w celi ze Stroopem, zapamiętał i po wyjściu na wolność opisał. Tak powstały „Rozmowy z katem”.",
+  fixed:"Na Rakowieckiej siedzieli nie tylko niemieccy zbrodniarze. Władze komunistyczne więziły tam i zabijały polskich więźniów politycznych, m.in. żołnierzy AK.",
+  pin:{lat:52.2036,lng:21.0056,label:"Dawne więzienie, ul. Rakowiecka 37"}
+}];
+
+const VERD = {falsz:{t:"FAŁSZ",c:"c-falsz"},prawda:{t:"PRAWDA",c:"c-prawda"},polprawda:{t:"PÓŁPRAWDA",c:"c-polprawda"}};
+const app = document.getElementById("app");
+const dlg = document.getElementById("dlg"), dlgbody = document.getElementById("dlgbody");
+let S;
+
+function nb(s){return s.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g,"$1$2\u00a0");}
+function fmt(n){return n.toLocaleString("pl-PL");}
+function reset(){S={i:0,total:0,results:[],c:null};newCase();}
+function newCase(){S.c={opened:new Set(),cls:{},keys:new Set(),verdict:null,reason:null,shares:CASES[S.i]?.shares0||0};}
+function hud(){
+  const d=document.getElementById("dots");d.innerHTML="";
+  CASES.forEach((_,k)=>{const i=document.createElement("i");if(k<S.results.length)i.className="done";else if(k===S.i&&S.screen!=="intro"&&S.screen!=="final")i.className="now";d.appendChild(i);});
+  document.getElementById("pts").textContent=S.screen==="intro"?"":S.total+" pkt";
+}
+function go(screen){S.screen=screen;({intro,post,desk,verdict,result,final})[screen]();hud();window.scrollTo({top:0,behavior:"instant"});const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+
+/* sound */
+let sound=false,actx=null;
+document.getElementById("snd").onclick=e=>{sound=!sound;e.target.textContent="Dźwięk: "+(sound?"wł.":"wył.");e.target.setAttribute("aria-pressed",sound);};
+function thud(){if(!sound)return;actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.26);}
+
+function phone(c,stampKey){
+  const p=c.post;
+  return `<div class="phone"><div class="who"><div class="avatar" style="background:${p.color}">${p.ini}</div><div><b>${p.name}</b><span>${p.handle} · ${p.time}</span></div></div>
+  <div class="txt">${p.text}</div><div class="stats"><span>♥ ${fmt(Math.round(S.c.shares*2.7))}</span><span class="shares">↻ ${fmt(S.c.shares)} udostępnień</span></div>
+  ${stampKey?`<div class="stamp"><span class="${VERD[stampKey].c}">${VERD[stampKey].t}</span></div>`:""}</div>`;
+}
+
+function intro(){
+  app.innerHTML=`<div class="kicker">Rok Kazimierza Moczarskiego 2027</div>
+  <div class="hero"><h1>Sprawdzam<span>Śledztwa w Warszawie</span></h1></div>
+  <p class="lead">Po sieci krążą „fakty” o historii Warszawy. Niektóre są prawdziwe, inne nie, a jeszcze inne mówią tylko połowę prawdy. Każdy post z każdą minutą udostępnia coraz więcej osób.</p>
+  <div class="folder"><b>Twoje zadanie: sprawdzić, zanim udostępnisz.</b>
+  <ol class="steps"><li>Przeczytaj post.</li><li>Otwórz dowody i oceń, które są źródłem, a które tylko opinią.</li><li>Wybierz najważniejsze dowody.</li><li>Przybij pieczątkę: prawda, fałsz albo półprawda, i uzasadnij werdykt.</li></ol>
+  <p class="muted" style="font-size:15px;margin:0">3 śledztwa, ok. 10 minut. Nie trzeba niczego instalować ani się logować.</p></div>
+  <p style="margin-top:26px"><button class="btn big" id="start">Zaczynam</button></p>
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">Dlaczego ta gra</h2>
+    <p class="about-lead">${nb("Kazimierz Moczarski, żołnierz Armii Krajowej, więzień polityczny i autor „Rozmów z katem”, jest wzorem zmysłu dążenia do prawdy. Ten zmysł jest konieczny nie tylko w pracy dziennikarza, historyka czy pisarza. Potrzebuje go każdy z nas w codziennym uczestnictwie w kulturze i w życiu społecznym.")}</p>
+    <p>${nb("Dziś fałszywa informacja rozchodzi się w sieci szybciej niż jej sprostowanie. Gra „Sprawdzam” ćwiczy ten zmysł w praktyce. Gracz dostaje popularne „fakty” o historii Warszawy, przegląda dowody, odróżnia źródło od opinii i dopiero wtedy wydaje werdykt. Uczy odruchu, który przydaje się każdego dnia: zanim udostępnisz, sprawdź.")}</p>
+    <dl class="facts">
+      <div><dt>Dla kogo</dt><dd>${nb("młodzież od 15 lat, nauczyciele historii, WOS-u i edukacji medialnej, wszyscy, którzy lubią historię Warszawy")}</dd></div>
+      <div><dt>Jak</dt><dd>${nb("w przeglądarce, na telefonie i komputerze, bez logowania i bez zbierania danych")}</dd></div>
+      <div><dt>Kto</dt><dd>${nb("Fundacja im. Kazimierza i Zofii Moczarskich, w Roku Kazimierza Moczarskiego 2027")}</dd></div>
+    </dl>
+    <p class="muted" style="font-size:14px">${nb("To prototyp: trzy śledztwa z planowanych dziesięciu–dwunastu. Treści historyczne czekają na weryfikację historyka.")}</p>
+  </section>`;
+  document.getElementById("start").onclick=()=>go("post");
+}
+
+function post(){
+  const c=CASES[S.i];
+  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} z ${CASES.length}</div><h2>${c.title}</h2>
+  <p class="muted">Ten post właśnie pojawił się w Twoim telefonie.</p>${phone(c)}
+  <p style="margin-top:24px" class="row"><button class="btn big" id="chk">Sprawdzam</button><span class="hint">Każdy otwarty dowód to więcej udostępnień. Działaj sprawnie, ale dokładnie.</span></p>`;
+  document.getElementById("chk").onclick=()=>go("desk");
+}
+
+function desk(){
+  const c=CASES[S.i],st=S.c;
+  const cards=c.evidence.map(e=>{
+    const tags=[];
+    if(!st.opened.has(e.id))tags.push('<span class="tag new">nieotwarte</span>');
+    if(st.cls[e.id])tags.push(st.cls[e.id]==="source"?'<span class="tag src">źródło</span>':'<span class="tag op">opinia</span>');
+    if(st.keys.has(e.id))tags.push('<span class="tag key">★ kluczowy</span>');
+    return `<button class="ev" data-id="${e.id}" aria-label="Dowód ${e.id}: ${e.title}"><span class="lbl">Dowód ${e.id} · ${e.kind}</span><span class="t">${e.title}</span><span class="d">${e.date}</span><span class="tags">${tags.join("")}</span></button>`;
+  }).join("");
+  const done=st.opened.size>=2;
+  app.innerHTML=`<div class="deskhead"><div><div class="kicker">Śledztwo ${S.i+1} · biurko</div><h2>Dowody</h2></div><span class="hint">↻ ${fmt(st.shares)} udostępnień</span></div>
+  <div class="claim"><b>${c.post.handle}:</b> ${c.post.text}</div>
+  <div class="cards">${cards}</div>
+  <div class="bar"><span class="hint">${st.keys.size?`Kluczowe dowody: ${[...st.keys].join(", ")} (najwyżej 2)`:"Oznacz najwyżej 2 dowody jako kluczowe."}</span>
+  <button class="btn" id="tov" ${done?"":"disabled"}>Do werdyktu →</button></div>
+  ${done?"":'<p class="hint" style="margin:0">Otwórz co najmniej 2 dowody, żeby przejść do werdyktu.</p>'}`;
+  app.querySelectorAll(".ev").forEach(b=>b.onclick=()=>openDoc(b.dataset.id));
+  document.getElementById("tov").onclick=()=>go("verdict");
+}
+
+function openDoc(id){
+  const c=CASES[S.i],e=c.evidence.find(x=>x.id===id),st=S.c;
+  if(!st.opened.has(id)){st.opened.add(id);st.shares+=Math.round(c.shares0*.35);}
+  const render=()=>{
+    const cls=st.cls[id];
+    let fb="";
+    if(cls){const ok=cls===e.type;fb=`<div class="fb ${ok?"ok":"bad"}">${ok?"Dobrze. ":"Nie tym razem. "}${nb(e.why)}</div>`;}
+    const isKey=st.keys.has(id);
+    dlgbody.innerHTML=`<div class="doc" role="document"><button class="iconbtn x" id="cls" aria-label="Zamknij">✕ Zamknij</button>
+    <div class="meta">Dowód ${e.id} · ${e.kind} · ${e.date}</div><h3>${e.title}</h3>
+    <div class="body">${nb(e.body)}</div>
+    ${e.type==="source"?'<p class="note">Streszczenie przygotowane na potrzeby prototypu.</p>':""}
+    ${cls?fb:`<p class="q">To źródło czy opinia?</p><div class="choice"><button class="btn secondary" data-c="source">Źródło</button><button class="btn secondary" data-c="opinion">Opinia</button></div>`}
+    ${cls?`<div class="row" style="margin-top:12px"><button class="btn ${isKey?"":"secondary"}" id="key" aria-pressed="${isKey}">${isKey?"★ Kluczowy dowód":"☆ Oznacz jako kluczowy"}</button><button class="btn secondary" id="back">Wróć na biurko</button></div>`:""}</div>`;
+    dlgbody.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.cls[id]=b.dataset.c;render();});
+    const k=document.getElementById("key");
+    if(k)k.onclick=()=>{if(isKey)st.keys.delete(id);else{if(st.keys.size>=2){const first=[...st.keys][0];st.keys.delete(first);}st.keys.add(id);}render();};
+    const bk=document.getElementById("back");if(bk)bk.onclick=()=>dlg.close();
+    document.getElementById("cls").onclick=()=>dlg.close();
+  };
+  render();
+  if(!dlg.open)dlg.showModal();
+}
+dlg.addEventListener("close",()=>{if(S.screen==="desk"){desk();const b=app.querySelector(".ev");if(b)b.focus();}});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+function verdict(){
+  const c=CASES[S.i],st=S.c;
+  const keys=[...st.keys].map(k=>c.evidence.find(e=>e.id===k)).map(e=>`${e.id}: ${e.title}`).join("; ");
+  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} · werdykt</div><h2>Przybij pieczątkę</h2>
+  <div class="claim"><b>${c.post.handle}:</b> ${c.post.text}</div>
+  <p class="picked">Twoje kluczowe dowody: ${keys||"nie wybrano"} <button class="iconbtn" id="bk">zmień</button></p>
+  <div class="verdicts" role="group" aria-label="Werdykt">${Object.entries(VERD).map(([k,v])=>`<button class="vbtn ${v.c}" data-v="${k}" aria-pressed="${st.verdict===k}"><span>${v.t}</span></button>`).join("")}</div>
+  <div id="rs"></div>`;
+  document.getElementById("bk").onclick=()=>go("desk");
+  app.querySelectorAll(".vbtn").forEach(b=>b.onclick=()=>{st.verdict=b.dataset.v;st.reason=null;verdict();app.querySelector("#rs .rbtn")?.focus();});
+  if(st.verdict){
+    const rs=document.getElementById("rs");
+    rs.innerHTML=`<p class="q">Dlaczego? Wybierz uzasadnienie.</p><div class="reasons">${c.reasons.map((r,i)=>`<button class="rbtn" data-r="${i}" aria-pressed="${st.reason===i}">${nb(r.t)}</button>`).join("")}</div>
+    <p style="margin-top:20px"><button class="btn big" id="seal" ${st.reason===null?"disabled":""}>Zatwierdzam werdykt</button></p>`;
+    rs.querySelectorAll(".rbtn").forEach(b=>b.onclick=()=>{st.reason=+b.dataset.r;rs.querySelectorAll(".rbtn").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("seal").disabled=false;});
+    document.getElementById("seal").onclick=()=>{scoreCase();go("result");};
+  }
+}
+
+function scoreCase(){
+  const c=CASES[S.i],st=S.c;
+  const clsPts=c.evidence.reduce((a,e)=>a+(st.cls[e.id]===e.type?5:0),0);
+  const yes=c.evidence.filter(e=>e.key==="yes").map(e=>e.id);
+  const picked=[...st.keys];
+  const anyNo=picked.some(id=>c.evidence.find(e=>e.id===id).key==="no");
+  const hitYes=picked.filter(id=>yes.includes(id)).length;
+  const keyPts=anyNo?0:(hitYes===yes.length?20:hitYes>0?10:0);
+  const vPts=st.verdict===c.verdict?40:0;
+  const rPts=c.reasons[st.reason]?.ok?20:0;
+  const sum=clsPts+keyPts+vPts+rPts;
+  S.total+=sum;
+  S.results.push({clsPts,keyPts,vPts,rPts,sum,shares:st.shares,ok:vPts>0});
+}
+
+function result(){
+  const c=CASES[S.i],st=S.c,r=S.results[S.i];
+  const right=VERD[c.verdict];
+  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} · wynik</div>
+  <h2>${r.ok?"Dobra robota.":"Tym razem post Cię przechytrzył."}</h2>
+  ${phone(c,st.verdict)}
+  <p class="muted" style="font-size:15px">${r.ok?`Post zatrzymany przy ${fmt(st.shares)} udostępnieniach.`:`Właściwy werdykt: <b class="${right.c}">${right.t}</b>.`}</p>
+  <div class="score"><span>Źródło czy opinia (4 dowody)</span><b>${r.clsPts} / 20</b><span>Kluczowe dowody</span><b>${r.keyPts} / 20</b><span>Werdykt</span><b>${r.vPts} / 40</b><span>Uzasadnienie</span><b>${r.rPts} / 20</b><span class="sum">Razem</span><b class="sum">${r.sum} / 100</b></div>
+  <h2 class="small">Jak było naprawdę</h2><p class="truth">${nb(c.truth)}</p>
+  ${c.mocz?`<p class="mocz">${nb(c.mocz)}</p>`:""}
+  <p class="q">Poprawiony post, który możesz udostępnić:</p><div class="fixed">${nb(c.fixed)}</div>
+  <p style="margin-top:24px"><button class="btn big" id="nx">${S.i+1<CASES.length?"Następne śledztwo →":"Zamknij akta →"}</button></p>`;
+  thud();
+  document.getElementById("nx").onclick=()=>{S.i++;if(S.i<CASES.length){newCase();go("post");}else go("final");};
+}
+
+function rank(t){return t>=250?"Detektyw źródeł":t>=180?"Archiwista":"Sprawdzacz na start";}
+function final(){
+  const max=CASES.length*100;
+  app.innerHTML=`<div class="kicker">Akta zamknięte</div><h2>${rank(S.total)}</h2>
+  <div class="row"><div class="big-score">${S.total}</div><div class="muted">na ${max} punktów<br>trafne werdykty: ${S.results.filter(r=>r.ok).length} z ${CASES.length}</div></div>
+  <p>Każde zamknięte śledztwo zostawia pinezkę na mapie. W pełnej wersji gry ta mapa połączy się z przewodnikiem „Warszawa Moczarskiego”.</p>
+  <div id="map" role="img" aria-label="Mapa Warszawy z miejscami z trzech śledztw"></div>
+  <ol>${CASES.map(c=>`<li>${c.pin.label}</li>`).join("")}</ol>
+  <p class="mocz">Kazimierz Moczarski w celi nie miał papieru ani ołówka. Rozmowy ze Stroopem zapamiętał i spisał dopiero na wolności. Ty masz w ręku źródła. Korzystaj z nich, zanim udostępnisz.</p>
+  <div class="row"><button class="btn" id="cp">Skopiuj wynik</button><button class="btn secondary" id="again">Zagraj jeszcze raz</button><span class="hint" id="cpok" role="status"></span></div>`;
+  document.getElementById("again").onclick=()=>{reset();go("intro");};
+  document.getElementById("cp").onclick=async()=>{const txt=`Sprawdzam. Śledztwa w Warszawie: ${S.total}/${max} pkt, ranga „${rank(S.total)}”. A Ty sprawdzasz, zanim udostępnisz?`;try{await navigator.clipboard.writeText(txt);document.getElementById("cpok").textContent="Skopiowano.";}catch(e){document.getElementById("cpok").textContent=txt;}};
+  if(window.L){
+    const m=L.map("map",{scrollWheelZoom:false}).setView([52.23,21.0],13);m.attributionControl.setPrefix("Leaflet");
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);
+    const pts=CASES.map((c,k)=>{L.marker([c.pin.lat,c.pin.lng],{icon:L.divIcon({className:"",html:`<div class="pin">${k+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:c.pin.label}).addTo(m).bindPopup(`<b>${k+1}. ${c.title}</b><br>${c.pin.label}`);return [c.pin.lat,c.pin.lng];});
+    m.fitBounds(pts,{padding:[40,40]});
+  } else document.getElementById("map").outerHTML='<p class="hint">Mapa wymaga połączenia z internetem.</p>';
+}
+
+reset();go("intro");
+</script>
+<script data-goatcounter="https://futureshow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
