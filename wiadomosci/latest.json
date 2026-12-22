@@ -1,14 +1,14 @@
 {
- "id": "2026-12-22-rano",
- "title": "Waszyngton uzależnia gwarancje dla Ukrainy od nowego układu Europy z Rosją",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-22-wieczor",
+ "title": "Weto prezydenta zatrzymało ustawę przeciw rosyjskim wpływom, gdy energetyka wciąż liczy straty po cyberatakach",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-22",
  "date_pl": "wtorek, 22 grudnia 2026",
- "dur": "6:19",
- "secs": 379,
- "lead": "Jared Kushner, wysłannik prezydenta USA Donalda Trumpa, postawił Europie warunek: Stany Zjednoczone ocenią, czy mogą dać Ukrainie gwarancje bezpieczeństwa, dopiero gdy Europa i Rosja uzgodnią nowe ramy bezpieczeństwa kontynentu. Rosja chce przy tym wycofania NATO z Europy Wschodniej, a Polska jest w europejskim zespole negocjacyjnym. W wydaniu także zawiadomienie do prokuratury w sprawie neosędziów Sądu Najwyższego, rekordowa liczba zgłoszeń wycieków danych i nowe amerykańskie ustawy o eksporcie chipów.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-22-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-22-rano.mp3",
- "generated": "2026-12-22T06:30:00+01:00"
+ "dur": "5:52",
+ "secs": 352,
+ "lead": "Prezydent Karol Nawrocki zawetował ustawę, która miała dać państwu nowe narzędzia przeciw rosyjskim wpływom i dezinformacji. Spór o to, czy Polska bardziej potrzebuje szybkich sankcji, czy kontroli sądowej nad nimi, toczy się w chwili, gdy polskie spółki energetyczne wciąż usuwają skutki serii cyberataków.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-22-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-22-wieczor.mp3",
+ "generated": "2026-12-22T18:30:00+01:00"
 }
