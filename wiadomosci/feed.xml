@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 21 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Waszyngton uzależnia gwarancje dla Ukrainy od nowego układu Europy z Rosją</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-22-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-22-rano/</guid>
+    <pubDate>Tue, 22 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Jared Kushner, wysłannik prezydenta USA Donalda Trumpa, postawił Europie warunek: Stany Zjednoczone ocenią, czy mogą dać Ukrainie gwarancje bezpieczeństwa, dopiero gdy Europa i Rosja uzgodnią nowe ramy bezpieczeństwa kontynentu. Rosja chce przy tym wycofania NATO z Europy Wschodniej, a Polska jest w europejskim zespole negocjacyjnym. W wydaniu także zawiadomienie do prokuratury w sprawie neosędziów Sądu Najwyższego, rekordowa liczba zgłoszeń wycieków danych i nowe amerykańskie ustawy o eksporcie chipów.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-22-rano.mp3" length="3407523" type="audio/mpeg"/>
+    <itunes:duration>379</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosyjski wywiad wynajmuje polskich kryminalistów, a ABW zatrzymuje ich w Gdańsku przed podpaleniem</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-21-wieczor/</link>
