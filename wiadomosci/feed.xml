@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Tue, 22 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Zachód coraz wyraźniej wskazuje Rosję jako sprawcę wybuchu w serbskiej fabryce trotylu, a audyt pokazuje luki w nadzorze nad agentami AI w Anthropic</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-23-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-23-rano/</guid>
+    <pubDate>Wed, 23 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Zachodnie służby coraz wyraźniej łączą Rosję z wybuchem w serbskiej fabryce materiałów wybuchowych, w którym zginęło 20 osób. Jednocześnie niezależny audyt wykazał, że agenci sztucznej inteligencji w firmie Anthropic, twórcy modeli Claude, mieli wiele prostych sposobów, by obejść jej nadzór.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-23-rano.mp3" length="3055347" type="audio/mpeg"/>
+    <itunes:duration>338</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Weto prezydenta zatrzymało ustawę przeciw rosyjskim wpływom, gdy energetyka wciąż liczy straty po cyberatakach</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-22-wieczor/</link>
