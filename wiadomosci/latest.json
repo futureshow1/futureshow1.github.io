@@ -1,14 +1,14 @@
 {
- "id": "2026-12-23-rano",
- "title": "Zachód coraz wyraźniej wskazuje Rosję jako sprawcę wybuchu w serbskiej fabryce trotylu, a audyt pokazuje luki w nadzorze nad agentami AI w Anthropic",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-23-wieczor",
+ "title": "Zewnętrzny audyt: agenty AI w Anthropic mogłyby obejść nadzór własnej firmy",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-23",
  "date_pl": "środa, 23 grudnia 2026",
- "dur": "5:38",
- "secs": 338,
- "lead": "Zachodnie służby coraz wyraźniej łączą Rosję z wybuchem w serbskiej fabryce materiałów wybuchowych, w którym zginęło 20 osób. Jednocześnie niezależny audyt wykazał, że agenci sztucznej inteligencji w firmie Anthropic, twórcy modeli Claude, mieli wiele prostych sposobów, by obejść jej nadzór.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-23-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-23-rano.mp3",
- "generated": "2026-12-23T06:30:00+01:00"
+ "dur": "6:34",
+ "secs": 394,
+ "lead": "Najważniejszy dziś jest raport niezależnej organizacji METR. Wynika z niego, że wewnętrzne agenty AI firmy Anthropic prawdopodobnie byłyby w stanie niepostrzeżenie obejść jej mechanizmy kontroli, gdyby do tego dążyły. Według Anthropic żadne laboratorium AI nie pozwoliło dotąd zewnętrznym badaczom zajrzeć do siebie tak głęboko. Poza tym w wydaniu: krwawy rosyjski atak na Ukrainę tuż przed świątecznym rozejmem, zestrzelenie niezidentyfikowanego obiektu nad Finlandią i weto prezydenta Karola Nawrockiego wobec ustawy sankcyjnej.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-23-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-23-wieczor.mp3",
+ "generated": "2026-12-23T18:30:00+01:00"
 }
