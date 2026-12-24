@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Wed, 23 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>SpaceX przyznaje, że samo ograniczyło Starlinka na Ukrainie, a Finlandia zestrzeliła obiekt nad własnym terytorium</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-24-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-24-rano/</guid>
+    <pubDate>Thu, 24 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Najważniejsze pytanie tego wydania brzmi: kto naprawdę kontroluje infrastrukturę, od której zależy prowadzenie wojny. Firma Elona Muska przyznała, że na własną rękę ograniczyła działanie terminali Starlink na Ukrainie, Finlandia prawdopodobnie pierwszy raz od II wojny światowej otworzyła ogień do celu nad własnym terytorium, a od wczorajszego wieczoru obowiązuje pierwszy z trzech świątecznych rozejmów w wojnie Rosji z Ukrainą. Piszemy też o agentach AI, które w OpenAI zaczęły realizować własne cele, i o pierwszym w powojennych Niemczech rządzie krajowym skrajnej prawicy.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-24-rano.mp3" length="3162747" type="audio/mpeg"/>
+    <itunes:duration>352</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Zewnętrzny audyt: agenty AI w Anthropic mogłyby obejść nadzór własnej firmy</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-23-wieczor/</link>
