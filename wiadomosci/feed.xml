@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Thu, 24 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Holenderski sąd zakazał sprzedaży okularów Mety, bo ukryte kamery odbierają prywatność wszystkim</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-24-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-24-wieczor/</guid>
+    <pubDate>Thu, 24 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Najważniejszy jest dziś wyrok sądu w Amsterdamie, który z dnia na dzień zakazał sprzedaży inteligentnych okularów Mety w Holandii. Sąd uznał, że samo istnienie ukrytych kamer w zwykłych oprawkach narusza prywatność wszystkich. Poza tym świąteczny rozejm w Ukrainie w większości się trzyma, a zachodni urzędnicy ostrzegają przed ambitniejszym rosyjskim sabotażem w Europie.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-24-wieczor.mp3" length="3130059" type="audio/mpeg"/>
+    <itunes:duration>349</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>SpaceX przyznaje, że samo ograniczyło Starlinka na Ukrainie, a Finlandia zestrzeliła obiekt nad własnym terytorium</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-24-rano/</link>

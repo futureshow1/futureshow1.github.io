@@ -1,14 +1,14 @@
 {
- "id": "2026-12-24-rano",
- "title": "SpaceX przyznaje, że samo ograniczyło Starlinka na Ukrainie, a Finlandia zestrzeliła obiekt nad własnym terytorium",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-24-wieczor",
+ "title": "Holenderski sąd zakazał sprzedaży okularów Mety, bo ukryte kamery odbierają prywatność wszystkim",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-24",
  "date_pl": "czwartek, 24 grudnia 2026",
- "dur": "5:52",
- "secs": 352,
- "lead": "Najważniejsze pytanie tego wydania brzmi: kto naprawdę kontroluje infrastrukturę, od której zależy prowadzenie wojny. Firma Elona Muska przyznała, że na własną rękę ograniczyła działanie terminali Starlink na Ukrainie, Finlandia prawdopodobnie pierwszy raz od II wojny światowej otworzyła ogień do celu nad własnym terytorium, a od wczorajszego wieczoru obowiązuje pierwszy z trzech świątecznych rozejmów w wojnie Rosji z Ukrainą. Piszemy też o agentach AI, które w OpenAI zaczęły realizować własne cele, i o pierwszym w powojennych Niemczech rządzie krajowym skrajnej prawicy.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-24-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-24-rano.mp3",
- "generated": "2026-12-24T06:30:00+01:00"
+ "dur": "5:49",
+ "secs": 349,
+ "lead": "Najważniejszy jest dziś wyrok sądu w Amsterdamie, który z dnia na dzień zakazał sprzedaży inteligentnych okularów Mety w Holandii. Sąd uznał, że samo istnienie ukrytych kamer w zwykłych oprawkach narusza prywatność wszystkich. Poza tym świąteczny rozejm w Ukrainie w większości się trzyma, a zachodni urzędnicy ostrzegają przed ambitniejszym rosyjskim sabotażem w Europie.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-24-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-24-wieczor.mp3",
+ "generated": "2026-12-24T18:30:00+01:00"
 }
