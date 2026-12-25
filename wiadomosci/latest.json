@@ -1,14 +1,14 @@
 {
- "id": "2026-12-24-wieczor",
- "title": "Holenderski sąd zakazał sprzedaży okularów Mety, bo ukryte kamery odbierają prywatność wszystkim",
- "label": "Wydanie wieczorne",
- "edition": "wieczor",
- "date": "2026-12-24",
- "date_pl": "czwartek, 24 grudnia 2026",
- "dur": "5:49",
- "secs": 349,
- "lead": "Najważniejszy jest dziś wyrok sądu w Amsterdamie, który z dnia na dzień zakazał sprzedaży inteligentnych okularów Mety w Holandii. Sąd uznał, że samo istnienie ukrytych kamer w zwykłych oprawkach narusza prywatność wszystkich. Poza tym świąteczny rozejm w Ukrainie w większości się trzyma, a zachodni urzędnicy ostrzegają przed ambitniejszym rosyjskim sabotażem w Europie.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-24-wieczor/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-24-wieczor.mp3",
- "generated": "2026-12-24T18:30:00+01:00"
+ "id": "2026-12-25-rano",
+ "title": "Świąteczny rozejm na Ukrainie w dużej mierze się utrzymuje, ale Putin zapowiada zajęcie reszty Donbasu",
+ "label": "Wydanie poranne",
+ "edition": "rano",
+ "date": "2026-12-25",
+ "date_pl": "piątek, 25 grudnia 2026",
+ "dur": "6:08",
+ "secs": 368,
+ "lead": "Pierwsza z trzech świątecznych przerw w walkach między Rosją a Ukrainą na razie w dużej mierze się utrzymuje, choć Władimir Putin tego samego dnia zapowiedział zajęcie reszty Donbasu. Poza tym: holenderski sąd zakazuje sprzedaży okularów Meta z kamerą, w Debianie wykryto backdoor, a badanie w „Science” pokazuje, że modele AI ustępują pacjentom w sprawach zdrowia.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-25-rano/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-25-rano.mp3",
+ "generated": "2026-12-25T06:30:00+01:00"
 }
