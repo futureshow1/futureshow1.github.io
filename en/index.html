@@ -523,6 +523,7 @@ const GALLERY={
  mnemo:["mnemo-1","mnemo-2","mnemo-3"],
  hinton:["hinton-3","hinton-cyber-2","hinton-5","hinton-cyber-3","hinton-4","hinton-cyber-4"],
  ksiegaprzemian:["ksiegaprzemian-1","ksiegaprzemian-2","ksiegaprzemian-3","ksiegaprzemian-4"],
+ aitimeline:["aitimeline-1","aitimeline-2","aitimeline-3","aitimeline-4","aitimeline-5"],
  sheldrake:["sheldrake-4","sheldrake-5","sheldrake-6","sheldrake-3"],
  mondrian:["mondrian-3","mondrian-2","mondrian-1"],
  sectio:["sectio-0","sectio-7","sectio-4","sectio-8","sectio-5","sectio-9","sectio-6"],
@@ -542,6 +543,7 @@ const GALLERY={
 
 /* podpisy źródeł obrazów (dla rzetelności w modalu) */
 const CREDIT={
+ aitimeline:{pl:"kadry z filmu · ilustracje: Wikimedia Commons (domena publiczna i CC, autorzy podpisani w filmie) · lektor: Jan Przyłuski",en:"film stills · illustrations: Wikimedia Commons (public domain and CC, credited in the film) · voice-over: Jan Przyłuski"},
  matryca:{pl:"okładki: propozycje v3 (FutureShow) · zrzuty portalu",en:"covers: v3 proposals (FutureShow) · portal screenshots"},
  awangarda:{pl:"kadry: Buñuel, Deren, Wiertow, Léger, Anger",en:"stills: Buñuel, Deren, Vertov, Léger, Anger"},
  sluchowiska:{pl:"fot. Pedro Miguel Aires, Bermix Studio, Rod Flores, Sophie Lavoie, Milivoj Kuhar (Unsplash)",en:"photos: Pedro Miguel Aires, Bermix Studio, Rod Flores, Sophie Lavoie, Milivoj Kuhar (Unsplash)"},
@@ -639,6 +641,15 @@ const P = {
   d:{pl:"Historia sztuki pamięci — od Cycerona po mistrzostwa świata — plus 9 interaktywnych trenerów mnemotechnik. Poznaj metody i wytrenuj własny pałac pamięci.",
      en:"The history of the art of memory — Cicero to the World Championships — plus 9 interactive mnemonic trainers. Learn the methods, build your memory palace."},
   link:"https://futureshow.pl/mnemo/"},
+ aitimeline:{
+  t:"Sztuczna inteligencja — oś czasu", kick:{pl:"Film · 7 min",en:"Film · 7 min"},
+  badge:{pl:"NOWY FILM",en:"NEW FILM"},
+  year:"2026", tag:{pl:"film",en:"film"}, font:"sans", kind:"film",
+  pal:{bg:"#05060d",ink:"#e7ecf5",acc:"#63b3ff"}, motif:"neural",
+  stats:["7 minut","26 przystanków","lektor PL · napisy EN"],
+  d:{pl:"Kiedy zaczęła się sztuczna inteligencja? Nie w 2022 roku z ChatGPT i nie w 1956 w Dartmouth. Od spiżowego Talosa i sylogizmu Arystotelesa, przez papierowe tarcze Llulla, kalkulator Pascala i Turka von Kempelena, po perceptron, Deep Blue, AlphaGo i Nobla dla Hintona — 26 przystanków w siedem minut, z lektorem. Zapowiedź portalu „AI, Explained”.",
+     en:"When did artificial intelligence begin? Not in 2022 with ChatGPT, and not in 1956 at Dartmouth. From the bronze giant Talos and Aristotle's syllogism, through Llull's paper discs, Pascal's calculator and von Kempelen's Turk, to the perceptron, Deep Blue, AlphaGo and Hinton's Nobel — 26 stops in seven minutes, Polish voice-over with English subtitles. A trailer for the “AI, Explained” portal."},
+  link:"https://futureshow.pl/hinton-ai-portal/os-czasu/", link_en:"https://futureshow.pl/hinton-ai-portal/os-czasu/?lang=en"},
  hinton:{
   t:"AI, Explained", kick:{pl:"Edukacja · AI",en:"Education · AI"},
   badge:{pl:"NOWA EDYCJA — CYBERPUNK",en:"NEW EDITION — CYBERPUNK"},
@@ -1072,7 +1083,7 @@ const VID = {
 /* ═══ wersja angielska: tytuły, liczniki i podpisy filmów ═══
    Pola polskie zostają w P/VID bez zmian; tu tylko to, czego brakowało po angielsku.
    tt(p) i ss(p) wybierają wersję wg LANG — używać ich zamiast p.t i p.stats. */
-const T_EN = {v_yoshimoto:"Bacteria Called Butoh — Daisuke Yoshimoto", v_butohtake:"Butoh — a conversation with Atsushi Takenouchi",
+const T_EN = {aitimeline:"Artificial intelligence — a timeline", v_yoshimoto:"Bacteria Called Butoh — Daisuke Yoshimoto", v_butohtake:"Butoh — a conversation with Atsushi Takenouchi",
  
  sejm:"Parliament Simulator", awangarda:"Avant-garde Cinema", historia:"Animation History", kinonieme:"Silent Cinema", sluchowiska:"Audio Stories for Kids",
  dobranocki:"Legendary Bedtime Cartoons", habermas:"The Discourse of Modernity",
@@ -1095,7 +1106,7 @@ const STATS_EN = {
  matryca:["33 cases","480+ sources","PL"], sejm:["3,345 word↔vote pairs","44 verified splits","4,941 votes"],
  cardiosim:["10 drugs","8 scenarios","real-time"], oilgas:["420 sites","130 pipelines","13 scenarios"],
  mnemo:["14 chapters","9 trainers","since Cicero"], hinton:["15 sections","cyberpunk edition","PL · EN"],
- ksiegaprzemian:["64 signs","384 lines","192 changes"],
+ ksiegaprzemian:["64 signs","384 lines","192 changes"], aitimeline:["7 minutes","26 stops","PL voice-over · EN subtitles"],
  sheldrake:["Rupert Sheldrake","10 dogmas of science","morphic resonance"],
  awangarda:["564 films","119 artists","30 chapters"], historia:["430 films","231 creators","1833 → today"], kinonieme:["828 films","30 chapters","1895 → 1930"], sluchowiska:["452 recordings","750 hours","PL · EN · UK"],
  dobranocki:["326 episodes","53 series","1980–2000"], mondrian:["3D triptych","42 quotes","three.js"],
@@ -1129,11 +1140,11 @@ const ss=p=>(LANG==="en"&&p.stats_en)?p.stats_en:(p.stats||[]);
 
 const ROWS = [
  {id:"r-new", t:{pl:"Nowości i aktualizacje",en:"New & updated"},
-  items:["wiadomosci","ksiegaprzemian","przewodnik","angielski","futuretalk","industrial","sejm","sluchowiska","kinonieme","futurepilot","klimat","futureform","matryca","polskijazz","pokedex","cardiosim"]},
+  items:["aitimeline","wiadomosci","ksiegaprzemian","przewodnik","angielski","futuretalk","industrial","sejm","sluchowiska","kinonieme","futurepilot","klimat","futureform","matryca","polskijazz","pokedex","cardiosim"]},
  {id:"r-data", t:{pl:"Śledztwa i dane",en:"Investigations & data"},
   items:["matryca","sejm","oilgas","cambridge","afery","panama"]},
  {id:"r-know", t:{pl:"Portale wiedzy — czytaj, klikaj, sprawdzaj się",en:"Knowledge portals — read, explore, test yourself"},
-  items:["ksiegaprzemian","klimat","pokedex","hinton","swidzinski","sheldrake","switkowski","mondrian","ghykakomp","przyluski"]},
+  items:["ksiegaprzemian","klimat","pokedex","hinton","aitimeline","swidzinski","sheldrake","switkowski","mondrian","ghykakomp","przyluski"]},
  {id:"r-film", t:{pl:"Streaming — kino, animacja, dobranocki, jazz, industrial",en:"Streaming — cinema, animation, cartoons, jazz, industrial"},
   items:["dobranocki","awangarda","sluchowiska","industrial","historia","kinonieme","polskijazz"]},
  {id:"r-sim", t:{pl:"Symulatory",en:"Simulators"},
@@ -1143,7 +1154,7 @@ const ROWS = [
  {id:"r-apps", t:{pl:"Aplikacje — za darmo, gotowe",en:"Apps — free, ready"},
   items:["futurepilot","futureform","futuretalk"]},
  {id:"r-vid-ai", t:{pl:"Filmy — shorty AI",en:"Films — AI shorts"},
-  items:["v_gniew","v_heret","v_onion","v_occult","v_ccm","v_dolls","v_creative","v_emfazy","v_dzik","v_onemany","v_witness"]},
+  items:["aitimeline","v_gniew","v_heret","v_onion","v_occult","v_ccm","v_dolls","v_creative","v_emfazy","v_dzik","v_onemany","v_witness"]},
  {id:"r-vid-doc", t:{pl:"Filmy — dokument i archiwum",en:"Films — documentary & archive"},
   items:["v_patria","v_chile","v_stone","v_interakcje","v_biegacz","v_instytut","v_yoshimoto","v_butohtake","v_rabbit","v_lupa","v_differences","v_zaplatani","v_kontekst","v_einstein","v_kwiek","v_baldyga","v_takenouchi","v_pollywood","v_grandmaster","v_golgota","v_barona","v_nieslony","v_maclennan","v_blackmarket","v_emfazyrozmowa","v_gutt","v_biennale"]},
  {id:"r-hidden", t:{pl:"Projekty niepubliczne",en:"Non-public projects"},
@@ -1153,7 +1164,7 @@ const ROWS = [
 /* kolejność ustalona ręcznie przez Jana (5.10): najpierw nowości, potem przemieszane rodzaje */
 /* kolejność ustalona ręcznie (19.10): dzień premiery Sejm Symulatora — otwiera slideshow */
 /* 28.11: FutureTalk v2 na 2. miejscu (prośba Jana) */
-const FEATURED_PL = ["sejm", "industrial", "awangarda", "sluchowiska", "hinton", "kinonieme", "pokedex",
+const FEATURED_PL = ["sejm", "aitimeline", "industrial", "awangarda", "sluchowiska", "hinton", "kinonieme", "pokedex",
                   "historia", "klimat", "dobranocki", "sectio", "oilgas", "cardiosim", "polskijazz", "matryca", "mnemo", "sheldrake", "mondrian", "przyluski"];
 /* 14.12: w wersji angielskiej bez Sejmu (tylko po polsku), start od Avant-garde Cinema (prośba Jana) */
 const FEATURED_EN = ["awangarda", ...FEATURED_PL.filter(k=>k!=="sejm"&&k!=="awangarda")];
@@ -1166,7 +1177,7 @@ const UI = {
   of_cta:"Zamówienia →",
   nav_home:"O mnie",nav_apps:"Aplikacje",nav_new:"Nowości",nav_data:"Śledztwa",nav_know:"Wiedza",nav_stream:"Streaming",nav_sim:"Symulatory",nav_games:"Gry",nav_films:"Filmy",nav_hidden:"Niepubliczne",
   nav_search:"Szukaj",nav_studio:"Zamówienia",nav_contact:"Kontakt",nav_order:"Zamówienia",search:"szukaj projektu…",
-  open:"▶ Otwórz",more:"ⓘ Szczegóły",openFull:{portal:"▶ Otwórz portal",site:"▶ Otwórz stronę",app:"▶ Otwórz aplikację"},
+  open:"▶ Otwórz",more:"ⓘ Szczegóły",openFull:{portal:"▶ Otwórz portal",site:"▶ Otwórz stronę",app:"▶ Otwórz aplikację",film:"▶ Obejrzyj film"},
   demo:"✉ Demo na życzenie",close:"Zamknij",
   share:"🔗 Kopiuj link",shared:"✓ Skopiowano",
   nav_sup:"Wesprzyj",jn_kick:"Bez pośredników",jn_title:"Cześć, tu Janek.",jn_lede:"Nie firma, nie podmiot, nie baza danych. Chcesz być w kontakcie — wpisz się.",jn_btn:"Wpisz mnie",jn_ok:"Dzięki! Odezwę się, kiedy powstanie coś nowego. — Janek",jn_note:"Adres trafi tylko do mojej skrzynki, nie do systemu mailingowego. Piszę rzadko. Wypisanie: odpisz „stop”.",jn_sup:"A jeśli chcesz, żeby portale zostały darmowe — wesprzyj →",
@@ -1181,7 +1192,7 @@ const UI = {
   of_cta:"Commissions →",
   nav_home:"About me",nav_apps:"Apps",nav_new:"New",nav_data:"Investigations",nav_know:"Knowledge",nav_stream:"Streaming",nav_sim:"Simulators",nav_games:"Games",nav_films:"Films",nav_hidden:"Non-public",
   nav_search:"Search",nav_studio:"Commissions",nav_contact:"Contact",nav_order:"Commissions",search:"search projects…",
-  open:"▶ Open",more:"ⓘ Details",openFull:{portal:"▶ Open portal",site:"▶ Open site",app:"▶ Open app"},
+  open:"▶ Open",more:"ⓘ Details",openFull:{portal:"▶ Open portal",site:"▶ Open site",app:"▶ Open app",film:"▶ Watch the film"},
   demo:"✉ Request a demo",close:"Close",
   share:"🔗 Copy link",shared:"✓ Copied",
   nav_sup:"Support",jn_kick:"No middlemen",jn_title:"Hi, it’s Janek.",jn_lede:"Not a company, not an entity, not a database. Want to stay in touch? Leave your email.",jn_btn:"Count me in",jn_ok:"Thanks! I’ll write when something new is out. — Janek",jn_note:"Your address goes only to my inbox, not to a mailing system. I write rarely. To unsubscribe, reply “stop”.",jn_sup:"Want these portals to stay free? Support them →",
@@ -1400,7 +1411,7 @@ const fontFor = f => f==="disp"?"var(--disp)":f==="serif"?"var(--serif)":"var(--
 const wFor = f => f==="disp"?"400":f==="serif"?"600":"800";
 const gal = k => (GALLERY[k]||[]).map(f=>ASSET+f+".jpg");
 /* pionowe plakaty dla kart (hero i modal uzywaja galerii 16:9) */
-const POSTER = {ksiegaprzemian:1,angielski:1,wiadomosci:1,przewodnik:1,sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,industrial:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
+const POSTER = {ksiegaprzemian:1,aitimeline:1,angielski:1,wiadomosci:1,przewodnik:1,sluchowiska:1,kinonieme:1,futurepilot:1,klimat:1,psychedelic:1,pokedex:1,polskijazz:1,industrial:1,chamczyk:1,zem:1,emfazy:1,matryca:1,oilgas:1,habermas:1,cardiosim:1,afery:1,panama:1,historia:1,cambridge:1,sectio:1,ghykakomp:1,swidzinski:1,schizogra:1};
 /* zdjecia pionowe / kadry filmowe, ktore dobrze znosza przyciecie do 2:3 — reszta pokazuje sie jako pasek 16:9 */
 const FULL = {mnemo:1,mondrian:1,schizogra:1,przyluski:1,hinton:1,switkowski:1,sejm:1,nbody:1,awangarda:1,dobranocki:1};
 Object.keys(VID).forEach(k=>{ FULL[k]=1; });   // filmy: miniatura na całą kartę
@@ -1439,6 +1450,7 @@ const KEYS = {
  mnemo:"pamięć mnemotechnika pałac pamięci ars memoriae memory mnemonics",
  hinton:"sztuczna inteligencja ai sieci neuronowe uczenie maszynowe neuron machine learning neural networks",
  ksiegaprzemian:"i cing i ching yijing yi jing ji cing heksagram heksagramy trygram yin yang wróżba monety chiny book of changes hexagram",
+ aitimeline:"film oś czasu historia sztucznej inteligencji ai timeline history talos turing hinton lektor animacja",
  sheldrake:"rezonans morficzny biologia pola morfogenetyczne heterodoksja morphic resonance biology",
  awangarda:"film eksperymentalny dadaizm surrealizm kino awangarda experimental cinema avant-garde",
  historia:"animacja kreskówki film animowany disney anime pixar animation cartoons",
