@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 26 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Iracki rząd uderza w proirańską milicję, a Kijów ostrzega przed rosyjskim atakiem przed Nowym Rokiem</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-26-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-26-wieczor/</guid>
+    <pubDate>Sat, 26 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Rząd Iraku aresztuje przywódców Kataib Hezbollah, jednej z najsilniejszych proirańskich milicji w kraju, a ta odpowiada groźbami wobec ambasady USA i premiera. Prezydent Ukrainy ostrzega przed możliwym zmasowanym rosyjskim atakiem przed Nowym Rokiem, a nad Bałtykiem polskie myśliwce po raz drugi w tym tygodniu przechwyciły rosyjski samolot lecący bez transpondera. W technologii: skutki sztucznej inteligencji dla bezpieczeństwa telefonów i spory wokół Anthropic i OpenAI.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-26-wieczor.mp3" length="3671883" type="audio/mpeg"/>
+    <itunes:duration>409</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosja uderzyła w Kijów godzinę po końcu świątecznego rozejmu</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-26-rano/</link>

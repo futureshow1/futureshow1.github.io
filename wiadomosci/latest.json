@@ -1,14 +1,14 @@
 {
- "id": "2026-12-26-rano",
- "title": "Rosja uderzyła w Kijów godzinę po końcu świątecznego rozejmu",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-26-wieczor",
+ "title": "Iracki rząd uderza w proirańską milicję, a Kijów ostrzega przed rosyjskim atakiem przed Nowym Rokiem",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-26",
  "date_pl": "sobota, 26 grudnia 2026",
- "dur": "6:11",
- "secs": 371,
- "lead": "Nieco ponad godzinę po zakończeniu 48-godzinnego rozejmu bożonarodzeniowego rosyjskie rakiety balistyczne spadły na Kijów i odcięły wodę lewobrzeżnej części miasta. Zaplanowano jeszcze dwa świąteczne zawieszenia broni. W wydaniu także prawdopodobnie rosyjski pocisk nad Finlandią i pierwszy sygnał radiowy odebrany od planety spoza Układu Słonecznego.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-26-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-26-rano.mp3",
- "generated": "2026-12-26T06:30:00+01:00"
+ "dur": "6:49",
+ "secs": 409,
+ "lead": "Rząd Iraku aresztuje przywódców Kataib Hezbollah, jednej z najsilniejszych proirańskich milicji w kraju, a ta odpowiada groźbami wobec ambasady USA i premiera. Prezydent Ukrainy ostrzega przed możliwym zmasowanym rosyjskim atakiem przed Nowym Rokiem, a nad Bałtykiem polskie myśliwce po raz drugi w tym tygodniu przechwyciły rosyjski samolot lecący bez transpondera. W technologii: skutki sztucznej inteligencji dla bezpieczeństwa telefonów i spory wokół Anthropic i OpenAI.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-26-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-26-wieczor.mp3",
+ "generated": "2026-12-26T18:30:00+01:00"
 }
