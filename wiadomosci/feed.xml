@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Fri, 25 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosja uderzyła w Kijów godzinę po końcu świątecznego rozejmu</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-26-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-26-rano/</guid>
+    <pubDate>Sat, 26 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Nieco ponad godzinę po zakończeniu 48-godzinnego rozejmu bożonarodzeniowego rosyjskie rakiety balistyczne spadły na Kijów i odcięły wodę lewobrzeżnej części miasta. Zaplanowano jeszcze dwa świąteczne zawieszenia broni. W wydaniu także prawdopodobnie rosyjski pocisk nad Finlandią i pierwszy sygnał radiowy odebrany od planety spoza Układu Słonecznego.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-26-rano.mp3" length="3359283" type="audio/mpeg"/>
+    <itunes:duration>371</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Finlandia zestrzeliła rosyjski pocisk manewrujący, a Chiny grożą odwetem za amerykańską ustawę o chipach</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-25-wieczor/</link>
