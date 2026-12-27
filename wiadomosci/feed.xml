@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sun, 27 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosyjski dron, który spadł na Lubelszczyźnie, był uzbrojony, a Ukraina po raz pierwszy uderzyła w Rosję wyłącznie własnymi rakietami</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-27-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-27-wieczor/</guid>
+    <pubDate>Sun, 27 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Prokuratura potwierdziła, że rosyjski dron, który w sobotę spadł pod Hrubieszowem, miał głowicę bojową i materiał wybuchowy. W nocy z soboty na niedzielę Ukraina zaatakowała cel w Rosji tylko rakietami własnej produkcji, a Wall Street Journal policzył, że ponad jedna trzecia wybuchów i podpaleń w Europie wiązanych z Rosją wydarzyła się w tym samym półtoragodzinnym oknie nad ranem. Poza tym cyberatak na krakowski magistrat i ostrzeżenia przed falą odry w USA.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-27-wieczor.mp3" length="3547347" type="audio/mpeg"/>
+    <itunes:duration>395</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosyjski dron spadł pod Hrubieszowem, a Izrael zabił szefa sztabu Hezbollahu i obie wojny znów wychodzą poza swoje granice</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-27-rano/</link>

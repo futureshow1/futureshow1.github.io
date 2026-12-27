@@ -1,14 +1,14 @@
 {
- "id": "2026-12-27-rano",
- "title": "Rosyjski dron spadł pod Hrubieszowem, a Izrael zabił szefa sztabu Hezbollahu i obie wojny znów wychodzą poza swoje granice",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-27-wieczor",
+ "title": "Rosyjski dron, który spadł na Lubelszczyźnie, był uzbrojony, a Ukraina po raz pierwszy uderzyła w Rosję wyłącznie własnymi rakietami",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-27",
  "date_pl": "niedziela, 27 grudnia 2026",
- "dur": "5:57",
- "secs": 357,
- "lead": "W sobotę wieczorem rosyjski dron przeleciał około 20 km nad Lubelszczyzną i spadł na pole, a tego samego dnia izraelski nalot pod Bejrutem zabił jednego z najważniejszych dowódców Hezbollahu. Piszemy też o wyborach w Serbii, o rosyjskim pocisku nad Finlandią i o dowodzie hipotezy Riemanna, którego nikt nie rozumie.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-27-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-27-rano.mp3",
- "generated": "2026-12-27T06:30:00+01:00"
+ "dur": "6:35",
+ "secs": 395,
+ "lead": "Prokuratura potwierdziła, że rosyjski dron, który w sobotę spadł pod Hrubieszowem, miał głowicę bojową i materiał wybuchowy. W nocy z soboty na niedzielę Ukraina zaatakowała cel w Rosji tylko rakietami własnej produkcji, a Wall Street Journal policzył, że ponad jedna trzecia wybuchów i podpaleń w Europie wiązanych z Rosją wydarzyła się w tym samym półtoragodzinnym oknie nad ranem. Poza tym cyberatak na krakowski magistrat i ostrzeżenia przed falą odry w USA.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-27-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-27-wieczor.mp3",
+ "generated": "2026-12-27T18:30:00+01:00"
 }
