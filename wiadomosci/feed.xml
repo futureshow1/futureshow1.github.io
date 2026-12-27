@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Sat, 26 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosyjski dron spadł pod Hrubieszowem, a Izrael zabił szefa sztabu Hezbollahu i obie wojny znów wychodzą poza swoje granice</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-27-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-27-rano/</guid>
+    <pubDate>Sun, 27 Dec 2026 06:30:00 +0100</pubDate>
+    <description>W sobotę wieczorem rosyjski dron przeleciał około 20 km nad Lubelszczyzną i spadł na pole, a tego samego dnia izraelski nalot pod Bejrutem zabił jednego z najważniejszych dowódców Hezbollahu. Piszemy też o wyborach w Serbii, o rosyjskim pocisku nad Finlandią i o dowodzie hipotezy Riemanna, którego nikt nie rozumie.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-27-rano.mp3" length="3209355" type="audio/mpeg"/>
+    <itunes:duration>357</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Iracki rząd uderza w proirańską milicję, a Kijów ostrzega przed rosyjskim atakiem przed Nowym Rokiem</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-26-wieczor/</link>
