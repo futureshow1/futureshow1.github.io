@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Mon, 28 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>USA uderzyły na Hawanę, a Rosja wypiera się drona spod Hrubieszowa i grozi przyszłym radarom w Polsce</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-28-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-28-wieczor/</guid>
+    <pubDate>Mon, 28 Dec 2026 18:30:00 +0100</pubDate>
+    <description>Stany Zjednoczone zbombardowały obiekt wojskowy w Hawanie, powołując się na kubańskie zagrożenie dronowe, na które nie przedstawiły przekonujących dowodów. Tego samego dnia Władimir Putin zaprzeczył, że rosyjski dron spadł pod Hrubieszowem, a rosyjski wywiad zagroził, że w razie ataku NATO na Rosję pierwsze uderzenia spadną na planowane radary w Polsce i Rumunii. Poza tym: cyberataki na wydawcę „Nature” i na Mistral AI, kość denisowianina i dowód matematyczny ogłoszony przez OpenAI.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-28-wieczor.mp3" length="3390363" type="audio/mpeg"/>
+    <itunes:duration>377</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Rosyjski pocisk, samolot i dron nad Finlandią i Polską, a Trump odcina się od ustawy o eksporcie chipów</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-28-rano/</link>

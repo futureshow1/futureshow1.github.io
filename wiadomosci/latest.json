@@ -1,14 +1,14 @@
 {
- "id": "2026-12-28-rano",
- "title": "Rosyjski pocisk, samolot i dron nad Finlandią i Polską, a Trump odcina się od ustawy o eksporcie chipów",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-28-wieczor",
+ "title": "USA uderzyły na Hawanę, a Rosja wypiera się drona spod Hrubieszowa i grozi przyszłym radarom w Polsce",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-28",
  "date_pl": "poniedziałek, 28 grudnia 2026",
- "dur": "6:52",
- "secs": 412,
- "lead": "W ciągu czterech dni rosyjskie obiekty trzy razy wleciały nad terytorium NATO: nad Finlandię i nad Lubelszczyznę. W Waszyngtonie Donald Trump zdystansował się od jednomyślnie przyjętej ustawy o kontroli eksportu chipów. Obie sprawy dotyczą Europy bezpośrednio: pierwsza jej bezpieczeństwa, druga holenderskiego ASML i swobody europejskiej polityki eksportowej.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-28-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-28-rano.mp3",
- "generated": "2026-12-28T06:30:00+01:00"
+ "dur": "6:17",
+ "secs": 377,
+ "lead": "Stany Zjednoczone zbombardowały obiekt wojskowy w Hawanie, powołując się na kubańskie zagrożenie dronowe, na które nie przedstawiły przekonujących dowodów. Tego samego dnia Władimir Putin zaprzeczył, że rosyjski dron spadł pod Hrubieszowem, a rosyjski wywiad zagroził, że w razie ataku NATO na Rosję pierwsze uderzenia spadną na planowane radary w Polsce i Rumunii. Poza tym: cyberataki na wydawcę „Nature” i na Mistral AI, kość denisowianina i dowód matematyczny ogłoszony przez OpenAI.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-28-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-28-wieczor.mp3",
+ "generated": "2026-12-28T18:30:00+01:00"
 }
