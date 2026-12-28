@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprawdzam. Śledztwa w Warszawie (prototyp)</title>
 <meta name="robots" content="noindex, nofollow">
+<title>Sprawdzam. Śledztwa w Warszawie (prototyp)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="leaflet/leaflet.css">
@@ -58,6 +58,23 @@ p.lead{font-size:19px;font-weight:400}
 .steps li{counter-increment:s;padding:9px 0 9px 46px;position:relative;border-top:1px solid var(--rule)}
 .steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font:700 16px var(--title)}
 
+/* Lata śledztwa */
+.yr{display:inline-block;background:var(--navy);color:var(--white);border-radius:4px;padding:3px 9px;font:700 15px/1.3 var(--title);letter-spacing:.04em;white-space:nowrap}
+.kicker .yr{margin-left:12px}
+.axis{position:relative;max-width:540px;margin:4px 0 22px;padding-top:34px;font:400 13px/1.4 var(--ui);color:var(--ink2)}
+.axis .yl{position:absolute;top:0;font:700 26px/1.1 var(--title);color:var(--navy)}
+.axis .line{position:relative;height:14px;background:#e6eef4;border-radius:3px;overflow:hidden}
+.axis .line i{position:absolute;top:0;bottom:0}
+.axis .war,.axis .kw{background:#a9b5c4}.axis .line .war{left:0}
+.axis .span,.axis .ks{background:var(--cyan)}
+.axis .ticks{position:relative;height:20px;margin-top:4px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}.axis .ticks span:first-child,.axis .ticks span:last-child{transform:none}
+.axis p{margin:4px 0 0}.axis .kw,.axis .ks{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}.axis .ks{margin-left:14px}
+.dates{margin:0 0 22px;font:400 16px/1.5 var(--ui)}
+.dates div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 16px;padding:8px 0;border-top:1px solid var(--rule)}
+.dates dt{font-weight:600;color:var(--navy)}.dates dd{margin:0}
+@media (max-width:520px){.dates div{grid-template-columns:minmax(0,1fr)}}
+
 /* Post */
 .phone{background:#fff;border-radius:18px;border:1px solid var(--rule);box-shadow:0 18px 40px -24px rgba(28,42,69,.45);padding:16px 18px;font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative;overflow:hidden;max-width:540px}
 .phone .who{display:flex;gap:10px;align-items:center}
@@ -68,6 +85,7 @@ p.lead{font-size:19px;font-weight:400}
 .stats .shares{color:var(--red);font-weight:700}
 .stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .stamp span{font:700 clamp(36px,8vw,58px)/1 var(--title);text-transform:uppercase;letter-spacing:.08em;padding:6px 20px;border:5px solid currentColor;border-radius:6px;transform:rotate(-10deg);opacity:.9;background:rgba(255,255,255,.7);animation:stamp .38s cubic-bezier(.2,1.6,.4,1) both}
+.stamp .c-polprawda{font-size:clamp(27px,6.4vw,48px);padding:6px 14px;letter-spacing:.05em;white-space:nowrap}
 @keyframes stamp{from{transform:rotate(-10deg) scale(2.4);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:.9}}
 .c-falsz,.vbtn.c-falsz{color:var(--red)}.c-prawda,.vbtn.c-prawda{color:var(--green)}.c-polprawda,.vbtn.c-polprawda{color:var(--amber)}
 
@@ -233,10 +251,13 @@ main.wide{max-width:1080px}
 <script src="podklad.js"></script>
 <script>
 "use strict";
+/* Kolejność chronologiczna. Postęp gracza zapisuje się po id, więc kolejność można zmieniać bez psucia zapisów. */
 const CASES = [
 {
   id:"getto",
   title:"Dwa powstania czy jedno?",
+  from:1943,to:1944,
+  dates:[["19 kwietnia 1943","wybucha powstanie w getcie"],["16 maja 1943","koniec walk w getcie według raportu Stroopa"],["1 sierpnia 1944","wybucha Powstanie Warszawskie"],["2 października 1944","kapitulacja Powstania Warszawskiego"]],
   post:{name:"Historia w minutę",handle:"@historia_w_minute",color:"#c0392b",ini:"H",
     text:"Powstanie w getcie i Powstanie Warszawskie to jedno i to samo 🔥 Warszawa walczyła w 1944, koniec tematu. #historia #warszawa",time:"2 godz."},
   shares0:1240,
@@ -251,8 +272,8 @@ const CASES = [
      body:"Pomnik Bohaterów Getta stoi przy ulicy Zamenhofa. Odsłonięto go w 1948 roku. Pomnik Powstania Warszawskiego stoi na placu Krasińskich. Odsłonięto go w 1989 roku. Dwa wydarzenia, dwa osobne miejsca pamięci.",
      why:"To źródło: pomniki, ich napisy i daty można sprawdzić na miejscu."},
     {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@marek_77 pod postem",date:"1 godz. temu",
-     body:"Przecież to było jedno powstanie, tak mnie uczyli. Kto by to rozróżniał.",
-     why:"To opinia: autor nie podaje, skąd to wie. „Tak mnie uczyli” to nie dowód."}
+     body:"Przecież to było jedno powstanie, tak mnie uczyli w szkole i tak się zawsze mówiło w domu. Warszawa walczyła, przegrała i tyle. Po co dzielić włos na czworo? To tylko miesza młodym w głowach.",
+     why:"To opinia: autor powołuje się na szkołę i dom, ale nie podaje żadnej daty ani dokumentu. „Tak się zawsze mówiło” to nie dowód."}
   ],
   verdict:"falsz",
   reasons:[
@@ -266,39 +287,10 @@ const CASES = [
   pin:{lat:52.2495,lng:20.9935,label:"Pomnik Bohaterów Getta, ul. Zamenhofa"}
 },
 {
-  id:"starowka",
-  title:"Kopia na liście UNESCO?",
-  post:{name:"Miejskie ciekawostki",handle:"@warszawa_fakty",color:"#1d6fa5",ini:"M",
-    text:"Starówka w Warszawie jest na liście UNESCO, chociaż prawie cała została zbudowana od nowa po wojnie. Serio 🤯",time:"5 godz."},
-  shares0:860,
-  evidence:[
-    {id:"A",type:"source",key:"yes",kind:"Dokument",title:"Wpis na Listę światowego dziedzictwa",date:"1980",
-     body:"W 1980 roku UNESCO wpisało Historyczne Centrum Warszawy na Listę światowego dziedzictwa. W uzasadnieniu podkreślono, że to wyjątkowy przykład niemal całkowitej odbudowy miasta zniszczonego w czasie wojny.",
-     why:"To źródło: oficjalny dokument z datą, wydany przez instytucję."},
-    {id:"B",type:"source",key:"ok",kind:"Obraz",title:"Widoki Warszawy Bernarda Bellotta",date:"XVIII wiek",
-     body:"Bernardo Bellotto, zwany Canalettem, namalował ponad dwadzieścia bardzo dokładnych widoków Warszawy. Po wojnie architekci korzystali z nich, odtwarzając wygląd ulic i kamienic.",
-     why:"To źródło: obrazy z epoki, które można obejrzeć w Zamku Królewskim."},
-    {id:"C",type:"source",key:"yes",kind:"Fotografia",title:"Rynek Starego Miasta",date:"1945",
-     body:"Na fotografiach z 1945 roku Rynek Starego Miasta to ruiny. Z kamienic zostały głównie fragmenty ścian i piwnice. Ulice zasypał gruz.",
-     why:"To źródło: fotografie z epoki, z datą i miejscem."},
-    {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@kasia.trip pod postem",date:"3 godz. temu",
-     body:"Kopia to kopia. Prawdziwe zabytki są w Krakowie.",
-     why:"To opinia: ocena autorki, bez żadnego dowodu."}
-  ],
-  verdict:"prawda",
-  reasons:[
-    {t:"Fałsz: UNESCO wpisuje na listę tylko budowle, które przetrwały w oryginale.",ok:false},
-    {t:"Fałsz: Starówka przetrwała wojnę prawie bez zniszczeń.",ok:false},
-    {t:"Prawda: UNESCO wpisało Starówkę właśnie za wzorową odbudowę, opartą na dokumentach, zdjęciach i obrazach.",ok:true}
-  ],
-  truth:"W czasie Powstania Warszawskiego i po jego upadku Stare Miasto zostało prawie całkowicie zniszczone. Po wojnie odbudowano je na podstawie przedwojennych pomiarów, fotografii i obrazów Bellotta. Właśnie za tę odbudowę Starówka trafiła w 1980 roku na listę UNESCO. Ten post jest prawdziwy, choć brzmi jak plotka. Sprawdzanie nie zawsze kończy się słowem „fałsz”.",
-  mocz:"",
-  fixed:"Prawda! Warto dodać, że Starówkę odbudowano na podstawie dokumentów, zdjęć i obrazów Bellotta.",
-  pin:{lat:52.2497,lng:21.0122,label:"Rynek Starego Miasta"}
-},
-{
   id:"rakowiecka",
   title:"Kto siedział na Rakowieckiej?",
+  from:1945,to:1956,
+  dates:[["1945","aresztowanie Kazimierza Moczarskiego"],["1948","w więzieniu stracono rotmistrza Witolda Pileckiego"],["1949","Moczarski przez 255 dni w jednej celi ze Stroopem"],["1952","wykonanie wyroku na Stroopie"],["1953","w więzieniu stracono generała Augusta Emila Fieldorfa „Nila”"],["1956","Moczarski wychodzi na wolność"]],
   post:{name:"Mroczne miejsca",handle:"@mroczna_warszawa",color:"#333",ini:"M",
     text:"Więzienie na Rakowieckiej? Po wojnie siedzieli tam niemieccy zbrodniarze wojenni. Zasłużyli ⛓️",time:"1 godz."},
   shares0:2100,
@@ -313,22 +305,55 @@ const CASES = [
      body:"W tym więzieniu władze komunistyczne straciły m.in. rotmistrza Witolda Pileckiego (1948) i generała Augusta Emila Fieldorfa „Nila” (1953). Dziś w dawnym więzieniu działa muzeum poświęcone więźniom politycznym.",
      why:"To źródło: tablice i muzeum opierają się na dokumentach, a daty można sprawdzić."},
     {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@tomek_wawa pod postem",date:"40 min temu",
-     body:"Jak kogoś zamknęli, to na pewno był winny.",
-     why:"To opinia, i to bardzo niebezpieczna. Wyroki w czasach stalinowskich często zapadały na podstawie fałszywych oskarżeń."}
+     body:"Jak kogoś zamknęli, to na pewno miał coś na sumieniu, przecież za niewinność nikt nie siedzi. Czasy były ciężkie i ktoś musiał zrobić porządek. A dzisiaj z każdego więźnia robi się bohatera, aż przykro czytać.",
+     why:"To opinia, i to bardzo niebezpieczna. Autor pisze z dużą pewnością, ale nie podaje żadnego nazwiska ani wyroku. Wyroki w czasach stalinowskich często zapadały na podstawie fałszywych oskarżeń."}
   ],
   verdict:"polprawda",
   reasons:[
     {t:"Prawda: więzienie było przeznaczone tylko dla Niemców.",ok:false},
-    {t:"Półprawda: siedzieli tam niemieccy zbrodniarze, ale także polscy więźniowie polityczni, m.in. żołnierze AK więzieni przez władze komunistyczne.",ok:true},
+    {t:"Prawda niepełna: siedzieli tam niemieccy zbrodniarze, ale także polscy więźniowie polityczni, m.in. żołnierze AK więzieni przez władze komunistyczne.",ok:true},
     {t:"Fałsz: Niemców sądzono tylko w Norymberdze, w Polsce nie było takich procesów.",ok:false}
   ],
-  truth:"Po wojnie w więzieniu mokotowskim przy Rakowieckiej przetrzymywano niemieckich zbrodniarzy, takich jak Jürgen Stroop. Było to jednak także jedno z głównych miejsc, w których władze komunistyczne więziły, torturowały i zabijały przeciwników politycznych, w tym żołnierzy podziemia. Post mówi tylko połowę prawdy, a druga połowa jest ważniejsza.",
+  truth:"Po wojnie w więzieniu mokotowskim przy Rakowieckiej przetrzymywano niemieckich zbrodniarzy, takich jak Jürgen Stroop. Było to jednak także jedno z głównych miejsc, w których władze komunistyczne więziły, torturowały i zabijały przeciwników politycznych, w tym żołnierzy podziemia. Post nie kłamie, ale pomija tę część historii, która jest ważniejsza.",
   mocz:"Jednym z tych więźniów był Kazimierz Moczarski. Rozmowy, które prowadził w celi ze Stroopem, zapamiętał i po wyjściu na wolność opisał. Tak powstały „Rozmowy z katem”.",
   fixed:"Na Rakowieckiej siedzieli nie tylko niemieccy zbrodniarze. Władze komunistyczne więziły tam i zabijały polskich więźniów politycznych, m.in. żołnierzy AK.",
   pin:{lat:52.2036,lng:21.0056,label:"Dawne więzienie, ul. Rakowiecka 37"}
+},
+{
+  id:"starowka",
+  title:"Kopia na liście UNESCO?",
+  from:1945,to:1980,
+  dates:[["1945","Rynek Starego Miasta jest w ruinach"],["po wojnie","odbudowa na podstawie pomiarów, fotografii i obrazów"],["1980","wpis na listę UNESCO"]],
+  post:{name:"Miejskie ciekawostki",handle:"@warszawa_fakty",color:"#1d6fa5",ini:"M",
+    text:"Starówka w Warszawie jest na liście UNESCO, chociaż prawie cała została zbudowana od nowa po wojnie. Serio 🤯",time:"5 godz."},
+  shares0:860,
+  evidence:[
+    {id:"A",type:"source",key:"yes",kind:"Dokument",title:"Wpis na Listę światowego dziedzictwa",date:"1980",
+     body:"W 1980 roku UNESCO wpisało Historyczne Centrum Warszawy na Listę światowego dziedzictwa. W uzasadnieniu podkreślono, że to wyjątkowy przykład niemal całkowitej odbudowy miasta zniszczonego w czasie wojny.",
+     why:"To źródło: oficjalny dokument z datą, wydany przez instytucję."},
+    {id:"B",type:"source",key:"ok",kind:"Obraz",title:"Widoki Warszawy Bernarda Bellotta",date:"XVIII wiek",
+     body:"Bernardo Bellotto, zwany Canalettem, namalował ponad dwadzieścia bardzo dokładnych widoków Warszawy. Po wojnie architekci korzystali z nich, odtwarzając wygląd ulic i kamienic.",
+     why:"To źródło: obrazy z epoki, które można obejrzeć w Zamku Królewskim."},
+    {id:"C",type:"source",key:"yes",kind:"Fotografia",title:"Rynek Starego Miasta",date:"1945",
+     body:"Na fotografiach z 1945 roku Rynek Starego Miasta to ruiny. Z kamienic zostały głównie fragmenty ścian i piwnice. Ulice zasypał gruz.",
+     why:"To źródło: fotografie z epoki, z datą i miejscem."},
+    {id:"D",type:"opinion",key:"no",kind:"Komentarz",title:"@kasia.trip pod postem",date:"3 godz. temu",
+     body:"Byłam w wakacje i szczerze mówiąc, czar prysł. Kopia to kopia, nawet najładniejsza, i żadna lista tego nie zmieni. Każdy wie, że po prawdziwe zabytki jedzie się do Krakowa.",
+     why:"To opinia: autorka opisuje swoje wrażenia i powołuje się na to, co „każdy wie”. Starówka może się jej nie podobać, ale to nie rozstrzyga, czy post jest prawdziwy."}
+  ],
+  verdict:"prawda",
+  reasons:[
+    {t:"Fałsz: UNESCO wpisuje na listę tylko budowle, które przetrwały w oryginale.",ok:false},
+    {t:"Fałsz: Starówka przetrwała wojnę prawie bez zniszczeń.",ok:false},
+    {t:"Prawda: UNESCO wpisało Starówkę właśnie za wzorową odbudowę, opartą na dokumentach, zdjęciach i obrazach.",ok:true}
+  ],
+  truth:"W czasie Powstania Warszawskiego i po jego upadku Stare Miasto zostało prawie całkowicie zniszczone. Po wojnie odbudowano je na podstawie przedwojennych pomiarów, fotografii i obrazów Bellotta. Właśnie za tę odbudowę Starówka trafiła w 1980 roku na listę UNESCO. Ten post jest prawdziwy, choć brzmi jak plotka. Sprawdzanie nie zawsze kończy się słowem „fałsz”.",
+  mocz:"",
+  fixed:"Prawda! Warto dodać, że Starówkę odbudowano na podstawie dokumentów, zdjęć i obrazów Bellotta.",
+  pin:{lat:52.2497,lng:21.0122,label:"Rynek Starego Miasta"}
 }];
 
-const VERD = {falsz:{t:"FAŁSZ",c:"c-falsz"},prawda:{t:"PRAWDA",c:"c-prawda"},polprawda:{t:"PÓŁPRAWDA",c:"c-polprawda"}};
+const VERD = {falsz:{t:"FAŁSZ",c:"c-falsz"},prawda:{t:"PRAWDA",c:"c-prawda"},polprawda:{t:"PRAWDA NIEPEŁNA",c:"c-polprawda"}};
 const app = document.getElementById("app");
 const dlg = document.getElementById("dlg"), dlgbody = document.getElementById("dlgbody");
 let S;
@@ -344,8 +369,8 @@ const DEMO=new URLSearchParams(location.search).has("demo");
 const blank=()=>({name:"",cases:{},open:{}});
 function demoP(){return {name:"Reporter_07",
   cases:{getto:{best:{clsPts:20,keyPts:20,vPts:40,rPts:20,sum:100,shares:2976,ok:true},first:70,plays:2},
-         starowka:{best:{clsPts:15,keyPts:10,vPts:40,rPts:0,sum:65,shares:2064,ok:true},first:65,plays:1}},
-  open:{rakowiecka:{screen:"desk",opened:["A","B"],cls:{A:"source",B:"source"},keys:["B"],verdict:null,reason:null,shares:3570}}};}
+         rakowiecka:{best:{clsPts:15,keyPts:10,vPts:40,rPts:0,sum:65,shares:5040,ok:true},first:65,plays:1}},
+  open:{starowka:{screen:"desk",opened:["A","B"],cls:{A:"source",B:"source"},keys:["A"],verdict:null,reason:null,shares:1462}}};}
 function load(){
   if(DEMO)return demoP();
   try{
@@ -393,6 +418,19 @@ let sound=false,actx=null;
 document.getElementById("snd").onclick=e=>{sound=!sound;e.target.textContent="Dźwięk: "+(sound?"wł.":"wył.");e.target.setAttribute("aria-pressed",sound);};
 function thud(){if(!sound)return;actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.26);}
 
+/* Lata śledztwa: etykieta i oś czasu 1939–1980 */
+const yrs=c=>`${c.from}–${c.to}`;
+const T0=1939,T1=1980,pos=y=>(y-T0)/(T1-T0)*100;
+function axis(c){
+  const w=pos(c.to)-pos(c.from),mid=pos(c.from)+w/2;
+  return `<div class="axis" role="img" aria-label="Oś czasu od 1939 do 1980 roku. Śledztwo dotyczy lat ${yrs(c)}. II wojna światowa: 1939–1945.">
+  <b class="yl" style="${mid<20?"left:0":mid>80?"right:0":`left:${mid}%;transform:translateX(-50%)`}">${yrs(c)}</b>
+  <div class="line"><i class="war" style="width:${pos(1945)}%"></i><i class="span" style="left:${pos(c.from)}%;width:${w}%"></i></div>
+  <div class="ticks"><span style="left:0">1939</span><span style="left:${pos(1945)}%">1945</span><span style="left:${pos(1960)}%">1960</span><span style="right:0">1980</span></div>
+  <p><i class="kw"></i>II wojna światowa <i class="ks"></i>lata tego śledztwa</p></div>`;
+}
+function dates(c){return `<dl class="dates">${c.dates.map(([d,t])=>`<div><dt>${nb(d)}</dt><dd>${nb(t)}</dd></div>`).join("")}</dl>`;}
+
 function phone(c,stampKey){
   const p=c.post;
   return `<div class="phone"><div class="who"><div class="avatar" style="background:${p.color}">${p.ini}</div><div><b>${p.name}</b><span>${p.handle} · ${p.time}</span></div></div>
@@ -403,10 +441,10 @@ function phone(c,stampKey){
 function intro(){
   app.innerHTML=`<div class="kicker">Rok Kazimierza Moczarskiego 2027</div>
   <div class="hero"><h1>Sprawdzam<span>Śledztwa w Warszawie</span></h1></div>
-  <p class="lead">Po sieci krążą „fakty” o historii Warszawy. Niektóre są prawdziwe, inne nie, a jeszcze inne mówią tylko połowę prawdy. Każdy post z każdą minutą udostępnia coraz więcej osób.</p>
+  <p class="lead">Po sieci krążą „fakty” o historii Warszawy. Niektóre są prawdziwe, inne nie, a jeszcze inne pomijają coś ważnego. Każdy post z każdą minutą udostępnia coraz więcej osób.</p>
   <div class="folder"><b>Twoje zadanie: sprawdzić, zanim udostępnisz.</b>
-  <ol class="steps"><li>Przeczytaj post.</li><li>Otwórz dowody i oceń, które są źródłem, a które tylko opinią.</li><li>Wybierz najważniejsze dowody.</li><li>Przybij pieczątkę: prawda, fałsz albo półprawda, i uzasadnij werdykt.</li></ol>
-  <p class="muted" style="font-size:15px;margin:0">3 śledztwa, ok. 10 minut. Nie trzeba niczego instalować ani się logować. Postęp zapisuje się tylko w tej przeglądarce.</p></div>
+  <ol class="steps"><li>Przeczytaj post.</li><li>Otwórz dowody i oceń, które są źródłem, a które tylko opinią.</li><li>Wybierz najważniejsze dowody.</li><li>Przybij pieczątkę: prawda, fałsz albo prawda niepełna (post nie kłamie, ale pomija coś ważnego). Uzasadnij werdykt.</li></ol>
+  <p class="muted" style="font-size:15px;margin:0">3 śledztwa w kolejności wydarzeń, od 1943 do 1980 roku, ok. 10 minut. Nie trzeba niczego instalować ani się logować. Postęp zapisuje się tylko w tej przeglądarce.</p></div>
   <p style="margin-top:26px"><button class="btn big" id="start">Zaczynam</button></p>
   <section class="about" aria-labelledby="about-h">
     <h2 id="about-h">Dlaczego ta gra</h2>
@@ -427,6 +465,7 @@ function intro(){
 function post(){
   const c=CASES[S.i];
   app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} z ${CASES.length}</div><h2>${c.title}</h2>
+  ${axis(c)}
   <p class="muted">Ten post właśnie pojawił się w Twoim telefonie.</p>${phone(c)}
   <p style="margin-top:24px" class="row"><button class="btn big" id="chk">Sprawdzam</button><span class="hint">Każdy otwarty dowód to więcej udostępnień. Działaj sprawnie, ale dokładnie.</span></p>`;
   document.getElementById("chk").onclick=()=>go("desk");
@@ -442,7 +481,7 @@ function desk(){
     return `<button class="ev" data-id="${e.id}" aria-label="Dowód ${e.id}: ${e.title}"><span class="lbl">Dowód ${e.id} · ${e.kind}</span><span class="t">${e.title}</span><span class="d">${e.date}</span><span class="tags">${tags.join("")}</span></button>`;
   }).join("");
   const done=st.opened.size>=2;
-  app.innerHTML=`<div class="deskhead"><div><div class="kicker">Śledztwo ${S.i+1} · biurko</div><h2>Dowody</h2></div><span class="hint">↻ ${fmt(st.shares)} udostępnień</span></div>
+  app.innerHTML=`<div class="deskhead"><div><div class="kicker">Śledztwo ${S.i+1} z ${CASES.length} · biurko<span class="yr">${yrs(c)}</span></div><h2>Dowody</h2></div><span class="hint">↻ ${fmt(st.shares)} udostępnień</span></div>
   <div class="claim"><b>${c.post.handle}:</b> ${c.post.text}</div>
   <div class="cards">${cards}</div>
   <div class="bar"><span class="hint">${st.keys.size?`Kluczowe dowody: ${[...st.keys].join(", ")} (najwyżej 2)`:"Oznacz najwyżej 2 dowody jako kluczowe."}</span>
@@ -463,7 +502,7 @@ function openDoc(id){
     dlgbody.innerHTML=`<div class="doc" role="document"><button class="iconbtn x" id="cls" aria-label="Zamknij">✕ Zamknij</button>
     <div class="meta">Dowód ${e.id} · ${e.kind} · ${e.date}</div><h3>${e.title}</h3>
     <div class="body">${nb(e.body)}</div>
-    ${e.type==="source"?'<p class="note">Streszczenie przygotowane na potrzeby prototypu.</p>':""}
+    ${cls&&e.type==="source"?'<p class="note">Streszczenie przygotowane na potrzeby prototypu.</p>':""}
     ${cls?fb:`<p class="q">To źródło czy opinia?</p><div class="choice"><button class="btn secondary" data-c="source">Źródło</button><button class="btn secondary" data-c="opinion">Opinia</button></div>`}
     ${cls?`<div class="row" style="margin-top:12px"><button class="btn ${isKey?"":"secondary"}" id="key" aria-pressed="${isKey}">${isKey?"★ Kluczowy dowód":"☆ Oznacz jako kluczowy"}</button><button class="btn secondary" id="back">Wróć na biurko</button></div>`:""}</div>`;
     dlgbody.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.cls[id]=b.dataset.c;render();});
@@ -482,7 +521,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 function verdict(){
   const c=CASES[S.i],st=S.c;
   const keys=[...st.keys].map(k=>c.evidence.find(e=>e.id===k)).map(e=>`${e.id}: ${e.title}`).join("; ");
-  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} · werdykt</div><h2>Przybij pieczątkę</h2>
+  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} z ${CASES.length} · werdykt<span class="yr">${yrs(c)}</span></div><h2>Przybij pieczątkę</h2>
   <div class="claim"><b>${c.post.handle}:</b> ${c.post.text}</div>
   <p class="picked">Twoje kluczowe dowody: ${keys||"nie wybrano"} <button class="iconbtn" id="bk">zmień</button></p>
   <div class="verdicts" role="group" aria-label="Werdykt">${Object.entries(VERD).map(([k,v])=>`<button class="vbtn ${v.c}" data-v="${k}" aria-pressed="${st.verdict===k}"><span>${v.t}</span></button>`).join("")}</div>
@@ -520,13 +559,14 @@ function scoreCase(){
 function result(){
   const c=CASES[S.i],st=S.c,r=S.last,nx=nextOpen();
   const right=VERD[c.verdict];
-  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} · wynik</div>
+  app.innerHTML=`<div class="kicker">Śledztwo ${S.i+1} z ${CASES.length} · wynik<span class="yr">${yrs(c)}</span></div>
   <h2>${r.ok?"Dobra robota.":"Tym razem post Cię przechytrzył."}</h2>
   ${phone(c,st.verdict)}
   <p class="muted" style="font-size:15px">${r.ok?`Post zatrzymany przy ${fmt(st.shares)} udostępnieniach.`:`Właściwy werdykt: <b class="${right.c}">${right.t}</b>.`}</p>
   <div class="score"><span>Źródło czy opinia (4 dowody)</span><b>${r.clsPts} / 20</b><span>Kluczowe dowody</span><b>${r.keyPts} / 20</b><span>Werdykt</span><b>${r.vPts} / 40</b><span>Uzasadnienie</span><b>${r.rPts} / 20</b><span class="sum">Razem</span><b class="sum">${r.sum} / 100</b></div>
   ${S.prev===null?"":`<p class="muted" style="font-size:15px">${r.sum>S.prev?`Nowy najlepszy wynik. Poprzedni: ${S.prev}.`:`W panelu zostaje najlepszy wynik: ${S.prev}.`}</p>`}
   <h2 class="small">Jak było naprawdę</h2><p class="truth">${nb(c.truth)}</p>
+  <h2 class="small">Co kiedy się wydarzyło</h2>${axis(c)}${dates(c)}
   ${c.mocz?`<p class="mocz">${nb(c.mocz)}</p>`:""}
   <p class="q">Poprawiony post, który możesz udostępnić:</p><div class="fixed">${nb(c.fixed)}</div>
   <p style="margin-top:24px" class="row">${S.justAll?'<button class="btn big" id="nx">Zamknij akta →</button>':nx>=0?'<button class="btn big" id="nx">Następne śledztwo →</button>':""}<button class="btn big ${S.justAll||nx>=0?"secondary":""}" id="topanel">Panel gracza</button></p>`;
@@ -543,7 +583,7 @@ function final(){
   <div class="row"><div class="big-score">${T}</div><div class="muted">na ${max} punktów<br>trafne werdykty: ${closed().filter(c=>P.cases[c.id].best.ok).length} z ${CASES.length}</div></div>
   <p>Każde zamknięte śledztwo zostawia pinezkę na mapie. W pełnej wersji gry ta mapa połączy się z przewodnikiem „Warszawa Moczarskiego”.</p>
   <div id="map" role="img" aria-label="Mapa Warszawy z miejscami z trzech śledztw"></div>
-  <ol>${CASES.map(c=>`<li>${c.pin.label}</li>`).join("")}</ol>
+  <ol>${CASES.map(c=>`<li>${c.pin.label} (${yrs(c)})</li>`).join("")}</ol>
   <p class="mocz">Kazimierz Moczarski w celi nie miał papieru ani ołówka. Rozmowy ze Stroopem zapamiętał i spisał dopiero na wolności. Ty masz w ręku źródła. Korzystaj z nich, zanim udostępnisz.</p>
   <div class="row"><button class="btn" id="cp">Skopiuj wynik</button><button class="btn secondary" id="again">Panel gracza</button><span class="hint" id="cpok" role="status"></span></div>`;
   document.getElementById("again").onclick=()=>go("panel");
@@ -568,7 +608,7 @@ function drawMap(){
     .forEach(([t,a,o,k])=>L.marker([a,o],{interactive:false,keyboard:false,icon:L.divIcon({className:"mlab "+(k||""),html:`<span>${t}</span>`,iconSize:[0,0]})}).addTo(m));
   const pts=CASES.map((c,k)=>{const d=!!P.cases[c.id];
     L.marker([c.pin.lat,c.pin.lng],{icon:L.divIcon({className:"",html:`<div class="pin ${d?"":"open"}">${k+1}</div>`,iconSize:[34,34],iconAnchor:[17,17]}),title:c.pin.label,alt:`${k+1}. ${c.pin.label}`}).addTo(m)
-      .bindPopup(`<b>${k+1}. ${c.title}</b><br>${c.pin.label}<br>${d?"Śledztwo zamknięte":"Śledztwo czeka"}`);return [c.pin.lat,c.pin.lng];});
+      .bindPopup(`<b>${k+1}. ${c.title}</b><br>Lata ${yrs(c)}<br>${c.pin.label}<br>${d?"Śledztwo zamknięte":"Śledztwo czeka"}`);return [c.pin.lat,c.pin.lng];});
   m.fitBounds(pts,{padding:[40,40]});
 }
 
@@ -576,7 +616,7 @@ function drawMap(){
 const SKILLS=[
   {f:"clsPts",max:20,t:"Źródło czy opinia",tip:"Przy każdym dowodzie zapytaj: kto to napisał, kiedy i skąd to wie? Jeśli nie ma odpowiedzi, to opinia."},
   {f:"keyPts",max:20,t:"Kluczowe dowody",tip:"Jako kluczowe oznaczaj te dowody, które wprost potwierdzają albo obalają zdanie z posta. Reszta to tło."},
-  {f:"vPts",max:40,t:"Werdykt",tip:"Zanim przybijesz pieczątkę, sprawdź, czy post nie pomija ważnej części historii. Wtedy to półprawda."},
+  {f:"vPts",max:40,t:"Werdykt",tip:"Zanim przybijesz pieczątkę, sprawdź, czy post nie pomija ważnej części historii. Wtedy to prawda niepełna."},
   {f:"rPts",max:20,t:"Uzasadnienie",tip:"Przeczytaj wszystkie trzy uzasadnienia i odrzuć te, których nie potwierdza żaden dowód."}
 ];
 const recs=()=>closed().map(c=>P.cases[c.id]);
@@ -611,7 +651,7 @@ function panel(){
       acts=`<button class="btn sm" data-go="${i}">Wróć do śledztwa</button>`;
     }else{st="Czeka na sprawdzenie";acts=`<button class="btn sm secondary" data-go="${i}">Zacznij śledztwo</button>`;}
     const v=VERD[c.verdict];
-    return `<li><span class="num ${k?"done":o?"now":""}">${i+1}</span><div><h3>${c.title}</h3><p>${st}</p></div>${k?`<span class="ministamp ${v.c}">${v.t}</span>`:""}<div class="acts">${acts}</div></li>`;
+    return `<li><span class="num ${k?"done":o?"now":""}">${i+1}</span><div><span class="yr">${yrs(c)}</span><h3>${c.title}</h3><p>${st}</p></div>${k?`<span class="ministamp ${v.c}">${v.t}</span>`:""}<div class="acts">${acts}</div></li>`;
   }).join("");
   let skills;
   if(cl.length){
@@ -628,7 +668,7 @@ function panel(){
         <div class="track" aria-hidden="true"><i style="width:${T/MAX*100}%"></i>${RANKS.slice(1).map(r=>`<u style="left:${r.at/MAX*100}%"></u>`).join("")}</div>
         <p class="tonext">${nr?`Do rangi „${nr.t}” brakuje ${nr.at-T} pkt.`:"To najwyższa ranga w grze."}</p>
         <div id="nm"><button class="linkbtn" id="ed">${P.name?"Zmień pseudonim":"Dodaj pseudonim"}</button></div></div></div>
-    ${n?`<div class="nextup"><p>${n.l}<b>${CASES[n.i].title}</b></p><button class="btn" data-go="${n.i}">${n.b}</button></div>`:""}
+    ${n?`<div class="nextup"><p>${n.l} · ${yrs(CASES[n.i])}<b>${CASES[n.i].title}</b></p><button class="btn" data-go="${n.i}">${n.b}</button></div>`:""}
   </section>
   <div class="cols">
     <section class="psec"><h2>Akta śledztw</h2><ol class="files">${files}</ol></section>
@@ -660,9 +700,10 @@ function panel(){
 function caseFile(i){
   const c=CASES[i],r=P.cases[c.id].best,v=VERD[c.verdict];
   dlgbody.innerHTML=`<div class="doc" role="document"><button class="iconbtn x" id="cls">Zamknij</button>
-  <h3 style="margin-top:0;padding-right:100px">${c.title}</h3><span class="ministamp ${v.c}">${v.t}</span>
+  <h3 style="margin-top:0;padding-right:100px">${c.title}</h3><span class="yr" style="margin:0 10px 0 0">${yrs(c)}</span><span class="ministamp ${v.c}">${v.t}</span>
   <div class="claim" style="margin:0 0 14px"><b>${c.post.handle}:</b> ${c.post.text}</div>
   <div class="body"><strong>Jak było naprawdę.</strong> ${nb(c.truth)}</div>
+  <p class="q">Co kiedy się wydarzyło</p>${dates(c)}
   ${c.mocz?`<p class="mocz" style="font-size:15px">${nb(c.mocz)}</p>`:""}
   <p class="q">Poprawiony post</p><div class="fixed">${nb(c.fixed)}</div>
   <div class="score"><span>Źródło czy opinia</span><b>${r.clsPts} / 20</b><span>Kluczowe dowody</span><b>${r.keyPts} / 20</b><span>Werdykt</span><b>${r.vPts} / 40</b><span>Uzasadnienie</span><b>${r.rPts} / 20</b><span class="sum">Najlepszy wynik</span><b class="sum">${r.sum} / 100</b></div>
