@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Tue, 29 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Atak USA na Kubę dzieli Zachód, a Rosja grozi Polsce za niemieckie radary</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-30-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-30-rano/</guid>
+    <pubDate>Wed, 30 Dec 2026 06:30:00 +0100</pubDate>
+    <description>Francja i Wielka Brytania, sojusznicy USA, odmówiły w Radzie Bezpieczeństwa ONZ poparcia amerykańskiego uderzenia na Kubę. Równocześnie rosyjski wywiad ogłosił, że gdyby NATO zaatakowało Rosję, pierwszymi celami odwetu byłyby niemieckie radary, jeśli staną w Polsce i Rumunii. Do tego nocny atak na Kijów przed noworocznym rozejmem i poważna luka w Linuksie.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-30-rano.mp3" length="3318291" type="audio/mpeg"/>
+    <itunes:duration>369</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Putin przyznaje się do rakiety nad Finlandią, ale zaprzecza w sprawie drona w Polsce, a Tusk odpowiada zdjęciami szczątków</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-29-wieczor/</link>
