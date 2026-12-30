@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Wed, 30 Dec 2026 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Rosja zasypała Ukrainę rakietami tuż przed noworocznym rozejmem, a ograniczenia Starlinka pokazują, ile w tej wojnie zależy od jednego przedsiębiorcy</title>
+    <link>https://futureshow.pl/wiadomosci/2026-12-30-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2026-12-30-wieczor/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:30:00 +0100</pubDate>
+    <description>W nocy przed 48-godzinnym rozejmem Rosja przeprowadziła zmasowany atak na ukraińską energetykę, a „Wall Street Journal” opisał groźby Kremla wobec satelitów Elona Muska i ograniczenia łączności, które SpaceX wprowadził ukraińskiej armii. W Polsce wiceminister spraw zagranicznych odszedł z rządu po przegranym procesie, a Google potwierdził kradzież kodu swoich najnowszych modeli sztucznej inteligencji.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-30-wieczor.mp3" length="3649875" type="audio/mpeg"/>
+    <itunes:duration>408</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Atak USA na Kubę dzieli Zachód, a Rosja grozi Polsce za niemieckie radary</title>
     <link>https://futureshow.pl/wiadomosci/2026-12-30-rano/</link>
