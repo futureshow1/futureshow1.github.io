@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Wersja z 31.12.2026. Zdjęcia i cztery kategorie według wiadomości Agaty z 31.12 (WhatsApp); na górze zdjęcie z certyfikatem, taras z Pałacem Kultury w sekcji How I got here (wiadomość Agaty z 31.12, 16:51). Wersja 6 z 31.12 (tylko lokalnie; turkus D #14B8B0): więcej turkusu, mozaika zdjęć, kontakt i newsletter osobno, powrót na górę, krótkie tytuły. Wcześniejsze: index-2026-12-31.html, -v2, -v3, -v4. Teksty czterech kart: szkice z 31.12 (Dokument Google), do korekty Agaty. Poprzednia wersja: index.html z 13.10.2026. -->
+<!-- Wersja z 31.12.2026. Zdjęcia i cztery kategorie według wiadomości Agaty z 31.12 (WhatsApp); na górze zdjęcie z certyfikatem, taras z Pałacem Kultury w sekcji How I got here (wiadomość Agaty z 31.12, 16:51). Wersja 7 z 31.12 (turkus D #14B8B0; ruch: zdjęcia po najechaniu, wsuwanie sekcji): więcej turkusu, mozaika zdjęć, kontakt i newsletter osobno, powrót na górę, krótkie tytuły. Wcześniejsze: index-2026-12-31.html, -v2, -v3, -v4. Teksty czterech kart: szkice z 31.12 (Dokument Google), do korekty Agaty. Poprzednia wersja: index.html z 13.10.2026. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -333,6 +333,33 @@ body.locked .totop{display:none}
 .shared .big .u{color:var(--c2)}
 .work .lab,.contact .lab,#gate button,#gate .err{color:var(--deep)}
 .steps .step:nth-child(1) .n{color:var(--deep)}
+
+/* ——— wersja 7: ruch — zdjęcia powiększają się po najechaniu, sekcje wsuwają się przy przewijaniu ——— */
+.slot.ph img,.mosaic img{transition:transform .7s cubic-bezier(.2,.6,.2,1),filter .7s ease}
+@media (hover:hover){
+  .slot.ph:hover img,.mosaic figure:hover img{transform:scale(1.06)}
+  .mosaic img{filter:saturate(.82)}
+  .mosaic figure:hover img{filter:saturate(1.08)}
+  .card{transition:transform .35s ease}
+  .card:hover{transform:translateY(-4px)}
+}
+.hero .slot.ph img{animation:heroIn 1.6s cubic-bezier(.2,.6,.2,1) both}
+@keyframes heroIn{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cards .rv:nth-child(2),.mosaic .rv:nth-child(2){transition-delay:.08s}
+.cards .rv:nth-child(3),.mosaic .rv:nth-child(3){transition-delay:.16s}
+.cards .rv:nth-child(4),.mosaic .rv:nth-child(4){transition-delay:.24s}
+.mosaic .rv:nth-child(5){transition-delay:.1s}
+.mosaic .rv:nth-child(6){transition-delay:.18s}
+.mosaic .rv:nth-child(7){transition-delay:.26s}
+.card.rv.in{transition:opacity .8s ease,transform .35s ease}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .slot.ph img,.mosaic img,.card{transition:none}
+  .hero .slot.ph img{animation:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body class="locked">
@@ -578,6 +605,15 @@ body.locked .totop{display:none}
 (function(){var t=document.getElementById('totop');if(!t)return;
 function f(){t.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>700)}
 window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('.card,.mosaic figure,.story .first,.story-ph,.creed .wrap,.shared .big,.stance .wrap,.method .wrap>*,.clients li,.contact .wrap,.letter .wrap');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  els.forEach(function(el){el.classList.add('rv');io.observe(el);});
+})();
 </script>
 </body>
 </html>
