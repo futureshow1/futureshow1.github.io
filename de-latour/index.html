@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Wersja z 31.12.2026. Zdjęcia i cztery kategorie według wiadomości Agaty z 31.12 (WhatsApp); na górze zdjęcie z certyfikatem, taras z Pałacem Kultury w sekcji How I got here (wiadomość Agaty z 31.12, 16:51). Wersja 4 z 31.12; wcześniejsze: index-2026-12-31.html, -v2, -v3. Teksty czterech kart: szkice z 31.12 (Dokument Google), do korekty Agaty. Poprzednia wersja: index.html z 13.10.2026. -->
+<!-- Wersja z 31.12.2026. Zdjęcia i cztery kategorie według wiadomości Agaty z 31.12 (WhatsApp); na górze zdjęcie z certyfikatem, taras z Pałacem Kultury w sekcji How I got here (wiadomość Agaty z 31.12, 16:51). Wersja 6 z 31.12 (tylko lokalnie; turkus D #14B8B0): więcej turkusu, mozaika zdjęć, kontakt i newsletter osobno, powrót na górę, krótkie tytuły. Wcześniejsze: index-2026-12-31.html, -v2, -v3, -v4. Teksty czterech kart: szkice z 31.12 (Dokument Google), do korekty Agaty. Poprzednia wersja: index.html z 13.10.2026. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -15,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FAFAF7; --sand:#ECEFF4; --mint:#EAF0EF;
+  --paper:#FAFAF7; --sand:#E6F1F2; --mint:#E1F1F0;
   --ink:#14171E; --soft:#5F6670; --rule:#DEE3E9;
-  --acc:#2B36C9; --acc-d:#1B23A8; --deep:#2B36C9;
-  --c1:#2B36C9; --c2:#00916E; --c3:#F5A300; --c4:#E0315F;
-  --c1s:#E6E8FB; --c2s:#DCF0E9; --c3s:#FDF0D4; --c4s:#FCE4EB;
+  --acc:#14B8B0; --acc-d:#0FA39B; --deep:#0A7F7A;
+  --c1:#14B8B0; --c2:#0A5563; --c3:#F5A300; --c4:#E0315F;
+  --c1s:#D5F3F1; --c2s:#DBE9EC; --c3s:#FDF0D4; --c4s:#FCE4EB;
   --body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --disp:'Fraunces',Georgia,serif;
 }
@@ -95,7 +95,7 @@ nav a:hover::after{transform:scaleX(1)}
 .slot{position:relative;background:var(--mint);border:1px solid var(--rule);
   display:flex;align-items:flex-end;padding:14px;overflow:hidden}
 .slot::before{content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(43,54,201,.05) 11px 22px)}
+  background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(20,184,176,.05) 11px 22px)}
 .slot span{position:relative;font-size:10.5px;font-weight:600;letter-spacing:.13em;
   text-transform:uppercase;line-height:1.65;color:var(--deep);opacity:.85}
 
@@ -252,7 +252,7 @@ body.locked #gate{display:flex}
 .clients li span{color:var(--soft);font-size:14.5px}
 
 /* ——— list ——— */
-.letter{background:var(--c4);color:#fff}
+.letter{background:var(--c1);color:#fff}
 .letter p{color:rgba(255,255,255,.88)}
 .letter .field{border-bottom-color:#fff}
 .letter .field input{color:#fff}
@@ -290,6 +290,49 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
   .work,.story,.method{padding-block:54px}
   .creed .wrap,.stance .wrap,.clients .wrap,.letter .wrap{padding-block:50px}
 }
+
+/* ——— wersja 5: mozaika, kontakt, powrót na górę ——— */
+html{scroll-behavior:smooth}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(120px,17vw,230px);gap:6px;background:var(--paper);padding-block:6px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;background:var(--ink)}
+.mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic .m-a{grid-column:span 2;grid-row:span 2}
+.mosaic .m-w{grid-column:span 2}
+.contact{padding-block:86px;background:var(--mint)}
+.contact .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:50px;align-items:start}
+.contact .lab{color:var(--c1);padding-top:11px}
+.contact .first{font-family:var(--disp);font-weight:400;font-size:clamp(23px,2.8vw,31px);line-height:1.3;letter-spacing:-.02em;margin-bottom:18px}
+.contact p{font-size:17px;line-height:1.8;color:#343A44;max-width:52ch;margin-bottom:14px}
+.contact .mailto{font-family:var(--disp);font-size:clamp(20px,2.4vw,27px);color:var(--c1);margin-top:22px}
+.contact .where{font-size:14px;color:var(--soft);letter-spacing:.04em}
+.totop{position:fixed;right:22px;bottom:22px;z-index:50;width:46px;height:46px;border-radius:50%;
+  background:var(--c1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;
+  text-decoration:none;box-shadow:0 6px 18px rgba(20,23,30,.18);opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+body.locked .totop{display:none}
+@media (max-width:900px){
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(120px,34vw,220px)}
+  .contact{padding-block:54px}
+  .contact .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  .contact .lab{padding-top:0}
+}
+
+/* ——— wersja 6: jasny turkus D (#14B8B0); na jego tle tekst ciemny, drobne napisy ciemniejszym odcieniem ——— */
+.btn{color:var(--ink)}
+.card.c1{--ct:var(--ink)}
+.creed{color:var(--ink)}
+.creed *{color:inherit}
+.letter{color:var(--ink)}
+.letter p{color:rgba(20,23,30,.82)}
+.letter .field{border-bottom-color:var(--ink)}
+.letter .field input{color:var(--ink)}
+.letter .field input::placeholder{color:rgba(20,23,30,.55)}
+.letter .field button{color:var(--ink)}
+.totop{color:var(--ink)}
+.shared .big .u{color:var(--c2)}
+.work .lab,.contact .lab,#gate button,#gate .err{color:var(--deep)}
+.steps .step:nth-child(1) .n{color:var(--deep)}
 </style>
 </head>
 <body class="locked">
@@ -318,7 +361,7 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
 <div class="page">
 <div class="stripe"><i></i><i></i><i></i><i></i></div>
 
-<header>
+<header id="top">
   <div class="wrap">
     <div class="mark">Agata de&nbsp;Latour<i>.</i></div>
     <nav><a href="#work">Work with Agata</a><a href="#story">How I got here</a><a href="#method">Method</a><a href="#contact">Contact</a></nav>
@@ -361,7 +404,7 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
 
       <article class="card c2">
         <figure class="slot ph"><img src="img/training.jpg" alt="" style="object-position:62% center"></figure>
-        <h3>Training and facilitation</h3>
+        <h3>Training</h3>
         <p>With a group. In training there is almost no lecture: we practise on the situations your team already knows. In facilitation I do not bring a programme. I ask the questions and hold the room while the group does the thinking — a workshop, a consultation, a team meeting after a conflict, a conference panel.</p>
         <div class="who"><b>For</b>organisations working with newcomers, local government, schools, multinational teams, conference organisers</div>
       </article>
@@ -446,7 +489,15 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
   </div>
 </section>
 
-<div class="band-wide"><img src="img/grupa.jpg" alt=""></div>
+<div class="mosaic" aria-hidden="true">
+  <figure class="m-a"><img src="img/grupa.jpg" alt="" style="object-position:center 14%"></figure>
+  <figure><img src="img/training.jpg" alt="" style="object-position:62% center"></figure>
+  <figure><img src="img/facilitation.jpg" alt=""></figure>
+  <figure><img src="img/advisory.jpg" alt=""></figure>
+  <figure><img src="img/project-management.jpg" alt=""></figure>
+  <figure class="m-w"><img src="img/coaching.jpg" alt=""></figure>
+  <figure class="m-w"><img src="img/public-speaking.jpg" alt=""></figure>
+</div>
 
 <section class="clients">
   <div class="wrap">
@@ -463,7 +514,19 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
 
 <div class="zebra"></div>
 
-<section class="letter" id="contact">
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="lab">Contact</span>
+    <div>
+      <p class="first">Write to me.</p>
+      <p>Tell me briefly who you are and what you need. We can talk in English, French or Polish.</p>
+      <p class="mailto">hello@agatadelatour.com</p>
+      <p class="where">Paris · Strasbourg · Warsaw</p>
+    </div>
+  </div>
+</section>
+
+<section class="letter" id="newsletter">
   <div class="wrap">
     <div>
       <h3>A letter, now and then</h3>
@@ -482,6 +545,8 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
     <span>LIBRA — registered practice</span>
   </div>
 </footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top">↑</a>
 
 </div>
 
@@ -508,6 +573,11 @@ footer .nm{font-family:var(--disp);font-size:18px;color:#E8EAF0}
     b.classList.toggle('phone'); this.classList.toggle('on',b.classList.contains('phone'));
   });
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('totop');if(!t)return;
+function f(){t.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>700)}
+window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
