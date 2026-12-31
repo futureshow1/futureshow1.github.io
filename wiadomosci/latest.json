@@ -1,14 +1,14 @@
 {
- "id": "2026-12-31-rano",
- "title": "Rosja uderzyła w ukraińską energetykę przed rozejmem, a od lipca nad Polską nie zestrzelono żadnego z siedmiu obcych obiektów",
- "label": "Wydanie poranne",
- "edition": "rano",
+ "id": "2026-12-31-wieczor",
+ "title": "Rok kończy się pytaniem, czy Donald Trump wznowi wojnę z Iranem",
+ "label": "Wydanie wieczorne",
+ "edition": "wieczor",
  "date": "2026-12-31",
  "date_pl": "czwartek, 31 grudnia 2026",
- "dur": "6:59",
- "secs": 419,
- "lead": "W nocy i rano 30 grudnia Rosja wystrzeliła na Ukrainę ponad 400 pocisków i dronów, kilka godzin przed drugim świątecznym rozejmem, a „Rzeczpospolita” wylicza, że od lipca nad Polskę wleciało siedem obcych obiektów i żadnego nie zestrzelono. W wydaniu także chińskie silniki rosyjskich dronów, prezydenckie weto blokujące unijne zasady moderacji, zakaz chińskich aut w USA i badanie o in vitro.",
- "url": "https://futureshow.pl/wiadomosci/2026-12-31-rano/",
- "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-31-rano.mp3",
- "generated": "2026-12-31T06:30:00+01:00"
+ "dur": "5:40",
+ "secs": 340,
+ "lead": "Ostatniego dnia roku Waszyngton znów rozważa duże uderzenia na Iran, a Teheran odpowiada, że jest gotowy do wojny. Ceny ropy wzrosły o ponad 5 proc. W wydaniu także Ukraińcy w Sudanie, ostrzejsze zasady nadawania obywatelstwa i test, według którego ChatGPT wysyła lokalny kod mimo wyłączonych zgód.",
+ "url": "https://futureshow.pl/wiadomosci/2026-12-31-wieczor/",
+ "audio": "https://brief.przyluskijan.workers.dev/wiadomosci/audio/2026-12-31-wieczor.mp3",
+ "generated": "2026-12-31T18:30:00+01:00"
 }
