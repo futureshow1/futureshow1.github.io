@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Fri, 01 Jan 2027 06:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 18:30:00 +0100</lastBuildDate>
+  <item>
+    <title>Trump wciąż nie zdecydował o nowych uderzeniach na Iran, a Anthropic przyznaje się do wysyłania danych z rozmów z Claude&#x27;em</title>
+    <link>https://futureshow.pl/wiadomosci/2027-01-01-wieczor/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2027-01-01-wieczor/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:30:00 +0100</pubDate>
+    <description>Najważniejsze dziś jest to, czego jeszcze nie ma: prezydent USA po naradzie z doradcami nie podjął decyzji o wznowieniu dużych operacji przeciw Iranowi, choć ceny ropy już zareagowały. Bliżej codzienności czytelnika jest przyznanie się firmy Anthropic, że przez dwa i pół roku przekazywała tytuły rozmów użytkowników zewnętrznej firmie. W Polsce rośnie liczba osób bez etatu, a były wiceminister sprawiedliwości Michał Woś dostał drugi akt oskarżenia.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2027-01-01-wieczor.mp3" length="3449379" type="audio/mpeg"/>
+    <itunes:duration>386</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Trump sięga po antykomunistyczną ustawę z 1954 roku, a amerykańskie agencje wyznaczają koniec szyfrów, na których stoi internet</title>
     <link>https://futureshow.pl/wiadomosci/2027-01-01-rano/</link>
