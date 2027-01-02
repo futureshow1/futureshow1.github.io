@@ -9,7 +9,17 @@
   <itunes:author>FutureShow Studio</itunes:author>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <lastBuildDate>Fri, 01 Jan 2027 18:30:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 06:30:00 +0100</lastBuildDate>
+  <item>
+    <title>USA i Izrael wznowiły wojnę z Iranem i próbowały zabić jego najwyższego przywódcę</title>
+    <link>https://futureshow.pl/wiadomosci/2027-01-02-rano/</link>
+    <guid isPermaLink="true">https://futureshow.pl/wiadomosci/2027-01-02-rano/</guid>
+    <pubDate>Sat, 02 Jan 2027 06:30:00 +0100</pubDate>
+    <description>W nocy Stany Zjednoczone i Izrael wznowiły naloty na Iran, a jednym z celów był najprawdopodobniej sam najwyższy przywódca kraju. To poważna eskalacja wojny trwającej od lutego 2026 roku. Poza tym w wydaniu: noworoczne orędzia premiera i prezydenta, norweski apel o „wyłącznik” sztucznej inteligencji i antarktyczny zakwit glonów.</description>
+    <enclosure url="https://brief.przyluskijan.workers.dev/wiadomosci/audio/2027-01-02-rano.mp3" length="3606915" type="audio/mpeg"/>
+    <itunes:duration>402</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
   <item>
     <title>Trump wciąż nie zdecydował o nowych uderzeniach na Iran, a Anthropic przyznaje się do wysyłania danych z rozmów z Claude&#x27;em</title>
     <link>https://futureshow.pl/wiadomosci/2027-01-01-wieczor/</link>
